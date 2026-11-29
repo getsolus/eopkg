@@ -35,7 +35,7 @@ Disabled repositories are not taken into account in operations
         for repo in self.args:
             if not self.repodb.has_repo(repo):
                 ctx.ui.warning(
-                    _(f"Repository '{repo}' does not exist. Cannot disable.")
+                    _("Repository '%s' does not exist. Cannot disable.") % repo
                 )
                 return
 

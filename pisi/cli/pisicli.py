@@ -58,17 +58,18 @@ class PreParser(optparse.OptionParser):
     def error(self, msg):
         raise ParserError(msg)
 
-    def parse_args(self, args=None):
+    def parse_args(self, args=None, values=None):
         self.opts = []
         self.rargs = self._get_args(args)
-        self._process_args()
-        return (self.opts, self.args)
+        if values is None:
+            values = self.get_default_values()
+        self.values = values
+        self.largs = []
+        self._process_args(self.largs, self.rargs, self.values)
+        return (self.values, self.largs + self.rargs)
 
-    def _process_args(self):
-        args = []
-        rargs = self.rargs
-        if not self.allow_interspersed_args:
-            first_arg = False
+    def _process_args(self, largs, rargs, values):
+        first_arg = False
         while rargs:
             arg = rargs[0]
 
@@ -96,9 +97,8 @@ class PreParser(optparse.OptionParser):
                 # value(s) for the last one only)
                 option()
             else:  # then it must be an argument
-                args.append(arg)
+                largs.append(arg)
                 del rargs[0]
-        self.args = args
 
 
 class PisiCLI:
@@ -107,12 +107,12 @@ class PisiCLI:
         # this is really dummy
         self.parser = PreParser(version="%prog " + pisi.__version__)
         try:
-            opts, args = self.parser.parse_args(args=orig_args)
+            _values, args = self.parser.parse_args(args=orig_args)
             if len(args) == 0:  # more explicit than using IndexError
-                if "version" in opts:
+                if "version" in self.parser.opts:
                     self.parser.print_version()
                     sys.exit(0)
-                elif "help" in opts or "h" in opts:
+                elif "help" in self.parser.opts or "h" in self.parser.opts:
                     self.die()
                 raise pisi.cli.Error(_("No command given"))
             cmd_name = args[0]

@@ -88,7 +88,7 @@ class Check(command.Command, metaclass=command.autocommand):
             if self.installdb.has_package(pkg):
                 check_results = pisi.api.check(pkg, check_config)
                 ctx.ui.info(
-                    "%s    %s" % ((prefix % pkg), " " * (maxpkglen - len(pkg))),
+                    "{}    {}".format((prefix % pkg), " " * (maxpkglen - len(pkg))),
                     noln=True,
                 )
 
@@ -150,10 +150,7 @@ class Check(command.Command, metaclass=command.autocommand):
             ctx.ui.warning(_("The following packages are broken:"))
             ctx.ui.info(util.format_by_columns(sorted(broken_pkgs)))
             if ctx.ui.confirm(_("Reinstall the broken packages?")):
-                try:
-                    pisi.api.install(broken_pkgs, reinstall=True)
-                except Exception as e:
-                    raise e
+                pisi.api.install(broken_pkgs, reinstall=True)
             else:
                 ctx.ui.info(_("Broken packages were not reinstalled."))
 

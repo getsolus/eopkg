@@ -34,7 +34,7 @@ Disabled repositories are not taken into account in operations
 
         for repo in self.args:
             if not self.repodb.has_repo(repo):
-                ctx.ui.warning(_(f"Repository '{repo}' does not exist. Cannot enable."))
+                ctx.ui.warning(_("Repository '%s' does not exist. Cannot enable.") % repo)
                 return
 
             pisi.api.set_repo_activity(repo, True)

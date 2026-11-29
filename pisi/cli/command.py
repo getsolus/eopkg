@@ -30,7 +30,7 @@ class autocommand(type):
             add_cmd(shortname)
 
 
-class Command(object):
+class Command:
     """generic help string for any command"""
 
     # class variables
@@ -69,7 +69,7 @@ class Command(object):
         import pisi
 
         self.parser = optparse.OptionParser(
-            usage=getattr(self, "__doc__"),
+            usage=self.__doc__,
             version="%prog " + pisi.__version__,
             formatter=PisiHelpFormatter(),
         )
@@ -231,7 +231,7 @@ class PackageOp(Command):
     """Abstract package operation command"""
 
     def __init__(self, args):
-        super(PackageOp, self).__init__(args)
+        super().__init__(args)
 
     def options(self, group):
         group.add_option(
@@ -261,7 +261,7 @@ class PackageOp(Command):
         )
 
     def init(self, database=True, write=True):
-        super(PackageOp, self).init(database, write)
+        super().init(database, write)
 
 
 class PisiHelpFormatter(optparse.HelpFormatter):
