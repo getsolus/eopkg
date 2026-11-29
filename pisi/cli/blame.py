@@ -79,5 +79,5 @@ Usage: blame <package> ... <package>
             package.history[hno].email,
         )
         s += _("Update Date: %s\n") % package.history[hno].date
-        s += "\n%s\n" % package.history[hno].comment
+        s += f"\n{package.history[hno].comment}\n"
         ctx.ui.info(s)

@@ -151,7 +151,7 @@ Usage: info <package1> <package2> ... <packagen>
 
         sort_by = self.options.sort_by
         if sort_by not in sort_map:
-            ctx.ui.error(_(f"Unknown sort-by option: {sort_by}"))
+            ctx.ui.error(_("Unknown sort-by option: %s") % sort_by)
 
         key_func, reverse = sort_map[sort_by]
         files.list.sort(key=key_func, reverse=reverse)
@@ -194,7 +194,7 @@ Usage: info <package1> <package2> ... <packagen>
 
     def installdb_info(self, package):
         if self.installdb.has_package(package):
-            metadata, files, repo = pisi.api.info_name(package, True)
+            metadata, files, _repo = pisi.api.info_name(package, True)
 
             if self.options.files or self.options.files_path:
                 self.print_files(files)
@@ -211,7 +211,7 @@ Usage: info <package1> <package2> ... <packagen>
 
     def packagedb_info(self, package, repo):
         if self.packagedb.has_package(package, repo):
-            metadata, files, repo = pisi.api.info_name(package, False, repo)
+            metadata, _files, repo = pisi.api.info_name(package, False, repo)
             if self.options.short:
                 ctx.ui.formatted_output(_("[binary] "), noln=True, column=" ")
             else:

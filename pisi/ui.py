@@ -4,11 +4,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 
-from pisi.events import Operation
 from pisi import util
+from pisi.events import Operation
 
 
 class PhaseHandle:
@@ -29,7 +29,6 @@ class PhaseHandle:
         :param total: Total units of work for this item (files, bytes, …).
         :param pkg_info: Optional :class:`~pisi.events.PkgInfo` with package metadata.
         """
-        pass
 
     def update_item(self, item_name: str, completed: int):
         """Progress update for an item.
@@ -37,19 +36,16 @@ class PhaseHandle:
         :param item_name: Name of the item.
         :param completed: Units completed so far.
         """
-        pass
 
     def finish_item(self, item_name: str):
         """An item has completed.
 
         :param item_name: Name of the item.
         """
-        pass
 
 
 class _NullPhaseHandle(PhaseHandle):
     """No-op handle — default when no frontend overrides `work_phase`."""
-    pass
 
 
 class UI:
@@ -63,7 +59,6 @@ class UI:
 
     def close(self):
         "cleanup stuff here"
-        pass
 
     def set_verbose(self, flag):
         self.show_verbose = flag
@@ -71,44 +66,37 @@ class UI:
     def set_debug(self, flag):
         self.show_debug = flag
 
-    def info(self, msg, verbose=False, noln=False):
+    def info(self, msg: str, verbose=False, noln=False):
         "give an informative message"
-        pass
 
-    def ack(self, msg):
+    def ack(self, msg: str):
         "inform the user of an important event and wait for acknowledgement"
-        pass
 
-    def debug(self, msg):
+    def debug(self, msg: str):
         "show debugging info"
         if self.show_debug:
             self.info("DEBUG: " + msg)
 
     def warning(self, msg):
         "warn the user"
-        pass
 
-    def error(self, msg):
+    def error(self, msg: str):
         "inform a (possibly fatal) error"
-        pass
 
     # FIXME: merge this with info, this just means "important message"
-    def action(self, msg):
+    def action(self, msg: str):
         "uh?"
-        pass
 
-    def choose(self, msg, list):
+    def choose(self, msg: str, opts: list):
         "ask the user to choose from a list of alternatives"
-        pass
 
-    def confirm(self, msg):
+    def confirm(self, msg: str):
         "ask a yes/no question"
         # default ui confirms everything
         return True
 
-    def status(self, msg=None):
+    def status(self, msg: str | None = None):
         "set status, if not given clear it"
-        pass
 
     def run_usysconf(self, *command: str) -> None:
         """Run the system configuration binary (usysconf).
@@ -124,7 +112,7 @@ class UI:
     @contextmanager
     def work_phase(
         self, num_items: int, op: Operation, *, total_units: int | None = None
-    ) -> Iterator[PhaseHandle]:
+    ) -> Generator[PhaseHandle]:
         """Context manager wrapping a phase of work (parallel or sequential).
 
         Frontends override this to display progress (e.g. Rich progress

@@ -4,7 +4,7 @@
 import locale
 import re
 import sys
-import tty
+import termios
 from contextlib import contextmanager
 
 import pisi
@@ -38,7 +38,7 @@ class CLI(pisi.ui.UI):
     "Command Line Interface"
 
     def __init__(self, show_debug=False, show_verbose=False):
-        super(CLI, self).__init__(show_debug, show_verbose)
+        super().__init__(show_debug, show_verbose)
         self.warnings = 0
         self.errors = 0
 
@@ -59,7 +59,7 @@ class CLI(pisi.ui.UI):
     def formatted_output(self, msg, verbose=False, noln=False, column=":"):
         key_width = 20
         line_format = "%(key)-20s%(column)s%(rest)s"
-        term_height, term_width = pisi.util.get_terminal_size()
+        _term_height, term_width = pisi.util.get_terminal_size()
 
         def find_whitespace(s, i):
             while s[i] not in (" ", "\t"):
@@ -89,7 +89,7 @@ class CLI(pisi.ui.UI):
             rest = align(rest)
             new_msg += line_format % {"key": key, "column": _column, "rest": rest}
             if not noln:
-                new_msg = "%s\n" % new_msg
+                new_msg = f"{new_msg}\n"
         msg = new_msg
         self.output(str(msg), verbose=verbose)
 
@@ -97,7 +97,7 @@ class CLI(pisi.ui.UI):
         # TODO: need to look at more kinds of info messages
         # let's cheat from KDE :)
         if not noln:
-            msg = "%s\n" % msg
+            msg = f"{msg}\n"
         self.output(str(msg), verbose=verbose)
 
     def warning(self, msg, verbose=False):
@@ -133,7 +133,7 @@ class CLI(pisi.ui.UI):
 
     def choose(self, msg, opts):
         msg = str(msg)
-        prompt = msg + pisi.util.colorize(" (%s)" % "/".join(opts), "red")
+        prompt = msg + pisi.util.colorize(" ({})".format("/".join(opts)), "red")
         while True:
             s = input(prompt)
             for opt in opts:
@@ -148,7 +148,7 @@ class CLI(pisi.ui.UI):
         no_expr = re.compile(locale.nl_langinfo(locale.NOEXPR))
 
         while True:
-            tty.tcflush(sys.stdin.fileno(), 0)
+            termios.tcflush(sys.stdin.fileno(), 0)
             prompt = msg + pisi.util.colorize(_(" (yes/no)"), "red")
             s = input(prompt)
 

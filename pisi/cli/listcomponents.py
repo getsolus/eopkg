@@ -63,4 +63,4 @@ repositories.
                 # if p in installed_list:
                 #    p = util.colorize(p, 'cyan')
                 p = p + " " * max(0, 15 - lenp)
-                ctx.ui.info("%s - %s " % (component.name, str(component.summary)))
+                ctx.ui.info(f"{component.name} - {str(component.summary)} ")

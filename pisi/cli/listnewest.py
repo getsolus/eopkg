@@ -93,6 +93,6 @@ packages from all repositories.
             package = self.packagedb.get_package(p, repo)
             lenp = len(p)
             p = p + " " * max(0, maxlen - lenp)
-            ctx.ui.info("%s - %s " % (p, str(package.summary)))
+            ctx.ui.info(f"{p} - {package.summary!s} ")
 
         print()

@@ -8,6 +8,7 @@ import pisi.context as ctx
 import pisi.db
 from pisi import translate as _
 from pisi.cli import command
+from pisi.util import colorize
 
 
 class Search(command.Command, metaclass=command.autocommand):
@@ -85,7 +86,7 @@ database.
             ctx.ui.error(_("No active repositories found"))
             return
 
-        replace = re.compile("(%s)" % "|".join(self.args), re.IGNORECASE)
+        replace = re.compile("({})".format("|".join(self.args)), re.IGNORECASE)
         lang = ctx.get_option("language")
         repo = ctx.get_option("repository")
         name = ctx.get_option("name")
@@ -115,16 +116,16 @@ database.
             name, summary = get_name_sum(pkg_info)
             lenp = len(name)
 
-            name = replace.sub(pisi.util.colorize(r"\1", "brightred"), name)
+            name = replace.sub(colorize(r"\1", "brightred"), name)
             if lang and lang in summary:
                 summary = replace.sub(
-                    pisi.util.colorize(r"\1", "brightred"), str(summary[lang])
+                    colorize(r"\1", "brightred"), str(summary[lang])
                 )
             else:
                 summary = replace.sub(
-                    pisi.util.colorize(r"\1", "brightred"), str(summary)
+                    colorize(r"\1", "brightred"), str(summary)
                 )
 
             name += " " * max(0, maxlen - lenp)
 
-            ctx.ui.info("%s - %s" % (name, summary))
+            ctx.ui.info(f"{name} - {summary}")

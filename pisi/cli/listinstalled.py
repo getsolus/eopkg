@@ -113,7 +113,7 @@ Usage: list-installed
             )
 
         auto_installed = (
-            self.installdb.list_auto_installed() if self.options.explicit else list()
+            self.installdb.list_auto_installed() if self.options.explicit else []
         )
 
         for pkg in installed:
@@ -132,7 +132,7 @@ Usage: list-installed
                 ctx.ui.info("%-20s  |%s" % (package.name, inst_info.one_liner()))
             else:
                 package.name = package.name + " " * (maxlen - len(package.name))
-                ctx.ui.info("%s - %s" % (package.name, str(package.summary)))
+                ctx.ui.info(f"{package.name} - {str(package.summary)}")
 
     def run_automatic_only(self):
         """
@@ -155,4 +155,4 @@ Usage: list-installed
             if not owner:
                 owner = _("Orphaned package")
             orphan_print += " " * max(0, maxlen - len(orphan))
-            ctx.ui.info("%s - %s " % (orphan_print, str(owner)))
+            ctx.ui.info(f"{orphan_print} - {owner!s} ")

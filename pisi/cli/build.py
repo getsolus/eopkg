@@ -200,7 +200,7 @@ class Build(command.Command, metaclass=command.autocommand):
                 if format == pisi.package.Package.default_format:
                     ctx.ui.info(_("  %s (default)") % format)
                 else:
-                    ctx.ui.info("  %s" % format)
+                    ctx.ui.info(f"  {format}")
             return
 
         self.init()
