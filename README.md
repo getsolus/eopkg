@@ -21,18 +21,13 @@ There are two parts to updating translations: compiling the strings to be transl
 
 First, you need to have the Transifex CLI tool installed. If you do not have it installed, check out [their webpage](https://developers.transifex.com/docs/cli#installation) for instructions.
 
-To compile the strings and push them to Transifex, run:
+To compile the strings for translation, run:
 
 ```bash
 ./update_pot.sh
-tx push -s
 ```
 
-To pull updated translations, run:
-
-```bash
-tx pull
-```
+These will automatically be pushed to transiflex and translation updates will automatically be created as Pull Requests.
 
 When `eopkg` is built, the build system will then compile the translations into a format usable by Python.
 
