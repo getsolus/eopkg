@@ -354,7 +354,7 @@ class RichPhaseHandle(pisi.ui.PhaseHandle):
         done_label = self.op.done_label if self.op is not None else self.label
         version = self._display_version(self._pkg_infos.pop(item_name, None))
         if version:
-            line = (_("[green]%s[reset] %s %s") % (done_label, item_name, version))
+            line = (f"[green]{done_label}[reset] {item_name} {version}")
         else:
-            line = (_("[green]%s[reset] %s") % (done_label, item_name))
+            line = (f"[green]{done_label}[reset] {item_name}")
         self.overall_progress.console.print(line, highlight=False)
