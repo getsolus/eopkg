@@ -14,7 +14,7 @@ from pisi import translate as _
 class EventInfo:
     """Static metadata for an operation type."""
 
-    name: str  # canonical name
+    name: str  # canonical name (untranslated)
     label: str  # present participle, e.g. "Installing"
     done_label: str  # past tense, e.g. "Installed"
 
@@ -30,16 +30,19 @@ class Operation(Enum):
         op.done_label       # "Installed"
     """
 
-    INSTALL = EventInfo(_("install"), _("Installing"), _("Installed"))
-    REINSTALL = EventInfo(_("reinstall"), _("Reinstalling"), _("Reinstalled"))
-    UPGRADE = EventInfo(_("upgrade"), _("Upgrading"), _("Upgraded"))
-    DOWNGRADE = EventInfo(_("downgrade"), _("Downgrading"), _("Downgraded"))
-    REMOVE = EventInfo(_("remove"), _("Removing"), _("Removed"))
-    CONFIGURE = EventInfo(_("configure"), _("Configuring"), _("Configured"))
-    DOWNLOAD = EventInfo(_("download"), _("Downloading"), _("Downloaded"))
-    UPDATE_REPO = EventInfo(_("update-repo"), _("Updating repo"), _("Updated repo"))
-    SYSTEM_CONF = EventInfo(_("system-conf"), _("System config"), _("System configured"))
-    SNAPSHOT = EventInfo(_("snapshot"), _("Snapshotting"), _("Snapshotted"))
+    INSTALL = EventInfo("install", _("Installing"), _("Installed"))
+    REINSTALL = EventInfo("reinstall", _("Reinstalling"), _("Reinstalled"))
+    UPGRADE = EventInfo("upgrade", _("Upgrading"), _("Upgraded"))
+    DOWNGRADE = EventInfo("downgrade", _("Downgrading"), _("Downgraded"))
+    REMOVE = EventInfo("remove", _("Removing"), _("Removed"))
+    CONFIGURE = EventInfo("configure", _("Configuring"), _("Configured"))
+    DOWNLOAD = EventInfo("download", _("Downloading"), _("Downloaded"))
+    REPOUPDATE = EventInfo(
+        "repoupdate", _("Updating repositories"), _("Updated repositories")
+    )
+    SYSTEM_CONF = EventInfo("system-conf", _("System config"), _("System configured"))
+    SNAPSHOT = EventInfo("snapshot", _("Snapshotting"), _("Snapshotted"))
+    TAKEBACK = EventInfo("takeback", _("Taking back"), _("Taken back"))
 
     @property
     def label(self) -> str:
