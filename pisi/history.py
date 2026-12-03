@@ -8,7 +8,35 @@ from functools import cmp_to_key
 from pisi import context as ctx
 from pisi import Error
 from pisi import translate as _
+from pisi.events import Operation as EventOperation
 from pisi.pxml import autoxml, xmlfile
+
+
+# Valid package operations
+_HISTORY_OPERATIONS = frozenset(
+    op.value.name
+    for op in (
+        EventOperation.INSTALL,
+        EventOperation.REINSTALL,
+        EventOperation.UPGRADE,
+        EventOperation.DOWNGRADE,
+        EventOperation.REMOVE,
+        EventOperation.SNAPSHOT,
+    )
+)
+
+# Valid history operations
+_LOGGABLE_OPERATIONS = frozenset(
+    op.value.name
+    for op in (
+        EventOperation.INSTALL,
+        EventOperation.UPGRADE,
+        EventOperation.REMOVE,
+        EventOperation.SNAPSHOT,
+        EventOperation.TAKEBACK,
+        EventOperation.REPOUPDATE,
+    )
+)
 
 
 class PackageInfo(metaclass=autoxml.autoxml):
@@ -98,14 +126,7 @@ class History(xmlfile.XmlFile, metaclass=autoxml.autoxml):
     t_Operation = [Operation, autoxml.MANDATORY]
 
     def create(self, operation):
-        if operation not in [
-            "upgrade",
-            "remove",
-            "install",
-            "snapshot",
-            "takeback",
-            "repoupdate",
-        ]:
+        if operation not in _LOGGABLE_OPERATIONS:
             raise Error(_("Unknown package operation"))
 
         opno = self._get_latest()
@@ -126,14 +147,7 @@ class History(xmlfile.XmlFile, metaclass=autoxml.autoxml):
 
     # @param otype is currently only used to hold if an upgrade is from "delta"
     def add(self, pkgBefore=None, pkgAfter=None, operation=None, otype=None):
-        if operation not in [
-            "upgrade",
-            "remove",
-            "install",
-            "reinstall",
-            "downgrade",
-            "snapshot",
-        ]:
+        if operation not in _HISTORY_OPERATIONS:
             raise Error(_("Unknown package operation"))
 
         package = Package()
