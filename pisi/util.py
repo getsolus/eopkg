@@ -555,7 +555,10 @@ def uncompress(patchFile, compressType="gz", targetDir=""):
     if compressType not in formats:
         raise Error(_("Compression type is not valid: '%s'") % compressType)
 
-    archive = pisi.archive.Archive(patchFile, compressType)
+    # Local import to avoid a circular import: pisi.archive imports pisi.util.
+    from pisi.archive import Archive
+
+    archive = Archive(patchFile, compressType)
     try:
         archive.unpack(targetDir)
     except Exception as msg:
@@ -918,14 +921,14 @@ def colorize(msg, color):
 
 
 def config_changed(config_file):
-    fpath = pisi.util.join_path(ctx.config.dest_dir(), config_file.path)
+    fpath = join_path(ctx.config.dest_dir(), config_file.path)
     if os.path.exists(fpath) and not os.path.isdir(fpath):
         if os.path.islink(fpath):
             f = os.readlink(fpath)
-            if os.path.exists(f) and pisi.util.sha1_data(f) != config_file.hash:
+            if os.path.exists(f) and sha1_data(f) != config_file.hash:
                 return True
         else:
-            if pisi.util.sha1_file(fpath) != config_file.hash:
+            if sha1_file(fpath) != config_file.hash:
                 return True
     return False
 

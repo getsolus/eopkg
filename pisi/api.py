@@ -11,6 +11,7 @@ import pisi.atomicoperations
 import pisi.blacklist
 import pisi.config
 import pisi.configfile
+import pisi.conflict
 import pisi.context as ctx
 import pisi.db
 import pisi.db.componentdb
@@ -29,9 +30,11 @@ import pisi.operations.history
 import pisi.operations.install
 import pisi.operations.remove
 import pisi.operations.upgrade
+import pisi.package
 import pisi.pgraph as pgraph
 import pisi.signalhandler as signalhandler
 import pisi.uri
+import pisi.urlcheck
 import pisi.util
 from pisi import translate as _
 from pisi.events import Operation, PkgInfo
@@ -45,7 +48,7 @@ def locked(func):
     def wrapper(*__args, **__kw):
         try:
             lock = open(
-                pisi.util.join_path(pisi.context.config.lock_dir(), "pisi"), "w"
+                pisi.util.join_path(ctx.config.lock_dir(), "pisi"), "w"
             )
         except IOError:
             raise pisi.errors.PrivilegeError(

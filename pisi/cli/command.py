@@ -8,6 +8,7 @@ import sys
 import pisi
 from pisi import context as ctx
 from pisi import translate as _
+from pisi.cli import CLI, Error, printu
 
 
 class autocommand(type):
@@ -16,12 +17,12 @@ class autocommand(type):
         Command.cmd.append(cls)
         name = getattr(cls, "name", None)
         if name is None:
-            raise pisi.cli.Error(_("Command lacks name"))
+            raise Error(_("Command lacks name"))
         longname, shortname = name
 
         def add_cmd(cmd):
             if cmd in Command.cmd_dict:
-                raise pisi.cli.Error(_("Duplicate command %s") % cmd)
+                raise Error(_("Duplicate command %s") % cmd)
             else:
                 Command.cmd_dict[cmd] = cls
 
@@ -58,7 +59,7 @@ class Command:
             return Command.cmd_dict[cmd](args)
 
         if fail:
-            raise pisi.cli.Error(_("Unrecognized command: %s") % cmd)
+            raise Error(_("Unrecognized command: %s") % cmd)
         else:
             return None
 
@@ -66,8 +67,6 @@ class Command:
 
     def __init__(self, args=None):
         # now for the real parser
-        import pisi
-
         self.parser = optparse.OptionParser(
             usage=self.__doc__,
             version="%prog " + pisi.__version__,
@@ -166,13 +165,13 @@ class Command:
 
     def process_opts(self):
         if self.options.username or self.options.password:
-            raise pisi.cli.Error(_("HTTP Basic-Auth is no longer supported. Please reconfigure your repository."))
+            raise Error(_("HTTP Basic-Auth is no longer supported. Please reconfigure your repository."))
 
         # make destdir absolute
         if self.options.destdir:
             d = str(self.options.destdir)
             if not os.path.exists(d):
-                pisi.cli.printu(
+                printu(
                     _("Destination directory %s does not exist. Creating directory.\n")
                     % d
                 )
@@ -183,18 +182,18 @@ class Command:
         """initialize eopkg components"""
 
         if self.options:
-            ui = pisi.cli.CLI(self.options.debug, self.options.verbose)
+            ui = CLI(self.options.debug, self.options.verbose)
         else:
-            ui = pisi.cli.CLI()
+            ui = CLI()
 
-        if write and not os.access(pisi.context.config.packages_dir(), os.W_OK):
+        if write and not os.access(ctx.config.packages_dir(), os.W_OK):
             try:
                 # https://stackoverflow.com/a/73807992
                 # --keep-cwd fixes a bug where eopkg does not preserve
                 # the working directory when installing a .eopkg file
                 os.execv('/usr/bin/pkexec',  ['/usr/bin/pkexec', '--keep-cwd'] + sys.argv)
             except:
-                raise pisi.cli.Error(_("You have to be root for this operation."))
+                raise Error(_("You have to be root for this operation."))
 
         ctx.ui = ui
         ctx.config.set_options(self.options)

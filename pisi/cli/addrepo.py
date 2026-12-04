@@ -7,7 +7,7 @@ import pisi.api
 import pisi.context as ctx
 import pisi.db
 from pisi import translate as _
-from pisi.cli import command
+from pisi.cli import Error, command
 
 
 class AddRepo(command.Command, metaclass=command.autocommand):
@@ -77,7 +77,7 @@ NB: We support only local files (e.g., /a/b/c) and http:// URIs at the moment
                     pisi.api.update_repo(name)
                 except (OSError, pisi.Error):
                     pisi.api.remove_repo(name)
-                    raise pisi.cli.Error(_("%s repository could not be reached. Removing %s from system.") % name)
+                    raise Error(_("%s repository could not be reached. Removing %s from system.") % name)
         else:
             self.help()
             return

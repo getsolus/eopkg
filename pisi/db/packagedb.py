@@ -15,18 +15,21 @@ import iksemel
 import pisi.context
 import pisi.db
 import pisi.db.itembyrepo
-import pisi.db.lazydb as lazydb
 import pisi.dependency
 import pisi.metadata
 import pisi.package
+import pisi.pxml.autoxml
+import pisi.relation
+import pisi.replace
 import pisi.uri
 from pisi import Error
 from pisi import translate as _
+from pisi.db.lazydb import LazyDB
 
 
-class PackageDB(lazydb.LazyDB):
+class PackageDB(LazyDB):
     def __init__(self):
-        lazydb.LazyDB.__init__(self, cacheable=True)
+        LazyDB.__init__(self, cacheable=True)
 
     def init(self):
         self.__package_nodes = {}  # Packages

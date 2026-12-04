@@ -14,7 +14,6 @@ import zipfile
 import lzma_mt
 
 # eopkg modules
-import pisi
 import pisi.context as ctx
 import pisi.util as util
 from pisi import translate as _
@@ -553,7 +552,7 @@ class Archive7Zip(ArchiveBase):
 
     def __init__(self, file_path, arch_type="7z"):
         super(Archive7Zip, self).__init__(file_path, arch_type)
-        self.cmd = pisi.util.search_executable(arch_type)
+        self.cmd = util.search_executable(arch_type)
         if not self.cmd:
             raise ArchiveHandlerNotInstalled
 
@@ -565,7 +564,7 @@ class Archive7Zip(ArchiveBase):
         """Unpack 7z archive to a given target directory(target_dir)."""
 
         # e.g. 7z x -bd -o<target_directory> <archive.7z>
-        pisi.util.run_batch("%s x -bd -o%s %s" % (self.cmd, target_dir, self.file_path))
+        util.run_batch("%s x -bd -o%s %s" % (self.cmd, target_dir, self.file_path))
 
 
 class ArchiveZip(ArchiveBase):

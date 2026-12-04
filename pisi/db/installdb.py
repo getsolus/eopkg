@@ -6,8 +6,6 @@
 
 import os
 import re
-from pisi import translate as _
-from pisi import Error
 
 import iksemel
 
@@ -16,8 +14,13 @@ import pisi
 import pisi.context as ctx
 import pisi.dependency
 import pisi.files
+import pisi.metadata
+import pisi.pxml.autoxml
+import pisi.specfile
 import pisi.util
-import pisi.db.lazydb as lazydb
+from pisi import Error
+from pisi import translate as _
+from pisi.db.lazydb import LazyDB
 
 
 class InstallDBError(pisi.Error):
@@ -60,9 +63,9 @@ class InstallInfo:
         return s
 
 
-class InstallDB(lazydb.LazyDB):
+class InstallDB(LazyDB):
     def __init__(self):
-        lazydb.LazyDB.__init__(self, cacheable=True, cachedir=ctx.config.packages_dir())
+        LazyDB.__init__(self, cacheable=True, cachedir=ctx.config.packages_dir())
 
     def init(self):
         self.installed_db = self.__generate_installed_pkgs()

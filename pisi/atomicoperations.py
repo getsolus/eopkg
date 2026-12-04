@@ -14,9 +14,12 @@ from collections.abc import Callable
 import pisi
 import pisi.context as ctx
 import pisi.db
+import pisi.db.filesdb
 import pisi.files
 import pisi.operations.delta
+import pisi.operations.remove
 import pisi.operations.upgrade
+import pisi.package
 import pisi.version
 from pisi import translate as _
 from pisi import util

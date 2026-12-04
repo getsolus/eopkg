@@ -1,22 +1,23 @@
 # SPDX-FileCopyrightText: 2005-2011 TUBITAK/UEKAE, 2013-2017 Ikey Doherty, Solus Project
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+import os
 import re
-from pisi import translate as _
-from pisi import Error
 
 import pisi
-import pisi.db.repodb
-import pisi.db.itembyrepo
 import pisi.component
-import pisi.db.lazydb as lazydb
+import pisi.db.itembyrepo
+import pisi.db.repodb
+import pisi.pxml.autoxml
+from pisi import Error
 from pisi import context as ctx
-import os
+from pisi import translate as _
+from pisi.db.lazydb import LazyDB
 
 
-class ComponentDB(lazydb.LazyDB):
+class ComponentDB(LazyDB):
     def __init__(self):
-        lazydb.LazyDB.__init__(self, cacheable=True)
+        LazyDB.__init__(self, cacheable=True)
 
     def init(self):
         component_nodes = {}

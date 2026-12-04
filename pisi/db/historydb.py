@@ -5,10 +5,10 @@ import os
 
 from pisi import context as ctx
 from pisi import history, util
-from pisi.db import lazydb
+from pisi.db.lazydb import LazyDB
 
 
-class HistoryDB(lazydb.LazyDB):
+class HistoryDB(LazyDB):
     def init(self):
         self.__logs = self.__generate_history()
         self.history = history.History()
