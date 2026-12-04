@@ -14,7 +14,6 @@ from importlib import resources
 import pisi
 import pisi.configfile
 import pisi.util
-from pisi import context as ctx
 from pisi import translate as _
 
 
@@ -93,6 +92,10 @@ class Config(object, metaclass=pisi.util.Singleton):
                 self.__dest_dir = self.values.general.destinationdirectory
 
             if not os.path.exists(self.__dest_dir):
+                # Imported lazily to avoid a circular import: context imports
+                # Config to initialise the shared configuration instance.
+                from pisi import context as ctx
+
                 ctx.ui.warning(
                     _("Destination directory %s does not exist. " "Creating it.")
                     % self.__dest_dir
@@ -159,7 +162,3 @@ class Config(object, metaclass=pisi.util.Singleton):
             return sysdir
         else:
             return userdir
-
-
-# TODO: remove this
-config = Config()

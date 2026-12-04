@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 
+from __future__ import annotations
+
 import atexit
 import gettext
-import importlib
 import locale
 import logging
 import logging.handlers
@@ -19,7 +20,7 @@ try:
     locale.setlocale(locale.LC_ALL, "")
 except locale.Error as e:
     print(f"Unable to set locale: {e}")
-    print("")
+    print()
 
 _localeres = files("pisi.data").joinpath("locale")
 if _localeres.is_dir():
@@ -38,7 +39,7 @@ ngettext = lang.ngettext
 
 __version__ = "6.0.1"
 
-__all__ = ["api", "configfile", "db"]
+__all__ = ["Error", "Exception", "init_logging", "ngettext", "translate"]
 
 
 # FIXME: Exception shadows builtin Exception. This is no good.
@@ -60,10 +61,9 @@ class Error(Exception):
     pass
 
 
-# Keep these imports here, not on top of the file!
-# It's a circular dependency otherwise.
-import pisi.api
-import pisi.config
+# Keep this import here, not on top of the file! It relies on the names
+# defined above (translate, Error, ...), which would otherwise be a
+# circular import.
 from pisi import context as ctx
 
 
@@ -88,9 +88,13 @@ def _cleanup():
         ctx.loghandler.flush()
         ctx.log.removeHandler(ctx.loghandler)
 
-    filesdb = pisi.db.filesdb.FilesDB()
-    if filesdb.is_initialized():
-        filesdb.close()
+    # Do not import the DB modules just to shut them down; only close
+    # the file DB if something already loaded it.
+    filesdb_module = sys.modules.get("pisi.db.filesdb")
+    if filesdb_module is not None:
+        filesdb = filesdb_module.FilesDB()
+        if filesdb.is_initialized():
+            filesdb.close()
 
     if ctx.build_leftover and os.path.exists(ctx.build_leftover):
         os.unlink(ctx.build_leftover)
@@ -98,12 +102,6 @@ def _cleanup():
     ctx.ui.close()
     signal_handler.enable_signal(signal.SIGINT)
 
-
-# Hack for pisi to work with non-patched Python. pisi needs
-# lots of work for not doing this.
-importlib.reload(sys)
-
 atexit.register(_cleanup)
 
-ctx.config = pisi.config.Config()
 init_logging()
