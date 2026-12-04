@@ -14,6 +14,7 @@ from ordered_set import OrderedSet as set
 import pisi
 import pisi.context as ctx
 import pisi.db
+import pisi.operations.upgrade
 import pisi.ui
 from pisi import (
     Error,
@@ -187,8 +188,8 @@ def worker_init(queue, options):
     interpreter that re-imports modules with default config)."""
     global _worker_progress_queue
     _worker_progress_queue = queue
-    pisi.api.set_userinterface(pisi.ui.UI())
-    pisi.api.set_options(options)
+    ctx.ui = pisi.ui.UI()
+    ctx.config.set_options(options)
     # Workers must not save caches — they would race writing the same
     # pickle files. The main process handles cache updates after
     # all workers finish and database operations are serialized.
@@ -655,7 +656,7 @@ def plan_install_pkg_names(A):
     # Check if updates are available to opt into the slow path
     available_updates = []
     if not ctx.get_option("ignore_revdeps_of_deps_check"):
-        available_updates = pisi.api.list_upgradable()
+        available_updates = pisi.operations.upgrade.list_upgradable()
 
     G_f = pgraph.PGraph(packagedb)  # construct G_f
 
