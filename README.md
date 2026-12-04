@@ -1,19 +1,6 @@
 # eopkg package manager
 
-Fork of the PiSi Package Manager, originally from Pardus Linux, and adapted/maintained during the lifetime of SolusOS, EvolveOS and Solus.
-
-The python3 port is now the main development branch.
-
-## FilesDB on-disk version format 4
-
-From version 4.1.5, eopkg.py3/bin will be using a FILESDB_FORMAT_VERSION = 4 versioned gdbm/dbm.gnu format
-`/var/lib/eopkg/info/files.db` database, and will auto-regen its FilesDB cache if it encounters
-anything but the above.
-
-In earlier versions, eopkg.py3 was using an unversioned gdbm/dbm.gnu format `/var/lib/eopkg/info/files.db` database.
-
-This implies that from version 4.1.5 and forward, eopkg.py3/bin will need to be built with gdbm support, but no
-longer needs to be built with bsddb/db5 support (for which upstream CPython support was dropped in 3.9 anyway).
+Fork of the PiSi (Packages Installed Successfully as Intended) Package Manager, originally from Pardus Linux, and adapted/maintained during the lifetime of SolusOS, EvolveOS and Solus.
 
 ## Updating translations
 
@@ -37,7 +24,7 @@ When `eopkg` is built, the build system will then compile the translations into 
 
 On e.g. RHEL 9.x compatible distros, install the following:
 
-`sudo dnf install python3.11-pip-wheel python3.11-devel python3.11 python3.11-libs`
+`sudo dnf install python-pip-wheel python-devel python python-libs`
 
 On other distributions, install the equivalent packages.
 
