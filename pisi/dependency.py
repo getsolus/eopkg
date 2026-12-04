@@ -6,7 +6,6 @@
 from pisi import translate as _
 
 import pisi.relation
-import pisi.db
 import pisi.pxml.autoxml as autoxml
 
 
@@ -45,6 +44,9 @@ class Dependency(pisi.relation.Relation):
         return pisi.relation.installed_package_satisfies(self)
 
     def satisfied_by_repo(self):
+        # Local import to break the dependency <-> db import cycle.
+        import pisi.db
+
         packagedb = pisi.db.packagedb.PackageDB()
         pkgconfig32 = False
         if self.type == "pkgconfig":
