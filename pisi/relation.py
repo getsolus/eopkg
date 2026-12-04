@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2005-2011 TUBITAK/UEKAE, 2013-2017 Ikey Doherty, Solus Project
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+# autoxml generates __init__ and assigns these attributes at runtime.
+# pyright: reportUninitializedInstanceVariable=false
+
 import pisi
 import pisi.version
 import pisi.pxml.autoxml as autoxml
@@ -8,12 +11,19 @@ import pisi.pxml.autoxml as autoxml
 
 class Relation(metaclass=autoxml.autoxml):
     s_Package = [autoxml.String, autoxml.MANDATORY]
+    package: "str"
     a_version = [autoxml.String, autoxml.OPTIONAL]
+    version: "str | None"
     a_versionFrom = [autoxml.String, autoxml.OPTIONAL]
+    versionFrom: "str | None"
     a_versionTo = [autoxml.String, autoxml.OPTIONAL]
+    versionTo: "str | None"
     a_release = [autoxml.String, autoxml.OPTIONAL]
+    release: "str | None"
     a_releaseFrom = [autoxml.String, autoxml.OPTIONAL]
+    releaseFrom: "str | None"
     a_releaseTo = [autoxml.String, autoxml.OPTIONAL]
+    releaseTo: "str | None"
 
     def satisfies_relation(self, version, release):
         if self.version and version != self.version:
