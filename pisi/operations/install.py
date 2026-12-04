@@ -14,17 +14,20 @@ from ordered_set import OrderedSet as set
 import pisi
 import pisi.context as ctx
 import pisi.db
-import pisi.operations.upgrade
+import pisi.db.filesdb
+import pisi.file
+import pisi.package
 import pisi.ui
+import pisi.uri
 from pisi import (
     Error,
     atomicoperations,
     events,
-    operations,
     pgraph,
     signalhandler,
     util,
 )
+from pisi.operations import helper, remove, upgrade
 from pisi import translate as _
 
 BASELAYOUT_PKG = "baselayout"
@@ -331,7 +334,7 @@ def install_pkg_names(packages, reinstall=False):
 
     # The user may have passed providers e.g. 'pkgconfig(foo)'
     # Ensure these get resolved to the underlying package name
-    packages = operations.helper.resolve_provider_matches(packages)
+    packages = helper.resolve_provider_matches(packages)
 
     deduped_packages = packages
 
@@ -355,7 +358,7 @@ def install_pkg_names(packages, reinstall=False):
         ctx.ui.info(_("No packages to install."))
         return True
 
-    packages |= operations.upgrade.upgrade_base(packages)
+    packages |= upgrade.upgrade_base(packages)
 
     if not ctx.config.get_option("ignore_dependency"):
         graph, order = plan_install_pkg_names(packages)
@@ -374,7 +377,7 @@ def install_pkg_names(packages, reinstall=False):
         ctx.ui.info(util.format_by_columns(sorted(order)))
 
     # Figure out the total download size
-    total_size, cached_size = operations.helper.calculate_download_sizes(order)
+    total_size, cached_size = helper.calculate_download_sizes(order)
     total_size, symbol = util.human_readable_size(total_size)
     ctx.ui.info(
         util.colorize(
@@ -395,10 +398,10 @@ def install_pkg_names(packages, reinstall=False):
             return False
 
     # Resolve resources
-    resources = operations.helper.get_download_info(order)
+    resources = helper.get_download_info(order)
 
     # Fetch packages concurrently
-    operations.helper.fetch_packages(order)
+    helper.fetch_packages(order)
 
     # Verify hashes and instantiate Install objects
     install_ops = []
@@ -418,17 +421,17 @@ def install_pkg_names(packages, reinstall=False):
 
     # Remove conflicting packages
     if not ctx.get_option("ignore_package_conflicts"):
-        conflicts = operations.helper.check_conflicts(order, packagedb)
+        conflicts = helper.check_conflicts(order, packagedb)
 
         if conflicts:
-            operations.remove.remove_conflicting_packages(conflicts)
+            remove.remove_conflicting_packages(conflicts)
 
     # Check all packages' relations before installing anything
     for install_op in install_ops:
         install_op.check_relations(set(order))
 
     # Which packages need to be marked as automatically installed
-    automatic = operations.helper.extract_automatic(packages, order)
+    automatic = helper.extract_automatic(packages, order)
 
     # Actually do the thing
     run_install_ops(
@@ -456,7 +459,7 @@ def install_pkg_files(package_URIs, reinstall=False):
             if not x.endswith(ctx.const.delta_package_suffix) and x.endswith(
                 ctx.const.package_suffix
             ):
-                pkg_name, pkg_version = pisi.util.parse_package_name(
+                pkg_name, pkg_version = util.parse_package_name(
                     os.path.basename(x)
                 )
                 if installdb.has_package(pkg_name):
@@ -619,9 +622,9 @@ def install_pkg_files(package_URIs, reinstall=False):
         G_f.write_graphviz(sys.stdout)
     order = G_f.topological_sort()
     if not ctx.get_option("ignore_package_conflicts"):
-        conflicts = operations.helper.check_conflicts(order, packagedb)
+        conflicts = helper.check_conflicts(order, packagedb)
         if conflicts:
-            operations.remove.remove_conflicting_packages(conflicts)
+            remove.remove_conflicting_packages(conflicts)
     order = plan_deterministic_install_order(order)
     order.reverse()
     ctx.ui.info(_("Installation order: ") + util.strlist(order))
@@ -656,7 +659,7 @@ def plan_install_pkg_names(A):
     # Check if updates are available to opt into the slow path
     available_updates = []
     if not ctx.get_option("ignore_revdeps_of_deps_check"):
-        available_updates = pisi.operations.upgrade.list_upgradable()
+        available_updates = upgrade.list_upgradable()
 
     G_f = pgraph.PGraph(packagedb)  # construct G_f
 

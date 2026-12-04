@@ -7,10 +7,13 @@ from ordered_set import OrderedSet as set
 
 import pisi
 import pisi.blacklist
+import pisi.conflict
 import pisi.context as ctx
 import pisi.db
-from pisi import Error, atomicoperations, events, operations, pgraph, util
+import pisi.version
+from pisi import Error, atomicoperations, events, pgraph, util
 from pisi import translate as _
+from pisi.operations import helper, install, remove
 
 
 def check_update_actions(packages):
@@ -166,7 +169,7 @@ def upgrade(packages=[], repo=None):
     ctx.ui.info(util.format_by_columns(sorted(order)))
 
     # Figure out the total download size
-    total_size, cached_size = operations.helper.calculate_download_sizes(order)
+    total_size, cached_size = helper.calculate_download_sizes(order)
     total_size, symbol = util.human_readable_size(total_size)
     ctx.ui.info(
         util.colorize(
@@ -189,10 +192,10 @@ def upgrade(packages=[], repo=None):
         return False
 
     # Resolve resources
-    resources = operations.helper.get_download_info(order)
+    resources = helper.get_download_info(order)
 
     # Fetch packages concurrently
-    operations.helper.fetch_packages(order)
+    helper.fetch_packages(order)
 
     # Verify hashes and instantiate Install objects
     install_ops = []
@@ -215,25 +218,23 @@ def upgrade(packages=[], repo=None):
     # Detect package conflicts
     conflicts = []
     if not ctx.get_option("ignore_package_conflicts"):
-        conflicts = operations.helper.check_conflicts(order, packagedb)
+        conflicts = helper.check_conflicts(order, packagedb)
 
     # Handle package conflicts
     if conflicts:
-        operations.remove.remove_conflicting_packages(conflicts)
+        remove.remove_conflicting_packages(conflicts)
 
-    operations.remove.remove_obsoleted_packages()
+    remove.remove_obsoleted_packages()
 
     # Check all packages' relations before installing anything
     for install_op in install_ops:
         install_op.check_relations(set(order))
 
     # Which packages need to be marked as automatically installed
-    automatic = operations.helper.extract_automatic(packages, order)
-
-    from pisi.operations.install import run_install_ops
+    automatic = helper.extract_automatic(packages, order)
 
     # Actually do the thing
-    run_install_ops(
+    install.run_install_ops(
         install_ops,
         ask_reinstall=True,
         apply_automatic=automatic,
@@ -378,7 +379,7 @@ def plan_upgrade(A, force_replaced=True, replaces=None):
         G_f.write_graphviz(sys.stdout)
 
     order = G_f.topological_sort()
-    order = operations.install.plan_deterministic_install_order(order)
+    order = install.plan_deterministic_install_order(order)
     order.reverse()
     return G_f, order
 
@@ -403,7 +404,7 @@ def upgrade_base(A=set()):
                     _("Safety switch forces the installation of following packages:")
                 )
                 ctx.ui.info(util.format_by_columns(sorted(extra_installs)))
-            G_f, install_order = operations.install.plan_install_pkg_names(
+            G_f, install_order = install.plan_install_pkg_names(
                 extra_installs
             )
             extra_upgrades = [
@@ -444,7 +445,7 @@ def upgrade_base(A=set()):
                     )
                 )
             install_and_upgrade_order = (
-                operations.install.plan_deterministic_install_order(
+                install.plan_deterministic_install_order(
                     install_and_upgrade_order
                 )
             )

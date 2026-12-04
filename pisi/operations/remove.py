@@ -10,8 +10,7 @@ import pisi.context as ctx
 import pisi.db
 from pisi import Error, atomicoperations, events, pgraph, util
 from pisi import translate as _
-from pisi.operations import helper
-from pisi.operations.install import _run_parallel, remove_pkg_worker
+from pisi.operations import helper, install
 
 
 def remove(
@@ -148,8 +147,8 @@ in the respective order to satisfy dependencies:
         (op.package_name, op.files)
         for op in remove_ops
     ]
-    _run_parallel(
-        remove_pkg_worker, arg_list, remove_ops,
+    install._run_parallel(
+        install.remove_pkg_worker, arg_list, remove_ops,
         oncompletion_cb=post_removal_callback,
         op=events.Operation.REMOVE,
     )
