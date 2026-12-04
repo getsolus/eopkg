@@ -6,6 +6,7 @@
 import os
 import sys
 import pisi
+import pisi.api
 
 
 def show_info(filename):

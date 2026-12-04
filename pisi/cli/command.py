@@ -5,7 +5,7 @@ import optparse
 import os
 import sys
 
-import pisi.api
+import pisi
 from pisi import context as ctx
 from pisi import translate as _
 
@@ -196,14 +196,14 @@ class Command:
             except:
                 raise pisi.cli.Error(_("You have to be root for this operation."))
 
-        pisi.api.set_userinterface(ui)
-        pisi.api.set_options(self.options)
+        ctx.ui = ui
+        ctx.config.set_options(self.options)
 
         # Disable configuration for destdir ops (ISO builds and such)
         if self.options.destdir and self.options.destdir != "/":
-            pisi.api.set_can_configure(False)
+            ctx.can_usysconf = False
         else:
-            pisi.api.set_can_configure(not ctx.get_option("ignore_comar"))
+            ctx.can_usysconf = not ctx.get_option("ignore_comar")
 
     def get_name(self):
         return self.__class__.name

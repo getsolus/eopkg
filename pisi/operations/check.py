@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: 2005-2011 TUBITAK/UEKAE, 2013-2017 Ikey Doherty, Solus Project
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-from copy import deepcopy
 import os
+from copy import deepcopy
+
 import pisi
 import pisi.context as ctx
-
-from pisi import translate as _
+import pisi.db
+import pisi.util
 
 
 def file_corrupted(pfile):
