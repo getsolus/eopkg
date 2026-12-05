@@ -7,6 +7,9 @@ files are specification files for eopkg source packages. This module
 provides read and write routines for PSPEC files.
 """
 
+# autoxml generates __init__ and assigns these attributes at runtime.
+# pyright: reportUninitializedInstanceVariable=false
+
 # standard python modules
 import os.path
 
@@ -32,7 +35,9 @@ class Error(pisi.Error):
 
 class Packager(metaclass=autoxml.autoxml):
     t_Name = [autoxml.Text, autoxml.MANDATORY]
+    name: "str"
     t_Email = [autoxml.String, autoxml.MANDATORY]
+    email: "str"
 
     def __str__(self):
         s = "%s <%s>" % (self.name, self.email)
@@ -41,10 +46,15 @@ class Packager(metaclass=autoxml.autoxml):
 
 class AdditionalFile(metaclass=autoxml.autoxml):
     s_Filename = [autoxml.String, autoxml.MANDATORY]
+    filename: "str"
     a_target = [autoxml.String, autoxml.MANDATORY]
+    target: "str"
     a_permission = [autoxml.String, autoxml.OPTIONAL]
+    permission: "str | None"
     a_owner = [autoxml.String, autoxml.OPTIONAL]
+    owner: "str | None"
     a_group = [autoxml.String, autoxml.OPTIONAL]
+    group: "str | None"
 
     def __str__(self):
         s = "%s -> %s " % (self.filename, self.target)
@@ -55,7 +65,9 @@ class AdditionalFile(metaclass=autoxml.autoxml):
 
 class Type(metaclass=autoxml.autoxml):
     s_type = [autoxml.String, autoxml.MANDATORY]
+    type: "str"
     a_package = [autoxml.String, autoxml.OPTIONAL]
+    package: "str | None"
 
 
 class Action(metaclass=autoxml.autoxml):
@@ -66,8 +78,11 @@ class Action(metaclass=autoxml.autoxml):
     # serviceRestart
 
     s_action = [autoxml.String, autoxml.MANDATORY]
+    action: "str"
     a_package = [autoxml.String, autoxml.OPTIONAL]
+    package: "str | None"
     a_target = [autoxml.String, autoxml.OPTIONAL]
+    target: "str | None"
 
     def __str__(self):
         return self.action
@@ -75,9 +90,13 @@ class Action(metaclass=autoxml.autoxml):
 
 class Patch(metaclass=autoxml.autoxml):
     s_Filename = [autoxml.String, autoxml.MANDATORY]
+    filename: "str"
     a_compressionType = [autoxml.String, autoxml.OPTIONAL]
+    compressionType: "str | None"
     a_level = [autoxml.Integer, autoxml.OPTIONAL]
+    level: "int | None"
     a_reverse = [autoxml.String, autoxml.OPTIONAL]
+    reverse: "str | None"
 
     # FIXME: what's the cleanest way to give a default value for reading level?
     # def decode_hook(self, node, errs, where):
@@ -95,15 +114,24 @@ class Patch(metaclass=autoxml.autoxml):
 
 class Update(metaclass=autoxml.autoxml):
     a_release = [autoxml.String, autoxml.MANDATORY]
+    release: "str"
     # 'type' attribute is here to keep backward compatibility
     a_type = [autoxml.String, autoxml.OPTIONAL]
+    type: "str | None"
     t_types = [[Type], autoxml.OPTIONAL, "Type"]
+    types: "list[Type]"
     t_Date = [autoxml.String, autoxml.MANDATORY]
+    date: "str"
     t_Version = [autoxml.String, autoxml.MANDATORY]
+    version: "str"
     t_Comment = [autoxml.String, autoxml.OPTIONAL]
+    comment: "str | None"
     t_Name = [autoxml.Text, autoxml.OPTIONAL]
+    name: "str | None"
     t_Email = [autoxml.String, autoxml.OPTIONAL]
+    email: "str | None"
     t_Requires = [[Action], autoxml.OPTIONAL]
+    requires: "list[Action]"
 
     def __str__(self):
         s = self.date
@@ -116,8 +144,11 @@ class Update(metaclass=autoxml.autoxml):
 
 class Path(metaclass=autoxml.autoxml):
     s_Path = [autoxml.String, autoxml.MANDATORY]
+    path: "str"
     a_fileType = [autoxml.String, autoxml.OPTIONAL]
+    fileType: "str | None"
     a_permanent = [autoxml.String, autoxml.OPTIONAL]
+    permanent: "str | None"
 
     def __str__(self):
         s = self.path
@@ -127,8 +158,11 @@ class Path(metaclass=autoxml.autoxml):
 
 class ComarProvide(metaclass=autoxml.autoxml):
     s_om = [autoxml.String, autoxml.MANDATORY]
+    om: "str"
     a_script = [autoxml.String, autoxml.MANDATORY]
+    script: "str"
     a_name = [autoxml.String, autoxml.OPTIONAL]
+    name: "str | None"
 
     def __str__(self):
         # FIXME: descriptive enough?
@@ -139,7 +173,9 @@ class ComarProvide(metaclass=autoxml.autoxml):
 
 class PkgConfigProvide(metaclass=autoxml.autoxml):
     s_om = [autoxml.String, autoxml.MANDATORY]
+    om: "str"
     a_version = [autoxml.String, autoxml.OPTIONAL]
+    version: "str | None"
 
     def __str__(self):
         s = self.om
@@ -150,7 +186,9 @@ class PkgConfigProvide(metaclass=autoxml.autoxml):
 
 class PkgConfig32Provide(metaclass=autoxml.autoxml):
     s_om = [autoxml.String, autoxml.MANDATORY]
+    om: "str"
     a_version = [autoxml.String, autoxml.OPTIONAL]
+    version: "str | None"
 
     def __str__(self):
         s = self.om
@@ -161,9 +199,13 @@ class PkgConfig32Provide(metaclass=autoxml.autoxml):
 
 class Archive(metaclass=autoxml.autoxml):
     s_uri = [autoxml.String, autoxml.MANDATORY]
+    uri: "str"
     a_type = [autoxml.String, autoxml.OPTIONAL]
+    type: "str | None"
     a_sha1sum = [autoxml.String, autoxml.MANDATORY]
+    sha1sum: "str"
     a_target = [autoxml.String, autoxml.OPTIONAL]
+    target: "str | None"
 
     def decode_hook(self, node, errs, where):
         self.name = os.path.basename(self.uri)
@@ -175,23 +217,41 @@ class Archive(metaclass=autoxml.autoxml):
 
 class Source(metaclass=autoxml.autoxml):
     t_Name = [autoxml.String, autoxml.MANDATORY]
+    name: "str"
     t_Homepage = [autoxml.String, autoxml.OPTIONAL]
+    homepage: "str | None"
     t_Packager = [Packager, autoxml.MANDATORY]
+    packager: "Packager"
     t_ExcludeArch = [[autoxml.String], autoxml.OPTIONAL]
+    excludeArch: "list[str]"
     t_License = [[autoxml.String], autoxml.MANDATORY]
+    license: "list[str]"
     t_IsA = [[autoxml.String], autoxml.OPTIONAL]
+    isA: "list[str]"
     t_PartOf = [autoxml.String, autoxml.OPTIONAL]
+    partOf: "str | None"
     t_Summary = [autoxml.LocalText, autoxml.MANDATORY]
+    summary: "autoxml.LocalText"
     t_Description = [autoxml.LocalText, autoxml.MANDATORY]
+    description: "autoxml.LocalText"
     t_Icon = [autoxml.String, autoxml.OPTIONAL]
+    icon: "str | None"
     t_Archive = [[Archive], autoxml.MANDATORY, "Archive"]
+    archive: "list[Archive]"
     t_AdditionalFiles = [[AdditionalFile], autoxml.OPTIONAL]
+    additionalFiles: "list[AdditionalFile]"
     t_BuildDependencies = [[pisi.dependency.Dependency], autoxml.OPTIONAL]
+    buildDependencies: "list[pisi.dependency.Dependency]"
     t_SupportsClang = [autoxml.String, autoxml.OPTIONAL, "SupportsClang"]
+    supportsClang: "str | None"
     t_Patches = [[Patch], autoxml.OPTIONAL]
+    patches: "list[Patch]"
     t_Version = [autoxml.String, autoxml.OPTIONAL]
+    version: "str | None"
     t_Release = [autoxml.String, autoxml.OPTIONAL]
+    release: "str | None"
     t_SourceURI = [autoxml.String, autoxml.OPTIONAL]  # used in index
+    sourceURI: "str | None"
 
     def buildtimeDependencies(self):
         return self.buildDependencies
@@ -199,6 +259,7 @@ class Source(metaclass=autoxml.autoxml):
 
 class AnyDependency(metaclass=autoxml.autoxml):
     t_Dependencies = [[pisi.dependency.Dependency], autoxml.OPTIONAL, "Dependency"]
+    dependencies: "list[pisi.dependency.Dependency]"
 
     def __str__(self):
         return "{%s}" % _(" or ").join([str(dep) for dep in self.dependencies])
@@ -236,42 +297,63 @@ class AnyDependency(metaclass=autoxml.autoxml):
 
 class Package(metaclass=autoxml.autoxml):
     t_Name = [autoxml.String, autoxml.MANDATORY]
+    name: "str"
     t_Summary = [autoxml.LocalText, autoxml.OPTIONAL]
+    summary: "autoxml.LocalText"
     t_Description = [autoxml.LocalText, autoxml.OPTIONAL]
+    description: "autoxml.LocalText"
     t_IsA = [[autoxml.String], autoxml.OPTIONAL]
+    isA: "list[str]"
     t_PartOf = [autoxml.String, autoxml.OPTIONAL]
+    partOf: "str | None"
     t_License = [[autoxml.String], autoxml.OPTIONAL]
+    license: "list[str]"
     t_Icon = [autoxml.String, autoxml.OPTIONAL]
+    icon: "str | None"
     t_BuildFlags = [[autoxml.String], autoxml.OPTIONAL, "BuildFlags/Flag"]
+    buildFlags: "list[str]"
     t_BuildType = [autoxml.String, autoxml.OPTIONAL]
+    buildType: "str | None"
     t_BuildDependencies = [[pisi.dependency.Dependency], autoxml.OPTIONAL]
+    buildDependencies: "list[pisi.dependency.Dependency]"
     t_PackageDependencies = [
         [pisi.dependency.Dependency],
         autoxml.OPTIONAL,
         "RuntimeDependencies/Dependency",
     ]
+    packageDependencies: "list[pisi.dependency.Dependency]"
     t_PackageAnyDependencies = [
         [AnyDependency],
         autoxml.OPTIONAL,
         "RuntimeDependencies/AnyDependency",
     ]
+    packageAnyDependencies: "list[AnyDependency]"
     t_ComponentDependencies = [
         [autoxml.String],
         autoxml.OPTIONAL,
         "RuntimeDependencies/Component",
     ]
+    componentDependencies: "list[str]"
     t_Files = [[Path], autoxml.OPTIONAL]
+    files: "list[Path]"
     t_Conflicts = [[pisi.conflict.Conflict], autoxml.OPTIONAL, "Conflicts/Package"]
+    conflicts: "list[pisi.conflict.Conflict]"
     t_Replaces = [[pisi.replace.Replace], autoxml.OPTIONAL, "Replaces/Package"]
+    replaces: "list[pisi.replace.Replace]"
     t_ProvidesComar = [[ComarProvide], autoxml.OPTIONAL, "Provides/COMAR"]
+    providesComar: "list[ComarProvide]"
     t_ProvidesPkgConfig = [[PkgConfigProvide], autoxml.OPTIONAL, "Provides/PkgConfig"]
+    providesPkgConfig: "list[PkgConfigProvide]"
     t_ProvidesPkgConfig32 = [
         [PkgConfig32Provide],
         autoxml.OPTIONAL,
         "Provides/PkgConfig32",
     ]
+    providesPkgConfig32: "list[PkgConfig32Provide]"
     t_AdditionalFiles = [[AdditionalFile], autoxml.OPTIONAL]
+    additionalFiles: "list[AdditionalFile]"
     t_History = [[Update], autoxml.OPTIONAL]
+    history: "list[Update]"
 
     # FIXME: needed in build process, to distinguish dynamically generated debug packages.
     # find a better way to do this.
@@ -445,10 +527,15 @@ class SpecFile(xmlfile.XmlFile, metaclass=autoxml.autoxml):
     tag = "PISI"
 
     t_Source = [Source, autoxml.MANDATORY]
+    source: "Source"
     t_Packages = [[Package], autoxml.MANDATORY, "Package"]
+    packages: "list[Package]"
     t_History = [[Update], autoxml.MANDATORY]
+    history: "list[Update]"
     t_Components = [[component.Component], autoxml.OPTIONAL, "Component"]
+    components: "list[component.Component]"
     t_Groups = [[group.Group], autoxml.OPTIONAL, "Group"]
+    groups: "list[group.Group]"
 
     def decode_hook(self, node, errs, where):
         current_version = self.history[0].version

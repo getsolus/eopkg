@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2005-2011 TUBITAK/UEKAE, 2013-2017 Ikey Doherty, Solus Project
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+# autoxml generates __init__ and assigns these attributes at runtime.
+# pyright: reportUninitializedInstanceVariable=false
+
 import os
 import time
 from functools import cmp_to_key
@@ -41,7 +44,9 @@ _LOGGABLE_OPERATIONS = frozenset(
 
 class PackageInfo(metaclass=autoxml.autoxml):
     a_version = [autoxml.String, autoxml.MANDATORY]
+    version: "str"
     a_release = [autoxml.String, autoxml.MANDATORY]
+    release: "str"
 
     def __str__(self):
         # FIXME: Do not get these from the config file
@@ -53,9 +58,12 @@ class PackageInfo(metaclass=autoxml.autoxml):
 
 class Repo(metaclass=autoxml.autoxml):
     a_operation = [autoxml.String, autoxml.MANDATORY]
+    operation: "str"
 
     t_Name = [autoxml.String, autoxml.MANDATORY]
+    name: "str"
     t_Uri = [autoxml.String, autoxml.MANDATORY]
+    uri: "str"
 
     def __str__(self):
         # "update", "remove", "add"
@@ -70,11 +78,16 @@ class Repo(metaclass=autoxml.autoxml):
 
 class Package(metaclass=autoxml.autoxml):
     a_operation = [autoxml.String, autoxml.MANDATORY]
+    operation: "str"
     a_type = [autoxml.String, autoxml.OPTIONAL]
+    type: "str | None"
 
     t_Name = [autoxml.String, autoxml.MANDATORY]
+    name: "str"
     t_Before = [PackageInfo, autoxml.OPTIONAL]
+    before: "PackageInfo | None"
     t_After = [PackageInfo, autoxml.OPTIONAL]
+    after: "PackageInfo | None"
 
     def __str__(self):
         # "upgrade", "remove", "install", "reinstall", "downgrade"
@@ -110,11 +123,16 @@ class Package(metaclass=autoxml.autoxml):
 
 class Operation(metaclass=autoxml.autoxml):
     a_type = [autoxml.String, autoxml.MANDATORY]
+    type: "str"
     a_date = [autoxml.String, autoxml.MANDATORY]
+    date: "str"
     a_time = [autoxml.String, autoxml.MANDATORY]
+    time: "str"
 
     t_Packages = [[Package], autoxml.OPTIONAL, "Package"]
+    packages: "list[Package]"
     t_Repos = [[Repo], autoxml.OPTIONAL, "Repository"]
+    repos: "list[Repo]"
 
     def __str__(self):
         return self.type
@@ -124,6 +142,7 @@ class History(xmlfile.XmlFile, metaclass=autoxml.autoxml):
     tag = "PISI"
 
     t_Operation = [Operation, autoxml.MANDATORY]
+    operation: "Operation"
 
     def create(self, operation):
         if operation not in _LOGGABLE_OPERATIONS:
