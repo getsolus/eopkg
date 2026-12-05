@@ -2,127 +2,1606 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Evan Maddock, 2026
 # Jakob <jakob@knugen.nu>, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 14:52+0000\n"
+"POT-Creation-Date: 2026-12-04 23:30+0000\n"
 "PO-Revision-Date: 2026-05-10 00:31+0000\n"
 "Last-Translator: Jakob <jakob@knugen.nu>, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/solus/teams/188714/sv/)\n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: pisi/actionsapi/autotools.py:33 pisi/actionsapi/cmaketools.py:28
+#: pisi/fetcher.py:118
+#, python-format
+msgid "Source file '%s' does not exist"
+msgstr ""
+
+#: pisi/fetcher.py:250
+msgid "URL does not end in a file name"
+msgstr ""
+
+#: pisi/fetcher.py:253
+#, python-format
+msgid "Unable to access destination directory '%s'"
+msgstr ""
+
+#: pisi/fetcher.py:258
+#, python-format
+msgid "Unable to access destination file '%s'"
+msgstr ""
+
+#: pisi/fetcher.py:275
+#, python-format
+msgid "Error downloading '%s': %s"
+msgstr ""
+
+#: pisi/fetcher.py:294
+#, python-format
+msgid "Setting %s concurrent download workers"
+msgstr ""
+
+#: pisi/fetcher.py:342
+msgid "One or more errors occurred during fetching"
+msgstr ""
+
+#: pisi/fetcher.py:361
+#, python-format
+msgid "Bandwidth usage is limited to %s"
+msgstr ""
+
+#: pisi/dependency.py:19 pisi/replace.py:15 pisi/conflict.py:17
+msgid " version >= "
+msgstr " version >= "
+
+#: pisi/dependency.py:21 pisi/replace.py:17 pisi/conflict.py:19
+msgid " version <= "
+msgstr " version <= "
+
+#: pisi/dependency.py:23 pisi/replace.py:19 pisi/conflict.py:21
+msgid " version "
+msgstr " version "
+
+#: pisi/dependency.py:25 pisi/replace.py:21 pisi/conflict.py:23
+msgid " release >= "
+msgstr " utgåva >= "
+
+#: pisi/dependency.py:27 pisi/replace.py:23 pisi/conflict.py:25
+msgid " release <= "
+msgstr " utgåva <= "
+
+#: pisi/dependency.py:29 pisi/replace.py:25 pisi/conflict.py:27
+msgid " release "
+msgstr " utgåva "
+
+#: pisi/scripts/eopkg.py:34
+msgid "Keyboard Interrupt: Exiting..."
+msgstr "Tangentbordsavbrott: Avslutar..."
+
+#: pisi/scripts/eopkg.py:37
+msgid "Program terminated."
+msgstr "Programmet avbröts."
+
+#: pisi/scripts/eopkg.py:43
+msgid ""
+"Cyclic dependency detected. The following packages cannot be installed:"
+msgstr ""
+
+#: pisi/scripts/eopkg.py:46
+msgid "This is a packaging error."
+msgstr ""
+
+#: pisi/scripts/eopkg.py:52
+msgid ""
+"Unhandled internal exception.\n"
+"Please file a bug report to <https://github.com/getsolus/package-management/>."
+msgstr ""
+"Ohanterat internt undantag.\n"
+"Vänligen fyll i en felrapport på <https://github.com/getsolus/package-management/>."
+
+#: pisi/scripts/eopkg.py:63
+msgid "System error. Program terminated."
+msgstr "Systemfel. Programmet avbröts."
+
+#: pisi/scripts/eopkg.py:68
+msgid "Please use 'eopkg help' for general help."
+msgstr "Vänligen använd 'eopkg help' för allmän hjälp."
+
+#: pisi/scripts/eopkg.py:71
+msgid ""
+"\n"
+"Traceback:"
+msgstr ""
+"\n"
+"Bakåtspårning:"
+
+#: pisi/scripts/eopkg.py:74
+msgid "Use --debug to see a traceback."
+msgstr "Använd --debug för att se en bakåtspårning."
+
+#: pisi/metadata.py:64
+#, python-format
+msgid "Distribution: %s, Dist. Release: %s\n"
+msgstr "Distribution: %s, Utgåva: %s\n"
+
+#: pisi/metadata.py:68
+#, python-format
+msgid "Architecture: %s, Installed Size: %s"
+msgstr "Arkitektur: %s, Installerad storlek: %s"
+
+#: pisi/metadata.py:73
+#, python-format
+msgid ", Package Size: %s"
+msgstr ", Paketstorlek: %s"
+
+#: pisi/cli/removerepo.py:11
+msgid ""
+"Remove repositories\n"
+"\n"
+"Usage: remove-repo <repo1> <repo2> ... <repon>\n"
+"\n"
+"Remove all repository information from the system.\n"
+msgstr ""
+
+#: pisi/cli/removeorphans.py:13
+msgid ""
+"Remove orphaned packages\n"
+"\n"
+"Usage: remove-orphans\n"
+"\n"
+"Remove any unused orphan packages from the system that were automatically\n"
+"installed as a dependency of another package.\n"
+"\n"
+"Only packages that have no reverse dependencies outside of the automatically\n"
+"installed list will be removed.\n"
+msgstr ""
+
+#: pisi/cli/removeorphans.py:31
+msgid "remove-orphans options"
+msgstr ""
+
+#: pisi/cli/removeorphans.py:37 pisi/cli/autoremove.py:42
+#: pisi/cli/remove.py:39
+msgid "Removes everything including changed config files of the package"
+msgstr ""
+
+#: pisi/cli/listcomponents.py:14
+msgid ""
+"List available components\n"
+"\n"
+"Usage: list-components\n"
+"\n"
+"Gives a brief list of eopkg components published in the\n"
+"repositories.\n"
+msgstr ""
+
+#: pisi/cli/listcomponents.py:30
+msgid "list-components options"
+msgstr "list-components-alternativ"
+
+#: pisi/cli/listcomponents.py:36 pisi/cli/listavailable.py:40
+#: pisi/cli/listinstalled.py:57 pisi/cli/searchfile.py:34
+#: pisi/cli/listupgrades.py:38
+msgid "Show in long format"
+msgstr ""
+
+#: pisi/cli/listcomponents.py:44 pisi/cli/search.py:49
+msgid "Name of the source or package repository"
+msgstr ""
+
+#: pisi/cli/listcomponents.py:52 pisi/cli/install.py:120
+#: pisi/cli/listavailable.py:62 pisi/cli/search.py:86
+#: pisi/cli/listnewest.py:58 pisi/cli/fetch.py:59 pisi/cli/upgrade.py:119
+#: pisi/cli/info.py:93 pisi/cli/searchfile.py:62 pisi/cli/listupgrades.py:60
+msgid "No active repositories found"
+msgstr "Inget aktivt förråd hittat"
+
+#: pisi/cli/clean.py:10
+msgid ""
+"Clean stale locks\n"
+"\n"
+"Usage: clean\n"
+"\n"
+"eopkg uses filesystem locks for managing database access.\n"
+"This command deletes unused locks from the database directory."
+msgstr ""
+
+#: pisi/cli/blame.py:14
+msgid ""
+"Information about the package owner and release\n"
+"\n"
+"Usage: blame <package> ... <package>\n"
+"\n"
+msgstr ""
+
+#: pisi/cli/blame.py:28
+msgid "blame options"
+msgstr ""
+
+#: pisi/cli/blame.py:34
+msgid "Blame for the given release"
+msgstr ""
+
+#: pisi/cli/blame.py:41
+msgid "Blame for all of the releases"
+msgstr ""
+
+#: pisi/cli/blame.py:68 pisi/specfile.py:402 pisi/specfile.py:511
+#, python-format
+msgid "Name: %s, version: %s, release: %s\n"
+msgstr "Namm: %s, version: %s, utgåva: %s\n"
+
+#: pisi/cli/blame.py:73
+#, python-format
+msgid "Package Maintainer: %s <%s>\n"
+msgstr ""
+
+#: pisi/cli/blame.py:77
+#, python-format
+msgid "Release Updater: %s <%s>\n"
+msgstr ""
+
+#: pisi/cli/blame.py:81
+#, python-format
+msgid "Update Date: %s\n"
+msgstr ""
+
+#: pisi/cli/install.py:15
+msgid ""
+"Install eopkg packages\n"
+"\n"
+"Usage: install <package1> <package2> ... <packagen>\n"
+"\n"
+"You may use filenames, URI's or package names for packages. If you have\n"
+"specified a package name, it should exist in a specified repository.\n"
+"\n"
+"You can also specify components instead of package names, which will be\n"
+"expanded to package names.\n"
+msgstr ""
+
+#: pisi/cli/install.py:34
+msgid "install options"
+msgstr "install-alternativ"
+
+#: pisi/cli/install.py:42
+msgid "Reinstall already installed packages"
+msgstr ""
+
+#: pisi/cli/install.py:48
+msgid "Skip distribution release and architecture check"
+msgstr ""
+
+#: pisi/cli/install.py:54 pisi/cli/upgrade.py:60
+msgid "Ignore file conflicts"
+msgstr "Ignorera filkonflikter"
+
+#: pisi/cli/install.py:60 pisi/cli/upgrade.py:66
+msgid "Ignore package conflicts"
+msgstr "Ignorera paketkonflikter"
+
+#: pisi/cli/install.py:67
+msgid ""
+"Don't check for updates in reverse dependencies of runtime dependencies when"
+" updates are available"
+msgstr ""
+
+#: pisi/cli/install.py:75
+msgid "Install component's and recursive components' packages"
+msgstr ""
+
+#: pisi/cli/install.py:83
+msgid "Name of the component's repository"
+msgstr ""
+
+#: pisi/cli/install.py:90 pisi/cli/upgrade.py:88
+msgid "Fetch upgrades but do not install."
+msgstr "Ladda ner uppdateringar men installera inte"
+
+#: pisi/cli/install.py:98
+msgid ""
+"When installing packages, ignore packages and components whose basenames "
+"match pattern."
+msgstr ""
+
+#: pisi/cli/install.py:106
+msgid ""
+"When installing packages, ignore packages and components whose basenames "
+"match any pattern contained in file."
+msgstr ""
+
+#: pisi/cli/install.py:144
+#, python-format
+msgid "There is no component named %s"
+msgstr ""
+
+#: pisi/cli/install.py:163
+msgid ""
+"Updates available, checking reverse dependencies of runtime dependencies for"
+" safety."
+msgstr ""
+
+#: pisi/cli/enablerepo.py:12
+msgid ""
+"Enable repository\n"
+"\n"
+"Usage: enable-repo [<repo1> <repo2> ... <repon>]\n"
+"\n"
+"<repoi>: repository name\n"
+"\n"
+"Disabled repositories are not taken into account in operations\n"
+msgstr ""
+
+#: pisi/cli/enablerepo.py:37
+#, python-format
+msgid "Repository '%s' does not exist. Cannot enable."
+msgstr ""
+
+#: pisi/cli/listavailable.py:16
+msgid ""
+"List available packages in the repositories\n"
+"\n"
+"Usage: list-available [ <repo1> <repo2> ... repon ]\n"
+"\n"
+"Gives a brief list of eopkg packages published in the specified\n"
+"repositories. If no repository is specified, we list packages in\n"
+"all repositories.\n"
+msgstr ""
+
+#: pisi/cli/listavailable.py:34
+msgid "list-available options"
+msgstr "list-available-alternativ"
+
+#: pisi/cli/listavailable.py:47
+msgid "List available packages under given component"
+msgstr ""
+
+#: pisi/cli/listavailable.py:54
+msgid "Show uninstalled packages only"
+msgstr ""
+
+#: pisi/cli/listavailable.py:67
+msgid "Installed packages are shown in this color"
+msgstr ""
+
+#: pisi/cli/listavailable.py:76
+#, python-format
+msgid "Repository : %s\n"
+msgstr "Förråd: %s\n"
+
+#: pisi/cli/search.py:16
+msgid ""
+"Search packages\n"
+"\n"
+"Usage: search <term1> <term2> ... <termn>\n"
+"\n"
+"Finds a package containing specified search terms\n"
+"in summary, description, and package name fields.\n"
+"Default search is done in package database. Use\n"
+"options to search in install database or source\n"
+"database.\n"
+msgstr ""
+
+#: pisi/cli/search.py:34
+msgid "search options"
+msgstr "search-alternativ"
+
+#: pisi/cli/search.py:41
+msgid "Summary and description language"
+msgstr ""
+
+#: pisi/cli/search.py:56
+msgid "Search in installdb"
+msgstr ""
+
+#: pisi/cli/search.py:62
+msgid "Search in the package name"
+msgstr ""
+
+#: pisi/cli/search.py:68
+msgid "Search in the package summary"
+msgstr ""
+
+#: pisi/cli/search.py:74
+msgid "Search in the package description"
+msgstr ""
+
+#: pisi/cli/pisicli.py:78
+msgid "Options must precede non-option arguments"
+msgstr ""
+
+#: pisi/cli/pisicli.py:117
+msgid "No command given"
+msgstr "Inget kommando angivet"
+
+#: pisi/cli/pisicli.py:120
+msgid "Command line parsing error"
+msgstr ""
+
+#: pisi/cli/pisicli.py:124 pisi/cli/command.py:61
+#, python-format
+msgid "Unrecognized command: %s"
+msgstr ""
+
+#: pisi/cli/listnewest.py:15
+msgid ""
+"List newest packages in the repositories\n"
+"\n"
+"Usage: list-newest [ <repo1> <repo2> ... repon ]\n"
+"\n"
+"Gives a list of eopkg newly published packages in the specified\n"
+"repositories. If no repository is specified, we list the new\n"
+"packages from all repositories.\n"
+msgstr ""
+
+#: pisi/cli/listnewest.py:33
+msgid "list-newest options"
+msgstr "list-newest-alternativ"
+
+#: pisi/cli/listnewest.py:40
+msgid ""
+"List new packages added to repository after this given date formatted as "
+"yyyy-mm-dd"
+msgstr ""
+
+#: pisi/cli/listnewest.py:49
+msgid ""
+"List new packages added to repository after last nth previous repository "
+"update"
+msgstr ""
+
+#: pisi/cli/listnewest.py:84
+#, python-format
+msgid "Packages added to %s since %s:\n"
+msgstr ""
+
+#: pisi/cli/listnewest.py:86
+#, python-format
+msgid "Packages added to %s:"
+msgstr ""
+
+#: pisi/cli/help.py:12
+msgid ""
+"Prints help for given commands\n"
+"\n"
+"Usage: help [ <command1> <command2> ... <commandn> ]\n"
+"\n"
+"If run without parameters, it prints the general help."
+msgstr ""
+
+#: pisi/cli/help.py:40
+msgid ""
+"%prog [options] <command> [arguments]\n"
+"\n"
+"where <command> is one of:\n"
+"\n"
+msgstr ""
+
+#: pisi/cli/help.py:48
+msgid ""
+"\n"
+"Use \"%prog help <command>\" for help on a specific command.\n"
+msgstr ""
+"\n"
+"Använd \"%prog help <kommando>\" för att få hjälp om ett specifikt kommando.\n"
+
+#: pisi/cli/command.py:19
+msgid "Command lacks name"
+msgstr ""
+
+#: pisi/cli/command.py:24
+#, python-format
+msgid "Duplicate command %s"
+msgstr ""
+
+#: pisi/cli/command.py:88
+msgid "general options"
+msgstr ""
+
+#: pisi/cli/command.py:95
+msgid "Change the system root for eopkg commands"
+msgstr ""
+
+#: pisi/cli/command.py:102
+msgid "Assume yes in all yes/no queries"
+msgstr "Anta ja på alla ja/nej -frågor"
+
+#: pisi/cli/command.py:117
+msgid "Keep bandwidth usage under specified KB's"
+msgstr ""
+
+#: pisi/cli/command.py:125
+msgid "Set the max number of retry attempts in case of connection timeouts"
+msgstr ""
+
+#: pisi/cli/command.py:133
+msgid "Set the max number of concurrent download workers"
+msgstr ""
+
+#: pisi/cli/command.py:141
+msgid "Detailed output"
+msgstr "Detaljerad utmatning"
+
+#: pisi/cli/command.py:148
+msgid "Show debugging information"
+msgstr "Visa debug-information"
+
+#: pisi/cli/command.py:155
+msgid "Suppresses all coloring of eopkg's output"
+msgstr ""
+
+#: pisi/cli/command.py:169
+msgid ""
+"HTTP Basic-Auth is no longer supported. Please reconfigure your repository."
+msgstr ""
+
+#: pisi/cli/command.py:176
+#, python-format
+msgid "Destination directory %s does not exist. Creating directory.\n"
+msgstr ""
+
+#: pisi/cli/command.py:197 pisi/api.py:50
+msgid "You have to be root for this operation."
+msgstr "Du måste vara root för den här åtgärden."
+
+#. FIXME: not called from anywhere?
+#: pisi/cli/command.py:226
+msgid "Command terminated abnormally."
+msgstr ""
+
+#: pisi/cli/command.py:241 pisi/cli/build.py:55
+msgid "Do not take dependency information into account"
+msgstr ""
+
+#: pisi/cli/command.py:247
+msgid "Bypass comar configuration agent"
+msgstr ""
+
+#: pisi/cli/command.py:253 pisi/cli/build.py:77
+msgid "Bypass safety switch"
+msgstr "Åsidosätt säkerhetslås"
+
+#: pisi/cli/command.py:260
+msgid "Do not perform any action, just show what would be done"
+msgstr ""
+
+#: pisi/cli/command.py:279
+#, python-format
+msgid "usage: %s\n"
+msgstr "användning: %s\n"
+
+#: pisi/cli/updaterepo.py:14
+msgid ""
+"Update repository databases\n"
+"\n"
+"Usage: update-repo [<repo1> <repo2> ... <repon>]\n"
+"\n"
+"<repoi>: repository name\n"
+"\n"
+"Synchronizes the eopkg databases with the current repository.\n"
+"If no repository is given, all repositories are updated.\n"
+msgstr ""
+
+#: pisi/cli/updaterepo.py:31
+msgid "update-repo options"
+msgstr "update-repo-alternativ"
+
+#: pisi/cli/updaterepo.py:38
+msgid "Update database in any case"
+msgstr ""
+
+#: pisi/cli/__init__.py:109
+msgid "Warning: "
+msgstr "Varning: "
+
+#: pisi/cli/__init__.py:123
+msgid "Error: "
+msgstr "Fel: "
+
+#: pisi/cli/__init__.py:152
+msgid " (yes/no)"
+msgstr " (ja/nej)"
+
+#: pisi/cli/disablerepo.py:12
+msgid ""
+"Disable repository\n"
+"\n"
+"Usage: disable-repo [<repo1> <repo2> ... <repon>]\n"
+"\n"
+"<repoi>: repository name\n"
+"\n"
+"Disabled repositories are not taken into account in operations\n"
+msgstr ""
+
+#: pisi/cli/disablerepo.py:38
+#, python-format
+msgid "Repository '%s' does not exist. Cannot disable."
+msgstr ""
+
+#: pisi/cli/build.py:13
+msgid ""
+"Build eopkg packages\n"
+"\n"
+"Usage: build [<pspec.xml> | <sourcename>] ...\n"
+"\n"
+"You can give a URI of the pspec.xml file. eopkg will\n"
+"fetch all necessary files and build the package for you.\n"
+"\n"
+"Alternatively, you can give the name of a source package\n"
+"to be downloaded from a repository containing sources.\n"
+msgstr ""
+
+#: pisi/cli/build.py:36
+msgid "build options"
+msgstr ""
+
+#: pisi/cli/build.py:47
+msgid "Run pisi build operation without printing extra debug information"
+msgstr ""
+
+#: pisi/cli/build.py:63
+msgid "Output directory for produced packages"
+msgstr ""
+
+#: pisi/cli/build.py:70
+msgid "Bypass errors from ActionsAPI"
+msgstr ""
+
+#: pisi/cli/build.py:84
+msgid "Bypass testing step"
+msgstr ""
+
+#: pisi/cli/build.py:91
+msgid "Create a static package with ar files"
+msgstr ""
+
+#: pisi/cli/build.py:99 pisi/cli/delta.py:62
+msgid ""
+"Create the binary package using the given format. Use '-F help' to see a "
+"list of supported formats."
+msgstr ""
+
+#: pisi/cli/build.py:109
+msgid "Use quilt patch management system instead of GNU patch"
+msgstr ""
+
+#: pisi/cli/build.py:116
+msgid "Do not constrain build process inside the build folder"
+msgstr ""
+
+#: pisi/cli/build.py:120
+msgid "build steps"
+msgstr ""
+
+#: pisi/cli/build.py:127
+msgid "Break build after fetching the source archive"
+msgstr ""
+
+#: pisi/cli/build.py:136
+msgid ""
+"Break build after unpacking the source archive, checking sha1sum and "
+"applying patches"
+msgstr ""
+
+#: pisi/cli/build.py:147
+msgid "Break build after running configure step"
+msgstr ""
+
+#: pisi/cli/build.py:155
+msgid "Break build after running compile step"
+msgstr ""
+
+#: pisi/cli/build.py:163
+msgid "Break build after running check step"
+msgstr ""
+
+#: pisi/cli/build.py:171
+msgid "Break build after running install step"
+msgstr ""
+
+#: pisi/cli/build.py:179
+msgid "Create eopkg package"
+msgstr "Skapar eopkg-paketet"
+
+#: pisi/cli/build.py:186
+msgid ""
+"Building packages is not supported when eopkg is compiled with nuitka. "
+"Please use eopkg.py instead."
+msgstr ""
+
+#. Print deprecation warning
+#: pisi/cli/build.py:195 pisi/cli/build.py:209
+msgid "This command is deprecated and will be removed in a future update."
+msgstr ""
+
+#: pisi/cli/build.py:196 pisi/cli/build.py:210
+msgid ""
+"If you are using this command for a Third-Party application, please look for"
+" an alternative method of installation."
+msgstr ""
+
+#: pisi/cli/build.py:198 pisi/cli/delta.py:72
+msgid "Supported package formats:"
+msgstr "Hanterade paketformat:"
+
+#: pisi/cli/build.py:201 pisi/cli/delta.py:75
+#, python-format
+msgid "  %s (default)"
+msgstr ""
+
+#: pisi/cli/deletecache.py:12
+msgid ""
+"Delete cache files\n"
+"\n"
+"Usage: delete-cache\n"
+"\n"
+"Sources, packages and temporary files are stored\n"
+"under /var directory. Since these accumulate they can\n"
+"consume a lot of disk space."
+msgstr ""
+
+#: pisi/cli/listrepo.py:13
+msgid ""
+"List repositories\n"
+"\n"
+"Usage: list-repo\n"
+"\n"
+"Lists currently tracked repositories.\n"
+msgstr ""
+
+#: pisi/cli/listrepo.py:30 pisi/cli/listrepo.py:31
+msgid "active"
+msgstr "aktiverad"
+
+#: pisi/cli/listrepo.py:30
+msgid "inactive"
+msgstr "avaktiverad"
+
+#: pisi/cli/listrepo.py:32 pisi/cli/listrepo.py:34
+#, python-format
+msgid "%s [%s]"
+msgstr "%s [%s]"
+
+#: pisi/cli/repopriority.py:15
+msgid ""
+"Set a repository's priority\n"
+"\n"
+"Usage: repo-priority <repo> <priority>\n"
+"\n"
+"<repo>: Name of repository to adjust priority\n"
+"<priority>: Set the repository's priority at given position (0 is first)\n"
+msgstr ""
+
+#: pisi/cli/repopriority.py:40
+msgid "Priority needs to be a number"
+msgstr "Prioritet behöver vara ett nummer"
+
+#: pisi/cli/repopriority.py:44
+#, python-format
+msgid "Unable to locate repository file, expected: %s"
+msgstr ""
+
+#: pisi/cli/repopriority.py:58
+#, python-format
+msgid "Repository %s does not exist. Cannot reorder."
+msgstr ""
+
+#: pisi/cli/repopriority.py:67
+msgid "Failed to write to repository file"
+msgstr ""
+
+#: pisi/cli/repopriority.py:69
+#, python-format
+msgid "Repo %s reordered to position %s."
+msgstr ""
+
+#: pisi/cli/index.py:11
+msgid ""
+"Index eopkg files in a given directory\n"
+"\n"
+"Usage: index <directory> ...\n"
+"\n"
+"This command searches for all eopkg files in a directory, collects eopkg\n"
+"tags from them and accumulates the information in an output XML file,\n"
+"named by default 'eopkg-index.xml'. In particular, it indexes both\n"
+"source and binary packages.\n"
+"\n"
+"If you give multiple directories, the command still works, but puts\n"
+"everything in a single index file.\n"
+msgstr ""
+
+#: pisi/cli/index.py:35
+msgid "index options"
+msgstr "index-alternativ"
+
+#: pisi/cli/index.py:42
+msgid "Store absolute links for indexed files."
+msgstr ""
+
+#: pisi/cli/index.py:50
+msgid "Index output file"
+msgstr ""
+
+#: pisi/cli/index.py:57
+msgid ""
+"Comma-separated compression types for index file. Valid options are \"xz\" "
+"and \"bz2\". Defaults to \"xz\"."
+msgstr ""
+
+#: pisi/cli/index.py:64
+msgid "Do not sign index."
+msgstr ""
+
+#: pisi/cli/fetch.py:15
+msgid ""
+"Fetch a package\n"
+"\n"
+"Usage: fetch [<package1> <package2> ... <packagen>]\n"
+"\n"
+"<packagei>: package name\n"
+"\n"
+"Downloads the given pisi packages to working directory\n"
+msgstr ""
+
+#: pisi/cli/fetch.py:31
+msgid "fetch options"
+msgstr "fetch-alternativ"
+
+#: pisi/cli/fetch.py:41
+msgid "Output directory for the fetched packages"
+msgstr ""
+
+#: pisi/cli/fetch.py:48
+msgid "Fetch packages from a specified repository"
+msgstr ""
+
+#: pisi/cli/upgrade.py:15
+msgid ""
+"Upgrade eopkg packages\n"
+"\n"
+"Usage: Upgrade [<package1> <package2> ... <packagen>]\n"
+"\n"
+"<packagei>: package name\n"
+"\n"
+"Upgrades the entire system if no package names are given\n"
+"\n"
+"You may use only package names to specify packages because\n"
+"the package upgrade operation is defined only with respect\n"
+"to repositories. If you have specified a package name, it\n"
+"should exist in the package repositories. If you just want to\n"
+"reinstall a package from a eopkg file, use the install command.\n"
+"\n"
+"You can also specify components instead of package names, which will be\n"
+"expanded to package names.\n"
+msgstr ""
+
+#: pisi/cli/upgrade.py:40
+msgid "upgrade options"
+msgstr "upgrade-alternativ"
+
+#: pisi/cli/upgrade.py:47
+msgid "Security related package upgrades only"
+msgstr ""
+
+#: pisi/cli/upgrade.py:54
+msgid "Do not update repositories"
+msgstr "Uppdatera inte förråd"
+
+#: pisi/cli/upgrade.py:73
+msgid "Upgrade component's and recursive components' packages"
+msgstr ""
+
+#: pisi/cli/upgrade.py:81
+msgid "Name of the to be upgraded packages' repository"
+msgstr ""
+
+#: pisi/cli/upgrade.py:96
+msgid ""
+"When upgrading system, ignore packages and components whose basenames match "
+"pattern."
+msgstr ""
+
+#: pisi/cli/upgrade.py:104
+msgid ""
+"When upgrading system, ignore packages and components whose basenames match "
+"any pattern contained in file."
+msgstr ""
+
+#: pisi/cli/upgrade.py:123 pisi/events.py:41
+msgid "Updating repositories"
+msgstr "Uppdaterar förråd"
+
+#: pisi/cli/upgrade.py:127
+msgid "Will not update repositories"
+msgstr ""
+
+#: pisi/cli/info.py:20
+msgid ""
+"Display package information\n"
+"\n"
+"Usage: info <package1> <package2> ... <packagen>\n"
+"\n"
+"<packagei> is either a package name or a .pisi file,\n"
+msgstr ""
+
+#: pisi/cli/info.py:38
+msgid "info options"
+msgstr "info-alternativ"
+
+#: pisi/cli/info.py:48
+msgid "Show a list of package files."
+msgstr ""
+
+#: pisi/cli/info.py:55
+msgid "Sort files by name (path), size or type."
+msgstr ""
+
+#: pisi/cli/info.py:62
+msgid "Info about the given component"
+msgstr ""
+
+#: pisi/cli/info.py:69
+msgid "Show only paths."
+msgstr ""
+
+#: pisi/cli/info.py:76
+msgid "Resolve package against specified repository"
+msgstr ""
+
+#: pisi/cli/info.py:83
+msgid "Do not show details"
+msgstr ""
+
+#: pisi/cli/info.py:86
+msgid "Output in xml format"
+msgstr ""
+
+#: pisi/cli/info.py:139
+#, python-format
+msgid "Unable to resolve repository: %s"
+msgstr ""
+
+#: pisi/cli/info.py:154
+#, python-format
+msgid "Unknown sort-by option: %s"
+msgstr ""
+
+#: pisi/cli/info.py:176
+msgid "Reverse Dependencies:"
+msgstr "Omvända beroenden:"
+
+#: pisi/cli/info.py:189
+#, python-format
+msgid "Package file: %s"
+msgstr "Paketfil: %s"
+
+#: pisi/cli/info.py:204
+msgid "[inst] "
+msgstr "[inst] "
+
+#: pisi/cli/info.py:206
+msgid "Installed package:"
+msgstr "Paketet är installerat:"
+
+#: pisi/cli/info.py:210
+#, python-format
+msgid "%s package is not installed"
+msgstr "%s är inte installerad."
+
+#: pisi/cli/info.py:216
+msgid "[binary] "
+msgstr "[binary] "
+
+#: pisi/cli/info.py:218
+#, python-format
+msgid "Package found in %s repository:"
+msgstr "Paketet finns i förrådet %s."
+
+#: pisi/cli/info.py:221
+#, python-format
+msgid "%s package is not found in binary repositories"
+msgstr ""
+
+#: pisi/cli/check.py:14
+msgid ""
+"Verify installation\n"
+"\n"
+"Usage: check [<package1> <package2> ... <packagen>]\n"
+"       check -c <component>\n"
+"\n"
+"<packagei>: package name\n"
+"\n"
+"A cryptographic checksum is stored for each installed\n"
+"file. Check command uses the checksums to verify a package.\n"
+"Just give the names of packages.\n"
+"\n"
+"If no packages are given, checks all installed packages.\n"
+msgstr ""
+
+#: pisi/cli/check.py:41
+msgid "check options"
+msgstr ""
+
+#: pisi/cli/check.py:48
+msgid "Check installed packages under given component"
+msgstr ""
+
+#: pisi/cli/check.py:55
+msgid "Checks only changed config files of the packages"
+msgstr ""
+
+#: pisi/cli/check.py:71
+msgid "Checking all installed packages"
+msgstr ""
+
+#. Line prefix
+#: pisi/cli/check.py:80
+#, python-format
+msgid "Checking integrity of %s"
+msgstr ""
+
+#: pisi/cli/check.py:100
+msgid "Broken"
+msgstr "Trasig"
+
+#: pisi/cli/check.py:106
+msgid "Unknown"
+msgstr "Okänd"
+
+#: pisi/cli/check.py:108
+msgid "OK"
+msgstr "OK"
+
+#: pisi/cli/check.py:114
+#, python-format
+msgid "Missing file: /%s"
+msgstr ""
+
+#: pisi/cli/check.py:119
+#, python-format
+msgid "Access denied: /%s"
+msgstr ""
+
+#: pisi/cli/check.py:124
+#, python-format
+msgid "Corrupted file: /%s"
+msgstr ""
+
+#: pisi/cli/check.py:130
+#, python-format
+msgid "Modified configuration file: /%s"
+msgstr ""
+
+#. Package is not installed
+#: pisi/cli/check.py:137
+#, python-format
+msgid "Package %s not installed"
+msgstr "Paketet %s är inte installerat."
+
+#: pisi/cli/check.py:145
+msgid ""
+"These packages are broken but are not found in a repository, they must be "
+"reinstalled manually:"
+msgstr ""
+
+#: pisi/cli/check.py:150
+msgid "The following packages are broken:"
+msgstr ""
+
+#: pisi/cli/check.py:152
+msgid "Reinstall the broken packages?"
+msgstr ""
+
+#: pisi/cli/check.py:155
+msgid "Broken packages were not reinstalled."
+msgstr ""
+
+#: pisi/cli/check.py:161
+msgid ""
+"Could not check the integrity of packages which contain files your user did not have permission to read.\n"
+"Running the check under a privileged user may help to fix this problem."
+msgstr ""
+
+#: pisi/cli/listpending.py:12
+msgid ""
+"List pending packages\n"
+"\n"
+"Lists packages waiting to be configured.\n"
+msgstr ""
+
+#: pisi/cli/listpending.py:31
+msgid "There are no packages waiting to be configured"
+msgstr "Det är inga paket som väntar på att konfigureras"
+
+#: pisi/cli/addrepo.py:14
+msgid ""
+"Add a repository\n"
+"\n"
+"Usage: add-repo <repo> <indexuri>\n"
+"\n"
+"<repo>: name of repository to add\n"
+"<indexuri>: URI of index file\n"
+"\n"
+"NB: We support only local files (e.g., /a/b/c) and http:// URIs at the moment\n"
+msgstr ""
+
+#: pisi/cli/addrepo.py:32
+msgid "add-repo options"
+msgstr ""
+
+#: pisi/cli/addrepo.py:37
+msgid "Ignore repository distribution check"
+msgstr ""
+
+#: pisi/cli/addrepo.py:44
+msgid "Does not fetch repository index and does not check distribution match"
+msgstr ""
+
+#: pisi/cli/addrepo.py:52
+msgid "Add repository at given position (0 is first)"
+msgstr ""
+
+#: pisi/cli/addrepo.py:63
 #, python-format
 msgid ""
-"Please attach the config.log to your bug report:\n"
-"%s/config.log"
+"Add %s repository without updating the database?\n"
+"By confirming this you are also adding the repository to your system without checking the distribution of the repository.\n"
+"Do you want to continue?"
 msgstr ""
-"Vänligen bifoga config.log med din felrapport:\n"
-"%s/config.log"
 
-#: pisi/actionsapi/autotools.py:102 pisi/actionsapi/autotools.py:118
-#: pisi/actionsapi/cmaketools.py:76 pisi/actionsapi/kde.py:67
+#: pisi/cli/addrepo.py:79
+#, python-format
+msgid "%s repository could not be reached. Removing %s from system."
+msgstr ""
+
+#: pisi/cli/history.py:19
+msgid "upgrade"
+msgstr "upgrade"
+
+#: pisi/cli/history.py:20
+msgid "remove"
+msgstr "remove"
+
+#: pisi/cli/history.py:21
+msgid "emerge"
+msgstr "emerge"
+
+#: pisi/cli/history.py:22
+msgid "install"
+msgstr "install"
+
+#: pisi/cli/history.py:23
+msgid "snapshot"
+msgstr "snapshot"
+
+#: pisi/cli/history.py:24
+msgid "takeback"
+msgstr "takeback"
+
+#: pisi/cli/history.py:25
+msgid "repository update"
+msgstr "förrådsuppdatering"
+
+#: pisi/cli/history.py:31
+msgid ""
+"History of pisi operations\n"
+"\n"
+"Usage: history\n"
+"\n"
+"Lists previous operations."
+msgstr ""
+
+#: pisi/cli/history.py:46
+msgid "history options"
+msgstr "history-alternativ"
+
+#: pisi/cli/history.py:57
+msgid "Output only the last n operations"
+msgstr ""
+
+#: pisi/cli/history.py:64
+msgid "Take snapshot of the current system"
+msgstr ""
+
+#: pisi/cli/history.py:72
+msgid "Takeback to the state after the given operation finished"
+msgstr ""
+
+#: pisi/cli/history.py:83
+#, python-format
+msgid "Operation #%d: %s"
+msgstr "Åtgärd #%d: %s"
+
+#: pisi/cli/history.py:84
+#, python-format
+msgid "Date: %s %s"
+msgstr "Datum: %s %s"
+
+#: pisi/cli/history.py:89
+#, python-format
+msgid "    * There are %d packages in this snapshot."
+msgstr ""
+
+#: pisi/cli/rebuilddb.py:14
+msgid ""
+"Rebuild Databases\n"
+"\n"
+"Usage: rebuilddb [ <package1> <package2> ... <packagen> ]\n"
+"\n"
+"Rebuilds the eopkg databases\n"
+"\n"
+"If package specs are given, they should be the names of package\n"
+"dirs under /var/lib/eopkg\n"
+msgstr ""
+
+#: pisi/cli/rebuilddb.py:31
+msgid "rebuild-db options"
+msgstr "rebuild-db-alternativ"
+
+#: pisi/cli/rebuilddb.py:38
+msgid "Rebuild files database"
+msgstr ""
+
+#: pisi/cli/rebuilddb.py:45
+msgid "Rebuild eopkg databases?"
+msgstr ""
+
+#: pisi/cli/autoremove.py:14
+msgid ""
+"Remove eopkg packages\n"
+"\n"
+"Usage: autoremove <package1> <package2> ... <packagen>\n"
+"\n"
+"Remove package(s) from your system. Just give the package names to remove.\n"
+"\n"
+"You can also specify components instead of package names, which will be\n"
+"expanded to package names.\n"
+"\n"
+"Any additional packages that were automatically installed as a result of\n"
+"installing the packages being removed, will also be removed if it is\n"
+"safe to do so.\n"
+msgstr ""
+
+#: pisi/cli/autoremove.py:36
+msgid "autoremove options"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:16
+msgid ""
+"Print the list of all installed packages\n"
+"\n"
+"Usage: list-installed\n"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:30
+msgid "list-installed options"
+msgstr "list-installed-alternativ"
+
+#: pisi/cli/listinstalled.py:36
+msgid "Show automatically installed packages and the parent dependency"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:43
+msgid "Show installed packages that were installed by a user"
+msgstr "Visa installerade paket som var installerade av en användare"
+
+#: pisi/cli/listinstalled.py:50
+msgid "Only list the installed packages built by the given host"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:64
+msgid "List installed packages under given component"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:71 pisi/cli/listupgrades.py:52
+msgid "Show detailed install info"
+msgstr "Visa detaljerad install-information"
+
+#. TRANSLATORS: --explicit and --automatic are command line options and should
+#. not be translated.
+#: pisi/cli/listinstalled.py:81
+msgid "You cannot specify both --explicit and --automatic"
+msgstr ""
+
+#: pisi/cli/listinstalled.py:108 pisi/cli/listupgrades.py:87
+msgid ""
+"Package Name          |St|        Version|  Rel.|  Distro|             Date"
+msgstr "Paketnamn |St|Version|Utg.|Distro| Datum"
+
+#: pisi/cli/listinstalled.py:156
+msgid "Orphaned package"
+msgstr ""
+
+#: pisi/cli/remove.py:15
+msgid ""
+"Remove eopkg packages\n"
+"\n"
+"Usage: remove <package1> <package2> ... <packagen>\n"
+"\n"
+"Remove package(s) from your system. Just give the package names to remove.\n"
+"\n"
+"You can also specify components instead of package names, which will be\n"
+"expanded to package names.\n"
+msgstr ""
+
+#: pisi/cli/remove.py:33
+msgid "remove options"
+msgstr "remove-alternativ"
+
+#: pisi/cli/remove.py:46
+msgid "Remove component's and recursive components' packages"
+msgstr ""
+
+#: pisi/cli/configurepending.py:13
+msgid ""
+"Configure pending packages\n"
+"\n"
+"If COMAR configuration of some packages were not\n"
+"done at installation time, they are added to a list\n"
+"of packages waiting to be configured. This command\n"
+"configures those packages.\n"
+msgstr ""
+
+#: pisi/cli/configurepending.py:28
+msgid "configure-pending options"
+msgstr ""
+
+#: pisi/cli/delta.py:12
+msgid ""
+"Creates delta packages\n"
+"\n"
+"Usages: delta oldpackage1 oldpackage2 ...  newpackage\n"
+"        delta -t newpackage oldpackage1 oldpackage2 ...\n"
+"\n"
+"Delta command finds the changed files between the given\n"
+"packages by comparing the sha1sum of files and creates\n"
+"a delta package with the changed files.\n"
+msgstr ""
+
+#: pisi/cli/delta.py:33
+msgid "delta options"
+msgstr "delta-alternativ"
+
+#: pisi/cli/delta.py:44
+msgid "Use arg as the new package and treat other arguments as old packages."
+msgstr ""
+
+#: pisi/cli/delta.py:54
+msgid "Output directory for produced packages."
+msgstr ""
+
+#: pisi/cli/searchfile.py:14
+msgid ""
+"Search for a file\n"
+"\n"
+"Usage: search-file <path1> <path2> ... <pathn>\n"
+"\n"
+"Finds the installed package which contains the specified file.\n"
+msgstr ""
+
+#: pisi/cli/searchfile.py:28
+msgid "search-file options"
+msgstr "search-file-alternativ"
+
+#: pisi/cli/searchfile.py:41
+msgid "Show only package name"
+msgstr ""
+
+#: pisi/cli/searchfile.py:49
+#, python-format
+msgid "Package %s has file /%s"
+msgstr ""
+
+#: pisi/cli/searchfile.py:52
+#, python-format
+msgid "Path '%s' does not belong to an installed package"
+msgstr ""
+
+#: pisi/cli/searchfile.py:68
+#, python-format
+msgid "Searching for %s"
+msgstr "Söker efter %s"
+
+#: pisi/cli/listupgrades.py:16
+msgid ""
+"List packages to be upgraded\n"
+"\n"
+"Usage: list-upgrades\n"
+"\n"
+"Lists the packages that will be upgraded.\n"
+msgstr ""
+
+#: pisi/cli/listupgrades.py:32
+msgid "list-upgrades options"
+msgstr "list-upgrades-alternativ"
+
+#: pisi/cli/listupgrades.py:45
+msgid "List upgradable packages under given component"
+msgstr ""
+
+#: pisi/cli/listupgrades.py:76 pisi/operations/upgrade.py:149
+msgid "No packages to upgrade."
+msgstr "Inga paket att uppdatera."
+
+#: pisi/scenarioapi/package.py:71
+#, python-format
+msgid "No pisi package: %s* found."
+msgstr ""
+
+#: pisi/scenarioapi/repoops.py:18
+#, python-format
+msgid "Repo already has package named %s."
+msgstr ""
+
+#: pisi/scenarioapi/repoops.py:45 pisi/scenarioapi/repoops.py:53
+#, python-format
+msgid "Repo does not have package named %s."
+msgstr ""
+
+#: pisi/atomicoperations.py:110 pisi/operations/build.py:829
+#, python-format
+msgid "%s-%s is not a valid eopkg version format"
+msgstr "%s-%s är inte ett giltigt eopkg versionsformat"
+
+#: pisi/atomicoperations.py:119
+#, python-format
+msgid "%s package cannot be installed unless the dependencies are satisfied"
+msgstr "%s paketet kan inte installeras om inte beroendena är uppfylda "
+
+#: pisi/atomicoperations.py:158
+#, python-format
+msgid "/%s from %s gets replaced by %s package\n"
+msgstr "/%s från %s ersätts av %s paketet\n"
+
+#: pisi/atomicoperations.py:162 pisi/atomicoperations.py:167
+#, python-format
+msgid "/%s from %s package\n"
+msgstr "/%s från %s-paketet\n"
+
+#: pisi/atomicoperations.py:171
+#, python-format
+msgid ""
+"File conflicts:\n"
+"%s"
+msgstr ""
+"Filkonflikt:\n"
+"%s"
+
+#: pisi/atomicoperations.py:188
+msgid "Re-install same distribution release of package?"
+msgstr ""
+
+#: pisi/atomicoperations.py:190
+msgid "Package re-install declined"
+msgstr "Paketets ominstallation nekades"
+
+#: pisi/atomicoperations.py:203
+msgid "Downgrade to old distribution release?"
+msgstr "Nedgradera till äldre distributionsutgåva?"
+
+#: pisi/atomicoperations.py:207
+msgid "Package downgrade declined"
+msgstr ""
+
+#: pisi/atomicoperations.py:354
+msgid ""
+"Unable to relocate following files. Reinstallation of this package is "
+"strongly recommended."
+msgstr ""
+
+#. comar prefix is added to the pkg_dir while extracting comar
+#. script file. so we'll use pkg_dir as destination.
+#: pisi/atomicoperations.py:436 pisi/atomicoperations.py:439
+#: pisi/atomicoperations.py:446
+#, python-format
+msgid "Storing %s"
+msgstr "Lagrar %s"
+
+#: pisi/atomicoperations.py:521
+#, python-format
+msgid "File list could not be read for package %s, continuing removal."
+msgstr ""
+"Fillistan för paketet %s kunde inte läsas, fortsätter med borttagning."
+
+#: pisi/atomicoperations.py:574
+#, python-format
+msgid "Not removing conflicted file : %s"
+msgstr "Tar inte bort fil i konflikt: %s"
+
+#: pisi/atomicoperations.py:599
+#, python-format
+msgid ""
+"Installed config file %s does not exist on system [Probably you manually "
+"deleted]"
+msgstr ""
+
+#: pisi/atomicoperations.py:611
+#, python-format
+msgid ""
+"Installed file %s does not exist on system [Probably you manually deleted]"
+msgstr ""
+
+#: pisi/package.py:73
+#, python-format
+msgid "Cannot open package file: %s"
+msgstr "Kan inte öppna paketfil: %s"
+
+#: pisi/package.py:94
+#, python-format
+msgid "Unsupported package format: %s"
+msgstr ""
+
+#: pisi/file.py:27
+#, python-format
+msgid "URL %s already downloaded as %s"
+msgstr ""
+
+#: pisi/file.py:35
+#, python-format
+msgid "No signature found for %s"
+msgstr ""
+
+#: pisi/file.py:45
+#, python-format
+msgid " invalid for %s"
+msgstr ""
+
+#: pisi/file.py:69
+msgid "uri must have type either URI or string"
+msgstr ""
+
+#: pisi/file.py:150
+#, python-format
+msgid "Copying %s to transfer dir"
+msgstr ""
+
+#: pisi/file.py:156
+#, python-format
+msgid "File '%s' not found."
+msgstr "Filen '%s' finns inte."
+
+#: pisi/file.py:179
+#, python-format
+msgid "File integrity of %s compromised."
+msgstr ""
+
+#. : File.read and File.write are function names, and should not be
+#. translated.
+#: pisi/file.py:204
+msgid "File mode must be either File.read or File.write"
+msgstr ""
+
+#: pisi/file.py:209
+msgid "Remote write not implemented"
+msgstr ""
+
+#: pisi/file.py:257 pisi/file.py:261
+#, python-format
+msgid "ERROR: gpg --detach-sig %s failed"
+msgstr ""
+
 #: pisi/actionsapi/perlmodules.py:49 pisi/actionsapi/perlmodules.py:55
-#: pisi/actionsapi/waftools.py:65
+#: pisi/actionsapi/kde.py:67 pisi/actionsapi/cmaketools.py:76
+#: pisi/actionsapi/waftools.py:65 pisi/actionsapi/autotools.py:102
+#: pisi/actionsapi/autotools.py:118
 msgid "Configure failed."
 msgstr "Konfigureringen misslyckades."
 
-#: pisi/actionsapi/autotools.py:104 pisi/actionsapi/autotools.py:120
-#: pisi/actionsapi/kde.py:69 pisi/actionsapi/waftools.py:67
-msgid "No configure script found."
-msgstr "Konfigurationsskript hittades ej."
-
-#: pisi/actionsapi/autotools.py:135 pisi/actionsapi/cmaketools.py:89
-#: pisi/actionsapi/kde.py:75 pisi/actionsapi/perlmodules.py:62
-#: pisi/actionsapi/perlmodules.py:72 pisi/actionsapi/pythonmodules.py:57
-#: pisi/actionsapi/scons.py:32 pisi/actionsapi/waftools.py:74
+#: pisi/actionsapi/perlmodules.py:62 pisi/actionsapi/perlmodules.py:72
+#: pisi/actionsapi/kde.py:75 pisi/actionsapi/pythonmodules.py:57
+#: pisi/actionsapi/scons.py:32 pisi/actionsapi/cmaketools.py:89
+#: pisi/actionsapi/waftools.py:74 pisi/actionsapi/autotools.py:135
 msgid "Make failed."
 msgstr "Make misslyckades."
-
-#: pisi/actionsapi/autotools.py:182 pisi/actionsapi/autotools.py:200
-#: pisi/actionsapi/cmaketools.py:114 pisi/actionsapi/cmaketools.py:127
-#: pisi/actionsapi/kde.py:87 pisi/actionsapi/pythonmodules.py:66
-#: pisi/actionsapi/rubymodules.py:112 pisi/actionsapi/rubymodules.py:123
-#: pisi/actionsapi/scons.py:37 pisi/actionsapi/waftools.py:83
-msgid "Install failed."
-msgstr "Installation misslyckades."
-
-#: pisi/actionsapi/autotools.py:213
-msgid "Running aclocal failed."
-msgstr "Körning av aclocal misslyckades."
-
-#: pisi/actionsapi/autotools.py:219
-msgid "Running autoconf failed."
-msgstr "Körning av autoconf misslyckades."
-
-#: pisi/actionsapi/autotools.py:225
-msgid "Running autoreconf failed."
-msgstr "Körning av autoreconf misslyckades."
-
-#: pisi/actionsapi/autotools.py:231
-msgid "Running automake failed."
-msgstr "Körning av automake misslyckades."
-
-#: pisi/actionsapi/autotools.py:237
-msgid "Running autoheader failed."
-msgstr "Körning av autoheader misslyckades."
-
-#: pisi/actionsapi/cmaketools.py:78
-msgid "No configure script found for cmake."
-msgstr "Inget konfigurationsskript hittad för cmake."
-
-#: pisi/actionsapi/cmaketools.py:131 pisi/actionsapi/kde.py:89
-msgid "No Makefile found."
-msgstr "Ingen Make-fil funnen."
-
-#: pisi/actionsapi/get.py:238
-#, python-format
-msgid "Util %s cannot be found"
-msgstr "Verktyget %s kunde inte hittas"
-
-#: pisi/actionsapi/get.py:241
-#, python-format
-msgid "Warning: %s does not exist, using plain name %s"
-msgstr " Varning\\: %s existerar inte, använder vanligt namn %s "
-
-#: pisi/actionsapi/kde.py:27
-#, python-format
-msgid ""
-"\n"
-"!!! Please attach the config.log to your bug report:\n"
-"%s/config.log"
-msgstr ""
-"\n"
-"Vänligen bifoga config.log med din felrapport:\n"
-"%s/config.log"
-
-#: pisi/actionsapi/kerneltools.py:118
-#, python-format
-msgid "Can't find kernel version information file %s."
-msgstr "Kan inte hitta filen med information om kärnversionen %s."
-
-#: pisi/actionsapi/libtools.py:30
-msgid "Running ldconfig failed."
-msgstr "Körning av ldconfig misslyckades."
-
-#: pisi/actionsapi/libtools.py:42
-msgid "GNU Config Update Finished."
-msgstr "GNU-konfigurationsuppdatering slutförd."
-
-#: pisi/actionsapi/libtools.py:47
-msgid "Running libtoolize failed."
-msgstr "Körning av libtoolize misslyckades."
 
 #: pisi/actionsapi/perlmodules.py:65
 msgid "perl build failed."
@@ -131,6 +1610,11 @@ msgstr "perl-bygge misslyckades."
 #: pisi/actionsapi/perlmodules.py:75
 msgid "perl install failed."
 msgstr "perl-installation misslyckades."
+
+#: pisi/actionsapi/kerneltools.py:118
+#, python-format
+msgid "Can't find kernel version information file %s."
+msgstr "Kan inte hitta filen med information om kärnversionen %s."
 
 #: pisi/actionsapi/pisitools.py:70 pisi/actionsapi/pisitools.py:146
 #, python-format
@@ -187,6 +1671,20 @@ msgstr ""
 msgid "No directory matched pattern \"%s\". Remove directory operation failed."
 msgstr ""
 
+#: pisi/actionsapi/qt4.py:44
+#, python-format
+msgid "Project file '%s' not found."
+msgstr "Projektfilen '%s' finns inte."
+
+#: pisi/actionsapi/qt4.py:50
+#, python-format
+msgid ""
+"It seems there are more than one .pro file, you must specify one. (Possible "
+".pro files: %s)"
+msgstr ""
+"Det verkar finnas mer än en .pro-fil, du måste ange en. (Möjliga .pro-filer:"
+" %s)"
+
 #: pisi/actionsapi/pisitoolsfunctions.py:38
 #: pisi/actionsapi/pisitoolsfunctions.py:59
 #: pisi/actionsapi/pisitoolsfunctions.py:77
@@ -198,6 +1696,139 @@ msgstr "Otillräckligt med argument."
 msgid "No executable file matched pattern \"%s\"."
 msgstr "Ingen körbar fil matchade mönstret ”%s”."
 
+#: pisi/actionsapi/kde.py:27
+#, python-format
+msgid ""
+"\n"
+"!!! Please attach the config.log to your bug report:\n"
+"%s/config.log"
+msgstr ""
+"\n"
+"Vänligen bifoga config.log med din felrapport:\n"
+"%s/config.log"
+
+#: pisi/actionsapi/kde.py:69 pisi/actionsapi/waftools.py:67
+#: pisi/actionsapi/autotools.py:104 pisi/actionsapi/autotools.py:120
+msgid "No configure script found."
+msgstr "Konfigurationsskript hittades ej."
+
+#: pisi/actionsapi/kde.py:87 pisi/actionsapi/pythonmodules.py:66
+#: pisi/actionsapi/scons.py:37 pisi/actionsapi/rubymodules.py:112
+#: pisi/actionsapi/rubymodules.py:123 pisi/actionsapi/cmaketools.py:114
+#: pisi/actionsapi/cmaketools.py:127 pisi/actionsapi/waftools.py:83
+#: pisi/actionsapi/autotools.py:182 pisi/actionsapi/autotools.py:200
+msgid "Install failed."
+msgstr "Installation misslyckades."
+
+#: pisi/actionsapi/kde.py:89 pisi/actionsapi/cmaketools.py:131
+msgid "No Makefile found."
+msgstr "Ingen Make-fil funnen."
+
+#: pisi/actionsapi/texlivemodules.py:50
+msgid "Moving source files failed"
+msgstr "Flyttning av källfilen misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:53
+msgid "Generate config files failed"
+msgstr "Generering av konfigurationsfiler misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:56
+msgid "Building format files failed"
+msgstr "Byggande av formatfiler misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:64
+msgid "Creating symlinks from format to engines failed"
+msgstr ""
+"Skapande av symboliska länkar från format till komponenter misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:68
+msgid "Installing docs failed"
+msgstr "Installation av dokumentation misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:72
+msgid "Installing texmf files failed"
+msgstr "Installation av texmf-filer misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:76
+msgid "Installing config files failed"
+msgstr "Installation av konfigurationsfiler misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:80
+msgid "Handle config files failed"
+msgstr "Hantering av konfigurationsfiler misslyckades."
+
+#: pisi/actionsapi/texlivemodules.py:95
+#, python-format
+msgid "Symlink %s skipped (special case)"
+msgstr "Symbolisk länk %s hoppades över (specialfall)."
+
+#: pisi/actionsapi/texlivemodules.py:98
+#, python-format
+msgid "Symlink %s -> %s skipped (texlive-core takes care of it."
+msgstr "Symbolisk länk %s -> %s hoppades över (texlive-core tar hand om det."
+
+#: pisi/actionsapi/texlivemodules.py:104
+#, python-format
+msgid "Symlink %s -> %s skipped."
+msgstr "Symbolisk länk %s -> %s hoppades över."
+
+#: pisi/actionsapi/texlivemodules.py:109
+#, python-format
+msgid "Symlink %s skipped (file exists.)"
+msgstr "Symbolisk länk %s hoppades över (filen finns redan)."
+
+#: pisi/actionsapi/texlivemodules.py:112
+#, python-format
+msgid "Making symlink from %s to %s"
+msgstr "Skapar symbolisk länk från %s till %s."
+
+#: pisi/actionsapi/texlivemodules.py:178
+#, python-format
+msgid "Creating /etc/texmf/%s.d"
+msgstr "Skapar /etc/texmf/%s.d."
+
+#: pisi/actionsapi/texlivemodules.py:182
+#, python-format
+msgid "Moving (and symlinking) /usr/share/texmf/%s to /etc/texmf/%s.d"
+msgstr ""
+"Flyttar (och skapar symbolisk länk) /usr/share/texmf/%s till "
+"/etc/texmf/%s.d."
+
+#: pisi/actionsapi/texlivemodules.py:262
+#, python-format
+msgid "Building format file %s"
+msgstr "Bygger formatfil %s."
+
+#: pisi/actionsapi/texlivemodules.py:353
+#, python-format
+msgid "Map %s is added to %s/%s.cfg"
+msgstr ""
+
+#: pisi/actionsapi/texlivemodules.py:362
+#, python-format
+msgid "MixedMap %s is added to %s/%s.cfg"
+msgstr ""
+
+#: pisi/actionsapi/texlivemodules.py:371
+#, python-format
+msgid "p +%s is added to %s/%s-config.ps"
+msgstr ""
+
+#: pisi/actionsapi/texlivemodules.py:380
+#, python-format
+msgid "f %s is added to %s/%s-config"
+msgstr ""
+
+#: pisi/actionsapi/texlivemodules.py:389
+#, python-format
+msgid "Language file  %s  already generated."
+msgstr ""
+
+#: pisi/actionsapi/texlivemodules.py:392
+#, python-format
+msgid "No rule to proccess %s. Please file a bug."
+msgstr ""
+
 #: pisi/actionsapi/pythonmodules.py:51
 msgid "Configuration failed."
 msgstr "Konfigureringen misslyckades."
@@ -207,20 +1838,45 @@ msgstr "Konfigureringen misslyckades."
 msgid "Running %s failed."
 msgstr "Körning av %s misslyckades."
 
-#: pisi/actionsapi/qt4.py:44
-#, python-format
-msgid "Project file '%s' not found."
-msgstr "Projektfilen '%s' finns inte."
-
-#: pisi/actionsapi/qt4.py:50
-#, python-format
-msgid "It seems there are more than one .pro file, you must specify one. (Possible .pro files: %s)"
-msgstr "Det verkar finnas mer än en .pro-fil, du måste ange en. (Möjliga .pro-filer: %s)"
-
 #: pisi/actionsapi/rubymodules.py:133
 #, python-format
 msgid "Running 'ruby %s' failed."
 msgstr "Körning av 'ruby %s' misslyckades."
+
+#: pisi/actionsapi/cmaketools.py:28 pisi/actionsapi/autotools.py:33
+#, python-format
+msgid ""
+"Please attach the config.log to your bug report:\n"
+"%s/config.log"
+msgstr ""
+"Vänligen bifoga config.log med din felrapport:\n"
+"%s/config.log"
+
+#: pisi/actionsapi/cmaketools.py:78
+msgid "No configure script found for cmake."
+msgstr "Inget konfigurationsskript hittad för cmake."
+
+#: pisi/actionsapi/get.py:238
+#, python-format
+msgid "Util %s cannot be found"
+msgstr "Verktyget %s kunde inte hittas"
+
+#: pisi/actionsapi/get.py:241
+#, python-format
+msgid "Warning: %s does not exist, using plain name %s"
+msgstr " Varning\\: %s existerar inte, använder vanligt namn %s "
+
+#: pisi/actionsapi/libtools.py:30
+msgid "Running ldconfig failed."
+msgstr "Körning av ldconfig misslyckades."
+
+#: pisi/actionsapi/libtools.py:42
+msgid "GNU Config Update Finished."
+msgstr "GNU-konfigurationsuppdatering slutförd."
+
+#: pisi/actionsapi/libtools.py:47
+msgid "Running libtoolize failed."
+msgstr "Körning av libtoolize misslyckades."
 
 #: pisi/actionsapi/shelltools.py:42
 #, python-format
@@ -337,1647 +1993,90 @@ msgstr "ActionsAPI [touch]: Tillstånd nekas: %s"
 msgid "Command \"%s\" failed, return value was %d."
 msgstr ""
 
-#: pisi/actionsapi/texlivemodules.py:50
-msgid "Moving source files failed"
-msgstr "Flyttning av källfilen misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:53
-msgid "Generate config files failed"
-msgstr "Generering av konfigurationsfiler misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:56
-msgid "Building format files failed"
-msgstr "Byggande av formatfiler misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:64
-msgid "Creating symlinks from format to engines failed"
-msgstr "Skapande av symboliska länkar från format till komponenter misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:68
-msgid "Installing docs failed"
-msgstr "Installation av dokumentation misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:72
-msgid "Installing texmf files failed"
-msgstr "Installation av texmf-filer misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:76
-msgid "Installing config files failed"
-msgstr "Installation av konfigurationsfiler misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:80
-msgid "Handle config files failed"
-msgstr "Hantering av konfigurationsfiler misslyckades."
-
-#: pisi/actionsapi/texlivemodules.py:95
-#, python-format
-msgid "Symlink %s skipped (special case)"
-msgstr "Symbolisk länk %s hoppades över (specialfall)."
-
-#: pisi/actionsapi/texlivemodules.py:98
-#, python-format
-msgid "Symlink %s -> %s skipped (texlive-core takes care of it."
-msgstr "Symbolisk länk %s -> %s hoppades över (texlive-core tar hand om det."
-
-#: pisi/actionsapi/texlivemodules.py:104
-#, python-format
-msgid "Symlink %s -> %s skipped."
-msgstr "Symbolisk länk %s -> %s hoppades över."
-
-#: pisi/actionsapi/texlivemodules.py:109
-#, python-format
-msgid "Symlink %s skipped (file exists.)"
-msgstr "Symbolisk länk %s hoppades över (filen finns redan)."
-
-#: pisi/actionsapi/texlivemodules.py:112
-#, python-format
-msgid "Making symlink from %s to %s"
-msgstr "Skapar symbolisk länk från %s till %s."
-
-#: pisi/actionsapi/texlivemodules.py:178
-#, python-format
-msgid "Creating /etc/texmf/%s.d"
-msgstr "Skapar /etc/texmf/%s.d."
-
-#: pisi/actionsapi/texlivemodules.py:182
-#, python-format
-msgid "Moving (and symlinking) /usr/share/texmf/%s to /etc/texmf/%s.d"
-msgstr "Flyttar (och skapar symbolisk länk) /usr/share/texmf/%s till /etc/texmf/%s.d."
-
-#: pisi/actionsapi/texlivemodules.py:263
-#, python-format
-msgid "Building format file %s"
-msgstr "Bygger formatfil %s."
-
-#: pisi/actionsapi/texlivemodules.py:354
-#, python-format
-msgid "Map %s is added to %s/%s.cfg"
-msgstr ""
-
-#: pisi/actionsapi/texlivemodules.py:363
-#, python-format
-msgid "MixedMap %s is added to %s/%s.cfg"
-msgstr ""
-
-#: pisi/actionsapi/texlivemodules.py:372
-#, python-format
-msgid "p +%s is added to %s/%s-config.ps"
-msgstr ""
-
-#: pisi/actionsapi/texlivemodules.py:381
-#, python-format
-msgid "f %s is added to %s/%s-config"
-msgstr ""
-
-#: pisi/actionsapi/texlivemodules.py:390
-#, python-format
-msgid "Language file  %s  already generated."
-msgstr ""
-
-#: pisi/actionsapi/texlivemodules.py:393
-#, python-format
-msgid "No rule to proccess %s. Please file a bug."
-msgstr ""
-
-#: pisi/api.py:50 pisi/cli/command.py:197
-msgid "You have to be root for this operation."
-msgstr "Du måste vara root för den här åtgärden."
-
-#: pisi/api.py:60
-msgid "Another instance of eopkg is running. Only one instance is allowed."
-msgstr ""
-
-#: pisi/api.py:578
-#, python-format
-msgid "Cleaning package cache %s..."
-msgstr ""
-
-#: pisi/api.py:580
-#, python-format
-msgid "Cleaning source archive cache %s..."
-msgstr ""
-
-#: pisi/api.py:582
-#, python-format
-msgid "Cleaning temporary directory %s..."
-msgstr ""
-
-#: pisi/api.py:588
-#, python-format
-msgid "Removing cache file %s..."
-msgstr ""
-
-#: pisi/api.py:607 pisi/api.py:619 pisi/api.py:620
-#, fuzzy
-msgid "Snapshot"
-msgstr "snapshot"
-
-#: pisi/api.py:796
-#, python-format
-msgid "File %s not found"
-msgstr "Filen %s hittades inte"
-
-#: pisi/api.py:840
-#, python-format
-msgid "Building index of eopkg files under %s"
-msgstr ""
-
-#: pisi/api.py:845
-msgid "Index file written"
-msgstr ""
-
-#: pisi/api.py:851
-msgid "Not a valid repo name."
-msgstr "Ogiltigt förrådsnamn."
-
-#: pisi/api.py:859
-#, python-format
-msgid "Repo already present with name %s and same URL. Removing first."
-msgstr ""
-
-#: pisi/api.py:872
-#, python-format
-msgid "Repo %s added to system."
-msgstr "Förrådet %s lades till:"
-
-#: pisi/api.py:881
-#, python-format
-msgid "Repo %s removed from system."
-msgstr ""
-
-#: pisi/api.py:883
-#, python-format
-msgid "Repository %s does not exist. Cannot remove."
-msgstr ""
-
-#: pisi/api.py:911
-#, python-format
-msgid "Updating repository: %s"
-msgstr "Uppdaterar förråd: %s"
-
-#. Setup progress display via the active UI frontend
-#: pisi/api.py:912 pisi/api.py:952 pisi/operations/install.py:97
-msgid "Disabling keyboard interrupts for file operations."
-msgstr ""
-
-#: pisi/api.py:922
-#, python-format
-msgid "%s repository information is up-to-date."
-msgstr "%s-förrådets information är aktuell."
-
-#: pisi/api.py:924
-msgid "Updating database at any rate as requested"
-msgstr ""
-
-#: pisi/api.py:931
-msgid "Package database updated."
-msgstr ""
-
-#: pisi/api.py:933
-#, python-format
-msgid "No repository named %s found."
-msgstr "Inget förråd med namnet %s funnet."
-
-#: pisi/archive.py:250
-#, python-format
-msgid "Ignoring unknown file in archive: %s"
-msgstr ""
-
-#: pisi/archive.py:255
-#, python-format
-msgid "Skipping merged file %s"
-msgstr ""
-
-#: pisi/archive.py:492
-#, python-format
-msgid "Problem occured while uncompressing %s.Z file"
-msgstr "Det uppstod ett problem vid dekomprimering av %s.Z-filen"
-
-#: pisi/atomicoperations.py:110 pisi/operations/build.py:829
-#, python-format
-msgid "%s-%s is not a valid eopkg version format"
-msgstr "%s-%s är inte ett giltigt eopkg versionsformat"
-
-#: pisi/atomicoperations.py:119
-#, python-format
-msgid "%s package cannot be installed unless the dependencies are satisfied"
-msgstr "%s paketet kan inte installeras om inte beroendena är uppfylda "
-
-#: pisi/atomicoperations.py:158
-#, python-format
-msgid "/%s from %s gets replaced by %s package\n"
-msgstr "/%s från %s ersätts av %s paketet\n"
-
-#: pisi/atomicoperations.py:162 pisi/atomicoperations.py:167
-#, python-format
-msgid "/%s from %s package\n"
-msgstr "/%s från %s-paketet\n"
-
-#: pisi/atomicoperations.py:171
-#, python-format
-msgid ""
-"File conflicts:\n"
-"%s"
-msgstr ""
-"Filkonflikt:\n"
-"%s"
-
-#: pisi/atomicoperations.py:188
-msgid "Re-install same distribution release of package?"
-msgstr ""
-
-#: pisi/atomicoperations.py:190
-msgid "Package re-install declined"
-msgstr "Paketets ominstallation nekades"
-
-#: pisi/atomicoperations.py:203
-msgid "Downgrade to old distribution release?"
-msgstr "Nedgradera till äldre distributionsutgåva?"
-
-#: pisi/atomicoperations.py:207
-msgid "Package downgrade declined"
-msgstr ""
-
-#: pisi/atomicoperations.py:354
-msgid "Unable to relocate following files. Reinstallation of this package is strongly recommended."
-msgstr ""
-
-#. comar prefix is added to the pkg_dir while extracting comar
-#. script file. so we'll use pkg_dir as destination.
-#: pisi/atomicoperations.py:436 pisi/atomicoperations.py:439
-#: pisi/atomicoperations.py:446
-#, python-format
-msgid "Storing %s"
-msgstr "Lagrar %s"
-
-#: pisi/atomicoperations.py:521
-#, python-format
-msgid "File list could not be read for package %s, continuing removal."
-msgstr "Fillistan för paketet %s kunde inte läsas, fortsätter med borttagning."
-
-#: pisi/atomicoperations.py:574
-#, python-format
-msgid "Not removing conflicted file : %s"
-msgstr "Tar inte bort fil i konflikt: %s"
-
-#: pisi/atomicoperations.py:599
-#, python-format
-msgid "Installed config file %s does not exist on system [Probably you manually deleted]"
-msgstr ""
-
-#: pisi/atomicoperations.py:611
-#, python-format
-msgid "Installed file %s does not exist on system [Probably you manually deleted]"
-msgstr ""
-
-#: pisi/cli/__init__.py:109
-msgid "Warning: "
-msgstr "Varning: "
-
-#: pisi/cli/__init__.py:123
-msgid "Error: "
-msgstr "Fel: "
-
-#: pisi/cli/__init__.py:152
-msgid " (yes/no)"
-msgstr " (ja/nej)"
-
-#: pisi/cli/__init__.py:357
-#, python-format
-msgid "[green]%s[reset] %s %s"
-msgstr ""
-
-#: pisi/cli/__init__.py:359
-#, python-format
-msgid "[green]%s[reset] %s"
-msgstr ""
-
-#: pisi/cli/addrepo.py:14
-msgid ""
-"Add a repository\n"
-"\n"
-"Usage: add-repo <repo> <indexuri>\n"
-"\n"
-"<repo>: name of repository to add\n"
-"<indexuri>: URI of index file\n"
-"\n"
-"NB: We support only local files (e.g., /a/b/c) and http:// URIs at the moment\n"
-msgstr ""
-
-#: pisi/cli/addrepo.py:32
-msgid "add-repo options"
-msgstr ""
-
-#: pisi/cli/addrepo.py:37
-msgid "Ignore repository distribution check"
-msgstr ""
-
-#: pisi/cli/addrepo.py:44
-msgid "Does not fetch repository index and does not check distribution match"
-msgstr ""
-
-#: pisi/cli/addrepo.py:52
-msgid "Add repository at given position (0 is first)"
-msgstr ""
-
-#: pisi/cli/addrepo.py:63
-#, python-format
-msgid ""
-"Add %s repository without updating the database?\n"
-"By confirming this you are also adding the repository to your system without checking the distribution of the repository.\n"
-"Do you want to continue?"
-msgstr ""
-
-#: pisi/cli/autoremove.py:14
-msgid ""
-"Remove eopkg packages\n"
-"\n"
-"Usage: autoremove <package1> <package2> ... <packagen>\n"
-"\n"
-"Remove package(s) from your system. Just give the package names to remove.\n"
-"\n"
-"You can also specify components instead of package names, which will be\n"
-"expanded to package names.\n"
-"\n"
-"Any additional packages that were automatically installed as a result of\n"
-"installing the packages being removed, will also be removed if it is\n"
-"safe to do so.\n"
-msgstr ""
-
-#: pisi/cli/autoremove.py:36
-msgid "autoremove options"
-msgstr ""
-
-#: pisi/cli/autoremove.py:42 pisi/cli/remove.py:39 pisi/cli/removeorphans.py:37
-msgid "Removes everything including changed config files of the package"
-msgstr ""
-
-#: pisi/cli/blame.py:14
-msgid ""
-"Information about the package owner and release\n"
-"\n"
-"Usage: blame <package> ... <package>\n"
-"\n"
-msgstr ""
-
-#: pisi/cli/blame.py:28
-msgid "blame options"
-msgstr ""
-
-#: pisi/cli/blame.py:34
-msgid "Blame for the given release"
-msgstr ""
-
-#: pisi/cli/blame.py:41
-msgid "Blame for all of the releases"
-msgstr ""
-
-#: pisi/cli/blame.py:68 pisi/specfile.py:402 pisi/specfile.py:511
-#, python-format
-msgid "Name: %s, version: %s, release: %s\n"
-msgstr "Namm: %s, version: %s, utgåva: %s\n"
-
-#: pisi/cli/blame.py:73
-#, python-format
-msgid "Package Maintainer: %s <%s>\n"
-msgstr ""
-
-#: pisi/cli/blame.py:77
-#, python-format
-msgid "Release Updater: %s <%s>\n"
-msgstr ""
-
-#: pisi/cli/blame.py:81
-#, python-format
-msgid "Update Date: %s\n"
-msgstr ""
-
-#: pisi/cli/build.py:13
-msgid ""
-"Build eopkg packages\n"
-"\n"
-"Usage: build [<pspec.xml> | <sourcename>] ...\n"
-"\n"
-"You can give a URI of the pspec.xml file. eopkg will\n"
-"fetch all necessary files and build the package for you.\n"
-"\n"
-"Alternatively, you can give the name of a source package\n"
-"to be downloaded from a repository containing sources.\n"
-msgstr ""
-
-#: pisi/cli/build.py:36
-msgid "build options"
-msgstr ""
-
-#: pisi/cli/build.py:47
-msgid "Run pisi build operation without printing extra debug information"
-msgstr ""
-
-#: pisi/cli/build.py:55 pisi/cli/command.py:241
-msgid "Do not take dependency information into account"
-msgstr ""
-
-#: pisi/cli/build.py:63
-msgid "Output directory for produced packages"
-msgstr ""
-
-#: pisi/cli/build.py:70
-msgid "Bypass errors from ActionsAPI"
-msgstr ""
-
-#: pisi/cli/build.py:77 pisi/cli/command.py:253
-msgid "Bypass safety switch"
-msgstr "Åsidosätt säkerhetslås"
-
-#: pisi/cli/build.py:84
-msgid "Bypass testing step"
-msgstr ""
-
-#: pisi/cli/build.py:91
-msgid "Create a static package with ar files"
-msgstr ""
-
-#: pisi/cli/build.py:99 pisi/cli/delta.py:62
-msgid "Create the binary package using the given format. Use '-F help' to see a list of supported formats."
-msgstr ""
-
-#: pisi/cli/build.py:109
-msgid "Use quilt patch management system instead of GNU patch"
-msgstr ""
-
-#: pisi/cli/build.py:116
-msgid "Do not constrain build process inside the build folder"
-msgstr ""
-
-#: pisi/cli/build.py:120
-msgid "build steps"
-msgstr ""
-
-#: pisi/cli/build.py:127
-msgid "Break build after fetching the source archive"
-msgstr ""
-
-#: pisi/cli/build.py:136
-msgid "Break build after unpacking the source archive, checking sha1sum and applying patches"
-msgstr ""
-
-#: pisi/cli/build.py:147
-msgid "Break build after running configure step"
-msgstr ""
-
-#: pisi/cli/build.py:155
-msgid "Break build after running compile step"
-msgstr ""
-
-#: pisi/cli/build.py:163
-msgid "Break build after running check step"
-msgstr ""
-
-#: pisi/cli/build.py:171
-msgid "Break build after running install step"
-msgstr ""
-
-#: pisi/cli/build.py:179
-msgid "Create eopkg package"
-msgstr "Skapar eopkg-paketet"
-
-#: pisi/cli/build.py:186
-msgid "Building packages is not supported when eopkg is compiled with nuitka. Please use eopkg.py instead."
-msgstr ""
-
-#. Print deprecation warning
-#: pisi/cli/build.py:195 pisi/cli/build.py:209
-msgid "This command is deprecated and will be removed in a future update."
-msgstr ""
-
-#: pisi/cli/build.py:196 pisi/cli/build.py:210
-msgid "If you are using this command for a Third-Party application, please look for an alternative method of installation."
-msgstr ""
-
-#: pisi/cli/build.py:198 pisi/cli/delta.py:72
-msgid "Supported package formats:"
-msgstr "Hanterade paketformat:"
-
-#: pisi/cli/build.py:201 pisi/cli/delta.py:75
-#, python-format
-msgid "  %s (default)"
-msgstr ""
-
-#: pisi/cli/check.py:14
-msgid ""
-"Verify installation\n"
-"\n"
-"Usage: check [<package1> <package2> ... <packagen>]\n"
-"       check -c <component>\n"
-"\n"
-"<packagei>: package name\n"
-"\n"
-"A cryptographic checksum is stored for each installed\n"
-"file. Check command uses the checksums to verify a package.\n"
-"Just give the names of packages.\n"
-"\n"
-"If no packages are given, checks all installed packages.\n"
-msgstr ""
-
-#: pisi/cli/check.py:41
-msgid "check options"
-msgstr ""
-
-#: pisi/cli/check.py:48
-msgid "Check installed packages under given component"
-msgstr ""
-
-#: pisi/cli/check.py:55
-msgid "Checks only changed config files of the packages"
-msgstr ""
-
-#: pisi/cli/check.py:71
-msgid "Checking all installed packages"
-msgstr ""
-
-#. Line prefix
-#: pisi/cli/check.py:80
-#, python-format
-msgid "Checking integrity of %s"
-msgstr ""
-
-#: pisi/cli/check.py:100
-msgid "Broken"
-msgstr "Trasig"
-
-#: pisi/cli/check.py:106
-msgid "Unknown"
-msgstr "Okänd"
-
-#: pisi/cli/check.py:108
-msgid "OK"
-msgstr "OK"
-
-#: pisi/cli/check.py:114
-#, python-format
-msgid "Missing file: /%s"
-msgstr ""
-
-#: pisi/cli/check.py:119
-#, python-format
-msgid "Access denied: /%s"
-msgstr ""
-
-#: pisi/cli/check.py:124
-#, python-format
-msgid "Corrupted file: /%s"
-msgstr ""
-
-#: pisi/cli/check.py:130
-#, python-format
-msgid "Modified configuration file: /%s"
-msgstr ""
-
-#. Package is not installed
-#: pisi/cli/check.py:137
-#, python-format
-msgid "Package %s not installed"
-msgstr "Paketet %s är inte installerat."
-
-#: pisi/cli/check.py:145
-msgid "These packages are broken but are not found in a repository, they must be reinstalled manually:"
-msgstr ""
-
-#: pisi/cli/check.py:150
-msgid "The following packages are broken:"
-msgstr ""
-
-#: pisi/cli/check.py:152
-msgid "Reinstall the broken packages?"
-msgstr ""
-
-#: pisi/cli/check.py:158
-msgid "Broken packages were not reinstalled."
-msgstr ""
-
-#: pisi/cli/check.py:164
-msgid ""
-"Could not check the integrity of packages which contain files your user did not have permission to read.\n"
-"Running the check under a privileged user may help to fix this problem."
-msgstr ""
-
-#: pisi/cli/clean.py:10
-msgid ""
-"Clean stale locks\n"
-"\n"
-"Usage: clean\n"
-"\n"
-"eopkg uses filesystem locks for managing database access.\n"
-"This command deletes unused locks from the database directory."
-msgstr ""
-
-#: pisi/cli/command.py:19
-msgid "Command lacks name"
-msgstr ""
-
-#: pisi/cli/command.py:24
-#, python-format
-msgid "Duplicate command %s"
-msgstr ""
-
-#: pisi/cli/command.py:61 pisi/cli/pisicli.py:124
-#, python-format
-msgid "Unrecognized command: %s"
-msgstr ""
-
-#: pisi/cli/command.py:88
-msgid "general options"
-msgstr ""
-
-#: pisi/cli/command.py:95
-msgid "Change the system root for eopkg commands"
-msgstr ""
-
-#: pisi/cli/command.py:102
-msgid "Assume yes in all yes/no queries"
-msgstr "Anta ja på alla ja/nej -frågor"
-
-#: pisi/cli/command.py:117
-msgid "Keep bandwidth usage under specified KB's"
-msgstr ""
-
-#: pisi/cli/command.py:125
-msgid "Set the max number of retry attempts in case of connection timeouts"
-msgstr ""
-
-#: pisi/cli/command.py:133
-msgid "Set the max number of concurrent download workers"
-msgstr ""
-
-#: pisi/cli/command.py:141
-msgid "Detailed output"
-msgstr "Detaljerad utmatning"
-
-#: pisi/cli/command.py:148
-msgid "Show debugging information"
-msgstr "Visa debug-information"
-
-#: pisi/cli/command.py:155
-msgid "Suppresses all coloring of eopkg's output"
-msgstr ""
-
-#: pisi/cli/command.py:169
-msgid "HTTP Basic-Auth is no longer supported. Please reconfigure your repository."
-msgstr ""
-
-#: pisi/cli/command.py:176
-#, python-format
-msgid "Destination directory %s does not exist. Creating directory.\n"
-msgstr ""
-
-#. FIXME: not called from anywhere?
-#: pisi/cli/command.py:226
-msgid "Command terminated abnormally."
-msgstr ""
-
-#: pisi/cli/command.py:247
-msgid "Bypass comar configuration agent"
-msgstr ""
-
-#: pisi/cli/command.py:260
-msgid "Do not perform any action, just show what would be done"
-msgstr ""
-
-#: pisi/cli/command.py:279
-#, python-format
-msgid "usage: %s\n"
-msgstr "användning: %s\n"
-
-#: pisi/cli/configurepending.py:13
-msgid ""
-"Configure pending packages\n"
-"\n"
-"If COMAR configuration of some packages were not\n"
-"done at installation time, they are added to a list\n"
-"of packages waiting to be configured. This command\n"
-"configures those packages.\n"
-msgstr ""
-
-#: pisi/cli/configurepending.py:28
-msgid "configure-pending options"
-msgstr ""
-
-#: pisi/cli/deletecache.py:12
-msgid ""
-"Delete cache files\n"
-"\n"
-"Usage: delete-cache\n"
-"\n"
-"Sources, packages and temporary files are stored\n"
-"under /var directory. Since these accumulate they can\n"
-"consume a lot of disk space."
-msgstr ""
-
-#: pisi/cli/delta.py:12
-msgid ""
-"Creates delta packages\n"
-"\n"
-"Usages: delta oldpackage1 oldpackage2 ...  newpackage\n"
-"        delta -t newpackage oldpackage1 oldpackage2 ...\n"
-"\n"
-"Delta command finds the changed files between the given\n"
-"packages by comparing the sha1sum of files and creates\n"
-"a delta package with the changed files.\n"
-msgstr ""
-
-#: pisi/cli/delta.py:33
-msgid "delta options"
-msgstr "delta-alternativ"
-
-#: pisi/cli/delta.py:44
-msgid "Use arg as the new package and treat other arguments as old packages."
-msgstr ""
-
-#: pisi/cli/delta.py:54
-msgid "Output directory for produced packages."
-msgstr ""
-
-#: pisi/cli/disablerepo.py:12
-msgid ""
-"Disable repository\n"
-"\n"
-"Usage: disable-repo [<repo1> <repo2> ... <repon>]\n"
-"\n"
-"<repoi>: repository name\n"
-"\n"
-"Disabled repositories are not taken into account in operations\n"
-msgstr ""
-
-#: pisi/cli/enablerepo.py:12
-msgid ""
-"Enable repository\n"
-"\n"
-"Usage: enable-repo [<repo1> <repo2> ... <repon>]\n"
-"\n"
-"<repoi>: repository name\n"
-"\n"
-"Disabled repositories are not taken into account in operations\n"
-msgstr ""
-
-#: pisi/cli/fetch.py:15
-msgid ""
-"Fetch a package\n"
-"\n"
-"Usage: fetch [<package1> <package2> ... <packagen>]\n"
-"\n"
-"<packagei>: package name\n"
-"\n"
-"Downloads the given pisi packages to working directory\n"
-msgstr ""
-
-#: pisi/cli/fetch.py:31
-msgid "fetch options"
-msgstr "fetch-alternativ"
-
-#: pisi/cli/fetch.py:41
-msgid "Output directory for the fetched packages"
-msgstr ""
-
-#: pisi/cli/fetch.py:48
-msgid "Fetch packages from a specified repository"
-msgstr ""
-
-#: pisi/cli/fetch.py:59 pisi/cli/info.py:93 pisi/cli/install.py:120
-#: pisi/cli/listavailable.py:62 pisi/cli/listcomponents.py:52
-#: pisi/cli/listnewest.py:58 pisi/cli/listupgrades.py:60 pisi/cli/search.py:85
-#: pisi/cli/searchfile.py:62 pisi/cli/upgrade.py:119
-msgid "No active repositories found"
-msgstr "Inget aktivt förråd hittat"
-
-#: pisi/cli/help.py:36
-msgid ""
-"Prints help for given commands\n"
-"\n"
-"Usage: help [ <command1> <command2> ... <commandn> ]\n"
-"\n"
-"If run without parameters, it prints the general help."
-msgstr ""
-
-#: pisi/cli/help.py:64
-msgid ""
-"%prog [options] <command> [arguments]\n"
-"\n"
-"where <command> is one of:\n"
-"\n"
-msgstr ""
-
-#: pisi/cli/help.py:72
-msgid ""
-"\n"
-"Use \"%prog help <command>\" for help on a specific command.\n"
-msgstr ""
-"\n"
-"Använd \"%prog help <kommando>\" för att få hjälp om ett specifikt kommando.\n"
-
-#: pisi/cli/history.py:19 pisi/events.py:34
-msgid "upgrade"
-msgstr "upgrade"
-
-#: pisi/cli/history.py:20 pisi/events.py:36
-msgid "remove"
-msgstr "remove"
-
-#: pisi/cli/history.py:21
-msgid "emerge"
-msgstr "emerge"
-
-#. TRANSLATORS: Canonical name e.g. install, present participle e.g. installing, and, past particle e.g. installed
-#: pisi/cli/history.py:22 pisi/events.py:32
-msgid "install"
-msgstr "install"
-
-#: pisi/cli/history.py:23 pisi/events.py:41
-msgid "snapshot"
-msgstr "snapshot"
-
-#: pisi/cli/history.py:24
-msgid "takeback"
-msgstr "takeback"
-
-#: pisi/cli/history.py:25
-msgid "repository update"
-msgstr "förrådsuppdatering"
-
-#: pisi/cli/history.py:31
-msgid ""
-"History of pisi operations\n"
-"\n"
-"Usage: history\n"
-"\n"
-"Lists previous operations."
-msgstr ""
-
-#: pisi/cli/history.py:46
-msgid "history options"
-msgstr "history-alternativ"
-
-#: pisi/cli/history.py:57
-msgid "Output only the last n operations"
-msgstr ""
-
-#: pisi/cli/history.py:64
-msgid "Take snapshot of the current system"
-msgstr ""
-
-#: pisi/cli/history.py:72
-msgid "Takeback to the state after the given operation finished"
-msgstr ""
-
-#: pisi/cli/history.py:83
-#, python-format
-msgid "Operation #%d: %s"
-msgstr "Åtgärd #%d: %s"
-
-#: pisi/cli/history.py:84
-#, python-format
-msgid "Date: %s %s"
-msgstr "Datum: %s %s"
-
-#: pisi/cli/history.py:89
-#, python-format
-msgid "    * There are %d packages in this snapshot."
-msgstr ""
-
-#: pisi/cli/index.py:11
-msgid ""
-"Index eopkg files in a given directory\n"
-"\n"
-"Usage: index <directory> ...\n"
-"\n"
-"This command searches for all eopkg files in a directory, collects eopkg\n"
-"tags from them and accumulates the information in an output XML file,\n"
-"named by default 'eopkg-index.xml'. In particular, it indexes both\n"
-"source and binary packages.\n"
-"\n"
-"If you give multiple directories, the command still works, but puts\n"
-"everything in a single index file.\n"
-msgstr ""
-
-#: pisi/cli/index.py:35
-msgid "index options"
-msgstr "index-alternativ"
-
-#: pisi/cli/index.py:42
-msgid "Store absolute links for indexed files."
-msgstr ""
-
-#: pisi/cli/index.py:50
-msgid "Index output file"
-msgstr ""
-
-#: pisi/cli/index.py:57
-msgid "Comma-separated compression types for index file. Valid options are \"xz\" and \"bz2\". Defaults to \"xz\"."
-msgstr ""
-
-#: pisi/cli/index.py:64
-msgid "Do not sign index."
-msgstr ""
-
-#: pisi/cli/info.py:20
-msgid ""
-"Display package information\n"
-"\n"
-"Usage: info <package1> <package2> ... <packagen>\n"
-"\n"
-"<packagei> is either a package name or a .pisi file,\n"
-msgstr ""
-
-#: pisi/cli/info.py:38
-msgid "info options"
-msgstr "info-alternativ"
-
-#: pisi/cli/info.py:48
-msgid "Show a list of package files."
-msgstr ""
-
-#: pisi/cli/info.py:55
-msgid "Sort files by name (path), size or type."
-msgstr ""
-
-#: pisi/cli/info.py:62
-msgid "Info about the given component"
-msgstr ""
-
-#: pisi/cli/info.py:69
-msgid "Show only paths."
-msgstr ""
-
-#: pisi/cli/info.py:76
-msgid "Resolve package against specified repository"
-msgstr ""
-
-#: pisi/cli/info.py:83
-msgid "Do not show details"
-msgstr ""
-
-#: pisi/cli/info.py:86
-msgid "Output in xml format"
-msgstr ""
-
-#: pisi/cli/info.py:139
-#, python-format
-msgid "Unable to resolve repository: %s"
-msgstr ""
-
-#: pisi/cli/info.py:176
-msgid "Reverse Dependencies:"
-msgstr "Omvända beroenden:"
-
-#: pisi/cli/info.py:189
-#, python-format
-msgid "Package file: %s"
-msgstr "Paketfil: %s"
-
-#: pisi/cli/info.py:204
-msgid "[inst] "
-msgstr "[inst] "
-
-#: pisi/cli/info.py:206
-msgid "Installed package:"
-msgstr "Paketet är installerat:"
-
-#: pisi/cli/info.py:210
-#, python-format
-msgid "%s package is not installed"
-msgstr "%s är inte installerad."
-
-#: pisi/cli/info.py:216
-msgid "[binary] "
-msgstr "[binary] "
-
-#: pisi/cli/info.py:218
-#, python-format
-msgid "Package found in %s repository:"
-msgstr "Paketet finns i förrådet %s."
-
-#: pisi/cli/info.py:221
-#, python-format
-msgid "%s package is not found in binary repositories"
-msgstr ""
-
-#: pisi/cli/install.py:15
-msgid ""
-"Install eopkg packages\n"
-"\n"
-"Usage: install <package1> <package2> ... <packagen>\n"
-"\n"
-"You may use filenames, URI's or package names for packages. If you have\n"
-"specified a package name, it should exist in a specified repository.\n"
-"\n"
-"You can also specify components instead of package names, which will be\n"
-"expanded to package names.\n"
-msgstr ""
-
-#: pisi/cli/install.py:34
-msgid "install options"
-msgstr "install-alternativ"
-
-#: pisi/cli/install.py:42
-msgid "Reinstall already installed packages"
-msgstr ""
-
-#: pisi/cli/install.py:48
-msgid "Skip distribution release and architecture check"
-msgstr ""
-
-#: pisi/cli/install.py:54 pisi/cli/upgrade.py:60
-msgid "Ignore file conflicts"
-msgstr "Ignorera filkonflikter"
-
-#: pisi/cli/install.py:60 pisi/cli/upgrade.py:66
-msgid "Ignore package conflicts"
-msgstr "Ignorera paketkonflikter"
-
-#: pisi/cli/install.py:67
-msgid "Don't check for updates in reverse dependencies of runtime dependencies when updates are available"
-msgstr ""
-
-#: pisi/cli/install.py:75
-msgid "Install component's and recursive components' packages"
-msgstr ""
-
-#: pisi/cli/install.py:83
-msgid "Name of the component's repository"
-msgstr ""
-
-#: pisi/cli/install.py:90 pisi/cli/upgrade.py:88
-msgid "Fetch upgrades but do not install."
-msgstr "Ladda ner uppdateringar men installera inte"
-
-#: pisi/cli/install.py:98
-msgid "When installing packages, ignore packages and components whose basenames match pattern."
-msgstr ""
-
-#: pisi/cli/install.py:106
-msgid "When installing packages, ignore packages and components whose basenames match any pattern contained in file."
-msgstr ""
-
-#: pisi/cli/install.py:144
-#, python-format
-msgid "There is no component named %s"
-msgstr ""
-
-#: pisi/cli/install.py:163
-msgid "Updates available, checking reverse dependencies of runtime dependencies for safety."
-msgstr ""
-
-#: pisi/cli/listavailable.py:16
-msgid ""
-"List available packages in the repositories\n"
-"\n"
-"Usage: list-available [ <repo1> <repo2> ... repon ]\n"
-"\n"
-"Gives a brief list of eopkg packages published in the specified\n"
-"repositories. If no repository is specified, we list packages in\n"
-"all repositories.\n"
-msgstr ""
-
-#: pisi/cli/listavailable.py:34
-msgid "list-available options"
-msgstr "list-available-alternativ"
-
-#: pisi/cli/listavailable.py:40 pisi/cli/listcomponents.py:36
-#: pisi/cli/listinstalled.py:57 pisi/cli/listupgrades.py:38
-#: pisi/cli/searchfile.py:34
-msgid "Show in long format"
-msgstr ""
-
-#: pisi/cli/listavailable.py:47
-msgid "List available packages under given component"
-msgstr ""
-
-#: pisi/cli/listavailable.py:54
-msgid "Show uninstalled packages only"
-msgstr ""
-
-#: pisi/cli/listavailable.py:67
-msgid "Installed packages are shown in this color"
-msgstr ""
-
-#: pisi/cli/listavailable.py:76
-#, python-format
-msgid "Repository : %s\n"
-msgstr "Förråd: %s\n"
-
-#: pisi/cli/listcomponents.py:14
-msgid ""
-"List available components\n"
-"\n"
-"Usage: list-components\n"
-"\n"
-"Gives a brief list of eopkg components published in the\n"
-"repositories.\n"
-msgstr ""
-
-#: pisi/cli/listcomponents.py:30
-msgid "list-components options"
-msgstr "list-components-alternativ"
-
-#: pisi/cli/listcomponents.py:44 pisi/cli/search.py:48
-msgid "Name of the source or package repository"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:16
-msgid ""
-"Print the list of all installed packages\n"
-"\n"
-"Usage: list-installed\n"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:30
-msgid "list-installed options"
-msgstr "list-installed-alternativ"
-
-#: pisi/cli/listinstalled.py:36
-msgid "Show automatically installed packages and the parent dependency"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:43
-msgid "Show installed packages that were installed by a user"
-msgstr "Visa installerade paket som var installerade av en användare"
-
-#: pisi/cli/listinstalled.py:50
-msgid "Only list the installed packages built by the given host"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:64
-msgid "List installed packages under given component"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:71 pisi/cli/listupgrades.py:52
-msgid "Show detailed install info"
-msgstr "Visa detaljerad install-information"
-
-#. TRANSLATORS: --explicit and --automatic are command line options and should not be translated.
-#: pisi/cli/listinstalled.py:81
-msgid "You cannot specify both --explicit and --automatic"
-msgstr ""
-
-#: pisi/cli/listinstalled.py:108 pisi/cli/listupgrades.py:87
-msgid "Package Name          |St|        Version|  Rel.|  Distro|             Date"
-msgstr "Paketnamn |St|Version|Utg.|Distro| Datum"
-
-#: pisi/cli/listinstalled.py:156
-msgid "Orphaned package"
-msgstr ""
-
-#: pisi/cli/listnewest.py:15
-msgid ""
-"List newest packages in the repositories\n"
-"\n"
-"Usage: list-newest [ <repo1> <repo2> ... repon ]\n"
-"\n"
-"Gives a list of eopkg newly published packages in the specified\n"
-"repositories. If no repository is specified, we list the new\n"
-"packages from all repositories.\n"
-msgstr ""
-
-#: pisi/cli/listnewest.py:33
-msgid "list-newest options"
-msgstr "list-newest-alternativ"
-
-#: pisi/cli/listnewest.py:40
-msgid "List new packages added to repository after this given date formatted as yyyy-mm-dd"
-msgstr ""
-
-#: pisi/cli/listnewest.py:49
-msgid "List new packages added to repository after last nth previous repository update"
-msgstr ""
-
-#: pisi/cli/listnewest.py:84
-#, python-format
-msgid "Packages added to %s since %s:\n"
-msgstr ""
-
-#: pisi/cli/listnewest.py:86
-#, python-format
-msgid "Packages added to %s:"
-msgstr ""
-
-#: pisi/cli/listpending.py:12
-msgid ""
-"List pending packages\n"
-"\n"
-"Lists packages waiting to be configured.\n"
-msgstr ""
-
-#: pisi/cli/listpending.py:31
-msgid "There are no packages waiting to be configured"
-msgstr "Det är inga paket som väntar på att konfigureras"
-
-#: pisi/cli/listrepo.py:13
-msgid ""
-"List repositories\n"
-"\n"
-"Usage: list-repo\n"
-"\n"
-"Lists currently tracked repositories.\n"
-msgstr ""
-
-#: pisi/cli/listrepo.py:30 pisi/cli/listrepo.py:31
-msgid "active"
-msgstr "aktiverad"
-
-#: pisi/cli/listrepo.py:30
-msgid "inactive"
-msgstr "avaktiverad"
-
-#: pisi/cli/listrepo.py:32 pisi/cli/listrepo.py:34
-#, python-format
-msgid "%s [%s]"
-msgstr "%s [%s]"
-
-#: pisi/cli/listupgrades.py:16
-msgid ""
-"List packages to be upgraded\n"
-"\n"
-"Usage: list-upgrades\n"
-"\n"
-"Lists the packages that will be upgraded.\n"
-msgstr ""
-
-#: pisi/cli/listupgrades.py:32
-msgid "list-upgrades options"
-msgstr "list-upgrades-alternativ"
-
-#: pisi/cli/listupgrades.py:45
-msgid "List upgradable packages under given component"
-msgstr ""
-
-#: pisi/cli/listupgrades.py:76 pisi/operations/upgrade.py:149
-msgid "No packages to upgrade."
-msgstr "Inga paket att uppdatera."
-
-#: pisi/cli/pisicli.py:77
-msgid "Options must precede non-option arguments"
-msgstr ""
-
-#: pisi/cli/pisicli.py:117
-msgid "No command given"
-msgstr "Inget kommando angivet"
-
-#: pisi/cli/pisicli.py:120
-msgid "Command line parsing error"
-msgstr ""
-
-#: pisi/cli/rebuilddb.py:14
-msgid ""
-"Rebuild Databases\n"
-"\n"
-"Usage: rebuilddb [ <package1> <package2> ... <packagen> ]\n"
-"\n"
-"Rebuilds the eopkg databases\n"
-"\n"
-"If package specs are given, they should be the names of package\n"
-"dirs under /var/lib/eopkg\n"
-msgstr ""
-
-#: pisi/cli/rebuilddb.py:31
-msgid "rebuild-db options"
-msgstr "rebuild-db-alternativ"
-
-#: pisi/cli/rebuilddb.py:38
-msgid "Rebuild files database"
-msgstr ""
-
-#: pisi/cli/rebuilddb.py:45
-msgid "Rebuild eopkg databases?"
-msgstr ""
-
-#: pisi/cli/remove.py:15
-msgid ""
-"Remove eopkg packages\n"
-"\n"
-"Usage: remove <package1> <package2> ... <packagen>\n"
-"\n"
-"Remove package(s) from your system. Just give the package names to remove.\n"
-"\n"
-"You can also specify components instead of package names, which will be\n"
-"expanded to package names.\n"
-msgstr ""
-
-#: pisi/cli/remove.py:33
-msgid "remove options"
-msgstr "remove-alternativ"
-
-#: pisi/cli/remove.py:46
-msgid "Remove component's and recursive components' packages"
-msgstr ""
-
-#: pisi/cli/removeorphans.py:13
-msgid ""
-"Remove orphaned packages\n"
-"\n"
-"Usage: remove-orphans\n"
-"\n"
-"Remove any unused orphan packages from the system that were automatically\n"
-"installed as a dependency of another package.\n"
-"\n"
-"Only packages that have no reverse dependencies outside of the automatically\n"
-"installed list will be removed.\n"
-msgstr ""
-
-#: pisi/cli/removeorphans.py:31
-msgid "remove-orphans options"
-msgstr ""
-
-#: pisi/cli/removerepo.py:11
-msgid ""
-"Remove repositories\n"
-"\n"
-"Usage: remove-repo <repo1> <repo2> ... <repon>\n"
-"\n"
-"Remove all repository information from the system.\n"
-msgstr ""
-
-#: pisi/cli/repopriority.py:15
-msgid ""
-"Set a repository's priority\n"
-"\n"
-"Usage: repo-priority <repo> <priority>\n"
-"\n"
-"<repo>: Name of repository to adjust priority\n"
-"<priority>: Set the repository's priority at given position (0 is first)\n"
-msgstr ""
-
-#: pisi/cli/repopriority.py:40
-msgid "Priority needs to be a number"
-msgstr "Prioritet behöver vara ett nummer"
-
-#: pisi/cli/repopriority.py:44
-#, python-format
-msgid "Unable to locate repository file, expected: %s"
-msgstr ""
-
-#: pisi/cli/repopriority.py:58
-#, python-format
-msgid "Repository %s does not exist. Cannot reorder."
-msgstr ""
-
-#: pisi/cli/repopriority.py:67
-msgid "Failed to write to repository file"
-msgstr ""
-
-#: pisi/cli/repopriority.py:69
-#, python-format
-msgid "Repo %s reordered to position %s."
-msgstr ""
-
-#: pisi/cli/search.py:15
-msgid ""
-"Search packages\n"
-"\n"
-"Usage: search <term1> <term2> ... <termn>\n"
-"\n"
-"Finds a package containing specified search terms\n"
-"in summary, description, and package name fields.\n"
-"Default search is done in package database. Use\n"
-"options to search in install database or source\n"
-"database.\n"
-msgstr ""
-
-#: pisi/cli/search.py:33
-msgid "search options"
-msgstr "search-alternativ"
-
-#: pisi/cli/search.py:40
-msgid "Summary and description language"
-msgstr ""
-
-#: pisi/cli/search.py:55
-msgid "Search in installdb"
-msgstr ""
-
-#: pisi/cli/search.py:61
-msgid "Search in the package name"
-msgstr ""
-
-#: pisi/cli/search.py:67
-msgid "Search in the package summary"
-msgstr ""
-
-#: pisi/cli/search.py:73
-msgid "Search in the package description"
-msgstr ""
-
-#: pisi/cli/searchfile.py:14
-msgid ""
-"Search for a file\n"
-"\n"
-"Usage: search-file <path1> <path2> ... <pathn>\n"
-"\n"
-"Finds the installed package which contains the specified file.\n"
-msgstr ""
-
-#: pisi/cli/searchfile.py:28
-msgid "search-file options"
-msgstr "search-file-alternativ"
-
-#: pisi/cli/searchfile.py:41
-msgid "Show only package name"
-msgstr ""
-
-#: pisi/cli/searchfile.py:49
-#, python-format
-msgid "Package %s has file /%s"
-msgstr ""
-
-#: pisi/cli/searchfile.py:52
-#, python-format
-msgid "Path '%s' does not belong to an installed package"
-msgstr ""
-
-#: pisi/cli/searchfile.py:68
-#, python-format
-msgid "Searching for %s"
-msgstr "Söker efter %s"
-
-#: pisi/cli/updaterepo.py:14
-msgid ""
-"Update repository databases\n"
-"\n"
-"Usage: update-repo [<repo1> <repo2> ... <repon>]\n"
-"\n"
-"<repoi>: repository name\n"
-"\n"
-"Synchronizes the eopkg databases with the current repository.\n"
-"If no repository is given, all repositories are updated.\n"
-msgstr ""
-
-#: pisi/cli/updaterepo.py:31
-msgid "update-repo options"
-msgstr "update-repo-alternativ"
-
-#: pisi/cli/updaterepo.py:38
-msgid "Update database in any case"
-msgstr ""
-
-#: pisi/cli/upgrade.py:15
-msgid ""
-"Upgrade eopkg packages\n"
-"\n"
-"Usage: Upgrade [<package1> <package2> ... <packagen>]\n"
-"\n"
-"<packagei>: package name\n"
-"\n"
-"Upgrades the entire system if no package names are given\n"
-"\n"
-"You may use only package names to specify packages because\n"
-"the package upgrade operation is defined only with respect\n"
-"to repositories. If you have specified a package name, it\n"
-"should exist in the package repositories. If you just want to\n"
-"reinstall a package from a eopkg file, use the install command.\n"
-"\n"
-"You can also specify components instead of package names, which will be\n"
-"expanded to package names.\n"
-msgstr ""
-
-#: pisi/cli/upgrade.py:40
-msgid "upgrade options"
-msgstr "upgrade-alternativ"
-
-#: pisi/cli/upgrade.py:47
-msgid "Security related package upgrades only"
-msgstr ""
-
-#: pisi/cli/upgrade.py:54
-msgid "Do not update repositories"
-msgstr "Uppdatera inte förråd"
-
-#: pisi/cli/upgrade.py:73
-msgid "Upgrade component's and recursive components' packages"
-msgstr ""
-
-#: pisi/cli/upgrade.py:81
-msgid "Name of the to be upgraded packages' repository"
-msgstr ""
-
-#: pisi/cli/upgrade.py:96
-msgid "When upgrading system, ignore packages and components whose basenames match pattern."
-msgstr ""
-
-#: pisi/cli/upgrade.py:104
-msgid "When upgrading system, ignore packages and components whose basenames match any pattern contained in file."
-msgstr ""
-
-#: pisi/cli/upgrade.py:123
-msgid "Updating repositories"
-msgstr "Uppdaterar förråd"
-
-#: pisi/cli/upgrade.py:127
-msgid "Will not update repositories"
-msgstr ""
-
-#: pisi/comariface.py:22
-msgid "comar-api package is not fully installed"
-msgstr ""
-
-#: pisi/comariface.py:85
-#, python-format
-msgid ""
-"Cannot connect to COMAR: \n"
-"  %s\n"
-msgstr ""
-"Kan inte ansluta till COMAR: \n"
-"  %s\n"
-
-#: pisi/comariface.py:101
-#, python-format
-msgid "Configuring %s package"
-msgstr "Anpassar paketet %s..."
-
-#: pisi/comariface.py:108
-msgid "COMAR package updated. From now on, using new COMAR daemon."
-msgstr ""
-
-#: pisi/comariface.py:115
-#, python-format
-msgid "Registering %s comar script"
-msgstr ""
-
-#: pisi/comariface.py:124 pisi/comariface.py:129 pisi/comariface.py:141
-#: pisi/comariface.py:157 pisi/comariface.py:175 pisi/comariface.py:187
-#: pisi/comariface.py:207 pisi/comariface.py:219 pisi/comariface.py:226
-#, python-format
-msgid "Script error: %s"
-msgstr "Skriptfel: %s"
-
-#: pisi/comariface.py:131
-msgid "Calling post install handlers"
-msgstr ""
-
-#: pisi/comariface.py:149
-msgid "Running package's post install script"
-msgstr ""
-
-#: pisi/comariface.py:163
-#, python-format
-msgid "Running pre removal operations for %s"
-msgstr "Kör förberedande åtgärder före borttagning av %s"
-
-#: pisi/comariface.py:169
-msgid "Running package's pre remove script"
-msgstr ""
-
-#: pisi/comariface.py:177
-msgid "Calling pre remove handlers"
-msgstr ""
-
-#: pisi/comariface.py:193
-#, python-format
-msgid "Running post removal operations for %s"
-msgstr "Kör avslutande åtgärder efter borttagning av %s"
-
-#: pisi/comariface.py:201
-msgid "Running package's postremove script"
-msgstr ""
-
-#: pisi/comariface.py:209
-msgid "Calling post remove handlers"
-msgstr ""
-
-#: pisi/comariface.py:221
-msgid "Unregistering comar scripts"
-msgstr ""
+#: pisi/actionsapi/autotools.py:213
+msgid "Running aclocal failed."
+msgstr "Körning av aclocal misslyckades."
+
+#: pisi/actionsapi/autotools.py:219
+msgid "Running autoconf failed."
+msgstr "Körning av autoconf misslyckades."
+
+#: pisi/actionsapi/autotools.py:225
+msgid "Running autoreconf failed."
+msgstr "Körning av autoreconf misslyckades."
+
+#: pisi/actionsapi/autotools.py:231
+msgid "Running automake failed."
+msgstr "Körning av automake misslyckades."
+
+#: pisi/actionsapi/autotools.py:237
+msgid "Running autoheader failed."
+msgstr "Körning av autoheader misslyckades."
 
 #: pisi/config.py:97
 #, python-format
 msgid "Destination directory %s does not exist. Creating it."
 msgstr ""
 
-#: pisi/configfile.py:136
+#: pisi/mirrors.py:38
 #, python-format
-msgid "No section by name '%s'"
+msgid "Mirrors file %s does not exist. Could not resolve mirrors://"
 msgstr ""
 
-#: pisi/conflict.py:17 pisi/dependency.py:19 pisi/replace.py:15
-msgid " version >= "
-msgstr " version >= "
+#: pisi/specfile.py:173
+#, python-format
+msgid "URI: %s, type: %s, sha1sum: %s"
+msgstr ""
 
-#: pisi/conflict.py:19 pisi/dependency.py:21 pisi/replace.py:17
-msgid " version <= "
-msgstr " version <= "
+#: pisi/specfile.py:205 pisi/specfile.py:208
+msgid " or "
+msgstr " eller "
 
-#: pisi/conflict.py:21 pisi/dependency.py:23 pisi/replace.py:19
-msgid " version "
-msgstr " version "
+#: pisi/specfile.py:305 pisi/operations/install.py:679
+#, python-format
+msgid "%s dependency of package %s is not satisfied"
+msgstr ""
 
-#: pisi/conflict.py:23 pisi/dependency.py:25 pisi/replace.py:21
-msgid " release >= "
-msgstr " utgåva >= "
+#: pisi/specfile.py:407 pisi/specfile.py:516
+#, python-format
+msgid "Summary: %s\n"
+msgstr "Sammandrag: %s\n"
 
-#: pisi/conflict.py:25 pisi/dependency.py:27 pisi/replace.py:23
-msgid " release <= "
-msgstr " utgåva <= "
+#: pisi/specfile.py:408 pisi/specfile.py:517
+#, python-format
+msgid "Description: %s\n"
+msgstr "Beskrivning: %s\n"
 
-#: pisi/conflict.py:27 pisi/dependency.py:29 pisi/replace.py:25
-msgid " release "
-msgstr " utgåva "
+#: pisi/specfile.py:409 pisi/specfile.py:518
+#, python-format
+msgid "Licenses: %s\n"
+msgstr ""
+
+#: pisi/specfile.py:410 pisi/specfile.py:519
+#, python-format
+msgid "Component: %s\n"
+msgstr "Komponent: %s\n"
+
+#: pisi/specfile.py:416
+msgid "Provides: "
+msgstr "Tillhandahåller: "
+
+#: pisi/specfile.py:429
+msgid "Dependencies: "
+msgstr "Beroenden: "
+
+#: pisi/specfile.py:490
+msgid "translations.xml file is badly formed."
+msgstr ""
+
+#: pisi/specfile.py:498 pisi/pxml/xmlfile.py:89
+#, python-format
+msgid "File '%s' has invalid XML"
+msgstr ""
+
+#: pisi/specfile.py:520
+msgid "Build Dependencies: "
+msgstr ""
 
 #: pisi/constants.py:21
 #, python-format
@@ -1989,1018 +2088,8 @@ msgstr ""
 msgid "Can't unbind constant: %s"
 msgstr ""
 
-#: pisi/context.py:63
-msgid "usysconf not installed. Please upgrade!"
-msgstr ""
-
-#: pisi/context.py:73
-msgid "Failed to configure system"
-msgstr ""
-
-#: pisi/db/componentdb.py:88
-#, python-format
-msgid "Component %s not found"
-msgstr ""
-
-#. . FilesDB is a proper name and should not be translated
-#: pisi/db/filesdb.py:154
-msgid "FilesDB version mismatch or missing version."
-msgstr ""
-
-#. . FilesDB is a proper name and should not be translated
-#: pisi/db/filesdb.py:177
-msgid "FilesDB is invalid and cannot be rebuilt (no write access)."
-msgstr ""
-
-#: pisi/db/filesdb.py:179
-msgid "Falling back to slow and inaccurate XML search..."
-msgstr ""
-
-#. . FilesDB is a proper name and should not be translated
-#: pisi/db/filesdb.py:186
-msgid "Rebuilding the FilesDB..."
-msgstr ""
-
-#. . FilesDB is a proper name and should not be translated
-#: pisi/db/filesdb.py:199
-#, python-format
-msgid "FilesDB rebuild failed: %s"
-msgstr ""
-
-#: pisi/db/filesdb.py:215
-#, python-format
-msgid "Adding '%s' ..."
-msgstr ""
-
-#: pisi/db/filesdb.py:218
-msgid "Okay."
-msgstr ""
-
-#: pisi/db/filesdb.py:224
-#, python-format
-msgid "Added so far: %s"
-msgstr ""
-
-#: pisi/db/filesdb.py:230
-#, python-format
-msgid ""
-"\n"
-"%(num)d package added in total."
-msgid_plural ""
-"\n"
-"%(num)d packages added in total."
-msgstr[0] ""
-msgstr[1] ""
-
-#: pisi/db/groupdb.py:52 pisi/db/groupdb.py:61
-#, python-format
-msgid "Group %s not found"
-msgstr ""
-
-#: pisi/db/installdb.py:28
-msgid "installed"
-msgstr "installerad"
-
-#: pisi/db/installdb.py:28
-msgid "installed-pending"
-msgstr ""
-
-#: pisi/db/installdb.py:51
-#, python-format
-msgid ""
-"State: %s\n"
-"Version: %s, Release: %s\n"
-msgstr ""
-"Tillstånd: %s\n"
-"Version: %s, Utgåva: %s:\n"
-
-#: pisi/db/installdb.py:59
-#, python-format
-msgid "Distribution: %s, Install Time: %s\n"
-msgstr "Distribution: %s, Installationstid: %s\n"
-
-#: pisi/db/installdb.py:84
-#, python-format
-msgid "Ignoring stale package directory without metadata: %s"
-msgstr ""
-
-#: pisi/db/installdb.py:125
-#, python-format
-msgid "Installation info for package '%s' is broken. Reinstall it to fix this problem."
-msgstr ""
-
-#: pisi/db/installdb.py:192
-#, python-format
-msgid "Missing installation metadata for package '%s'"
-msgstr ""
-
-#: pisi/db/installdb.py:198
-#, python-format
-msgid "Failed to read installation metadata for package '%s': %s"
-msgstr ""
-
-#: pisi/db/installdb.py:420
-#, python-format
-msgid "Package %s is not installed"
-msgstr "Paketet %s är inte installerat"
-
-#: pisi/db/itembyrepo.py:31
-#, python-format
-msgid "%s not found in any repository."
-msgstr ""
-
-#: pisi/db/itembyrepo.py:41 pisi/operations/helper.py:196
-#: pisi/operations/helper.py:202
-#, python-format
-msgid "Repo item %s not found"
-msgstr "Paketet %s hittades ej"
-
-#: pisi/db/itembyrepo.py:51 pisi/db/itembyrepo.py:62 pisi/db/itembyrepo.py:72
-#, python-format
-msgid "Repository %s does not exist."
-msgstr ""
-
-#: pisi/db/packagedb.py:132
-#, python-format
-msgid "Repo %s not found."
-msgstr ""
-
-#: pisi/db/packagedb.py:221 pisi/db/packagedb.py:227
-#, python-format
-msgid "Package %s not found."
-msgstr ""
-
-#: pisi/db/repodb.py:188
-#, python-format
-msgid "%s repository needs to be updated"
-msgstr "%s-förrådet behöver uppdateras"
-
-#: pisi/db/repodb.py:196
-msgid "Error parsing repository index information. Index file does not exist or is malformed."
-msgstr ""
-
-#: pisi/db/repodb.py:309
-#, python-format
-msgid "Repository '%s' is not compatible with your distribution. Repository is disabled."
-msgstr ""
-
-#: pisi/events.py:32
-#, fuzzy
-msgid "Installed"
-msgstr "installerad"
-
-#: pisi/events.py:32
-#, fuzzy
-msgid "Installing"
-msgstr "Installerar..."
-
-#: pisi/events.py:33
-#, fuzzy
-msgid "Reinstalled"
-msgstr "installerad"
-
-#: pisi/events.py:33
-#, fuzzy
-msgid "Reinstalling"
-msgstr "install"
-
-#: pisi/events.py:33
-#, fuzzy
-msgid "reinstall"
-msgstr "install"
-
-#: pisi/events.py:34
-#, fuzzy
-msgid "Upgraded"
-msgstr "Uppdaterade %s"
-
-#: pisi/events.py:34
-#, fuzzy
-msgid "Upgrading"
-msgstr "upgrade"
-
-#: pisi/events.py:35
-msgid "Downgraded"
-msgstr ""
-
-#: pisi/events.py:35
-msgid "Downgrading"
-msgstr ""
-
-#: pisi/events.py:35
-#, fuzzy
-msgid "downgrade"
-msgstr "upgrade"
-
-#: pisi/events.py:36
-#, fuzzy
-msgid "Removed"
-msgstr "Tog bort %s"
-
-#: pisi/events.py:36
-msgid "Removing"
-msgstr ""
-
-#: pisi/events.py:37
-#, fuzzy
-msgid "Configured"
-msgstr "Anpassat paketet %s"
-
-#: pisi/events.py:37
-#, fuzzy
-msgid "Configuring"
-msgstr "Anpassar paketet %s..."
-
-#: pisi/events.py:37
-#, fuzzy
-msgid "configure"
-msgstr "Anpassat paketet %s"
-
-#: pisi/events.py:38
-msgid "Downloaded"
-msgstr ""
-
-#: pisi/events.py:38
-msgid "Downloading"
-msgstr ""
-
-#: pisi/events.py:38
-msgid "download"
-msgstr ""
-
-#: pisi/events.py:39
-#, fuzzy
-msgid "Updated repo"
-msgstr "Uppdaterar förråd"
-
-#: pisi/events.py:39
-#, fuzzy
-msgid "Updating repo"
-msgstr "Uppdaterar förråd"
-
-#: pisi/events.py:39
-#, fuzzy
-msgid "update-repo"
-msgstr "update-repo-alternativ"
-
-#: pisi/events.py:40
-msgid "System config"
-msgstr ""
-
-#: pisi/events.py:40
-#, fuzzy
-msgid "System configured"
-msgstr "Anpassat paketet %s"
-
-#: pisi/events.py:40
-msgid "system-conf"
-msgstr ""
-
-#: pisi/events.py:41
-#, fuzzy
-msgid "Snapshotted"
-msgstr "snapshot"
-
-#: pisi/events.py:41
-#, fuzzy
-msgid "Snapshotting"
-msgstr "snapshot"
-
-#: pisi/fetcher.py:118
-#, fuzzy, python-format
-msgid "Source file '%s' does not exist"
-msgstr "ActionsAPI [copy]: Filen %s finns inte."
-
-#: pisi/fetcher.py:250
-msgid "URL does not end in a file name"
-msgstr ""
-
-#: pisi/fetcher.py:253
-#, python-format
-msgid "Unable to access destination directory '%s'"
-msgstr ""
-
-#: pisi/fetcher.py:258
-#, python-format
-msgid "Unable to access destination file '%s'"
-msgstr ""
-
-#: pisi/fetcher.py:275
-#, python-format
-msgid "Error downloading '%s': %s"
-msgstr ""
-
-#: pisi/fetcher.py:294
-#, python-format
-msgid "Setting %s concurrent download workers"
-msgstr ""
-
-#: pisi/fetcher.py:342
-msgid "One or more errors occurred during fetching"
-msgstr ""
-
-#: pisi/fetcher.py:361
-#, python-format
-msgid "Bandwidth usage is limited to %s"
-msgstr ""
-
-#: pisi/file.py:27
-#, python-format
-msgid "URL %s already downloaded as %s"
-msgstr ""
-
-#: pisi/file.py:35
-#, python-format
-msgid "No signature found for %s"
-msgstr ""
-
-#: pisi/file.py:45
-#, python-format
-msgid " invalid for %s"
-msgstr ""
-
-#: pisi/file.py:69
-msgid "uri must have type either URI or string"
-msgstr ""
-
-#: pisi/file.py:150
-#, python-format
-msgid "Copying %s to transfer dir"
-msgstr ""
-
-#: pisi/file.py:156
-#, python-format
-msgid "File '%s' not found."
-msgstr "Filen '%s' finns inte."
-
-#: pisi/file.py:179
-#, python-format
-msgid "File integrity of %s compromised."
-msgstr ""
-
-#. : File.read and File.write are function names, and should not be translated.
-#: pisi/file.py:204
-msgid "File mode must be either File.read or File.write"
-msgstr ""
-
-#: pisi/file.py:209
-msgid "Remote write not implemented"
-msgstr ""
-
-#: pisi/file.py:257 pisi/file.py:261
-#, python-format
-msgid "ERROR: gpg --detach-sig %s failed"
-msgstr ""
-
-#: pisi/graph.py:17
-#, python-format
-msgid "Encountered cycle %s"
-msgstr ""
-
-#: pisi/history.py:36
-#, python-format
-msgid "%s repository is updated."
-msgstr "%s-förrådet uppdaterat."
-
-#: pisi/history.py:56
-#, python-format
-msgid "%s is upgraded from %s to %s with delta."
-msgstr ""
-
-#: pisi/history.py:62
-#, python-format
-msgid "%s is upgraded from %s to %s."
-msgstr ""
-
-#: pisi/history.py:68
-#, python-format
-msgid "%s %s is removed."
-msgstr ""
-
-#: pisi/history.py:70
-#, python-format
-msgid "%s %s is installed."
-msgstr ""
-
-#: pisi/history.py:72
-#, python-format
-msgid "%s %s is reinstalled."
-msgstr ""
-
-#: pisi/history.py:74
-#, python-format
-msgid "%s is downgraded from %s to %s."
-msgstr ""
-
-#: pisi/history.py:109 pisi/history.py:137
-msgid "Unknown package operation"
-msgstr ""
-
-#: pisi/index.py:149
-msgid "Adding packages to index:"
-msgstr ""
-
-#: pisi/index.py:171
-#, python-format
-msgid "Adding package to index: %s"
-msgstr ""
-
-#: pisi/index.py:189
-#, python-format
-msgid "Package %s: metadata corrupt, skipping..."
-msgstr ""
-
-#: pisi/index.py:243
-msgid "Adding groups.xml to index"
-msgstr ""
-
-#: pisi/index.py:250
-msgid "Adding components.xml to index"
-msgstr ""
-
-#: pisi/index.py:286
-#, python-format
-msgid "Adding %s to source index"
-msgstr ""
-
-#: pisi/metadata.py:64
-#, python-format
-msgid "Distribution: %s, Dist. Release: %s\n"
-msgstr "Distribution: %s, Utgåva: %s\n"
-
-#: pisi/metadata.py:68
-#, python-format
-msgid "Architecture: %s, Installed Size: %s"
-msgstr "Arkitektur: %s, Installerad storlek: %s"
-
-#: pisi/metadata.py:73
-#, python-format
-msgid ", Package Size: %s"
-msgstr ", Paketstorlek: %s"
-
-#: pisi/mirrors.py:38
-#, python-format
-msgid "Mirrors file %s does not exist. Could not resolve mirrors://"
-msgstr ""
-
-#: pisi/operations/build.py:112
-#, python-format
-msgid "Path %s belongs in multiple packages"
-msgstr ""
-
-#: pisi/operations/build.py:359
-#, python-format
-msgid "pspec.xml avoids this package from building for '%s'"
-msgstr ""
-
-#: pisi/operations/build.py:362
-#, python-format
-msgid "Building source package: %s"
-msgstr "Bygger källpaketet: %s"
-
-#: pisi/operations/build.py:379
-msgid "ccache detected..."
-msgstr ""
-
-#: pisi/operations/build.py:382
-msgid "IceCream detected. Make sure your daemon is up and running..."
-msgstr ""
-
-#: pisi/operations/build.py:415
-#, python-format
-msgid "Rebuilding for %s"
-msgstr ""
-
-#: pisi/operations/build.py:537
-msgid "Cannot find component.xml in remote directory, Source is now part of unknown component"
-msgstr ""
-
-#: pisi/operations/build.py:549
-msgid "Cannot find component.xml in upper directory, Source is now part of unknown component"
-msgstr ""
-
-#: pisi/operations/build.py:565
-msgid "Unpacking archive(s)..."
-msgstr "Packar upp arkiv..."
-
-#: pisi/operations/build.py:573
-#, python-format
-msgid " unpacked (%s)"
-msgstr " uppackad (%s)"
-
-#. Run configure, build and install phase
-#: pisi/operations/build.py:578
-msgid "Setting up source..."
-msgstr ""
-
-#: pisi/operations/build.py:583
-msgid "Building source..."
-msgstr ""
-
-#: pisi/operations/build.py:588
-msgid "Testing package..."
-msgstr "Testar paket..."
-
-#: pisi/operations/build.py:592
-msgid "Installing..."
-msgstr "Installerar..."
-
-#: pisi/operations/build.py:660
-#, python-format
-msgid "Unable to read Actions Script (%s): %s"
-msgstr ""
-
-#: pisi/operations/build.py:662
-#, python-format
-msgid "SyntaxError in Actions Script (%s): %s"
-msgstr ""
-
-#: pisi/operations/build.py:691
-#, python-format
-msgid "Unable to read COMAR script (%s): %s"
-msgstr ""
-
-#: pisi/operations/build.py:693
-#, python-format
-msgid "SyntaxError in COMAR file (%s): %s"
-msgstr ""
-
-#: pisi/operations/build.py:734
-#, python-format
-msgid "Sandbox violation: %s (%s -> %s)"
-msgstr ""
-
-#: pisi/operations/build.py:749 pisi/util.py:571
-#, python-format
-msgid "ERROR: WorkDir (%s) does not exist\n"
-msgstr ""
-
-#: pisi/operations/build.py:761
-msgid "Sandbox enabled build..."
-msgstr ""
-
-#: pisi/operations/build.py:786
-msgid "Sandbox violation result:"
-msgstr ""
-
-#: pisi/operations/build.py:791
-msgid "Sandbox violations!"
-msgstr ""
-
-#: pisi/operations/build.py:797
-#, python-format
-msgid "unable to call function from actions: %s"
-msgstr ""
-
-#: pisi/operations/build.py:811
-#, python-format
-msgid "Source package '%s' defines a relative 'Path' element: %s"
-msgstr ""
-
-#: pisi/operations/build.py:817
-#, python-format
-msgid "Source package '%s' defines multiple 'Path' tags for %s"
-msgstr ""
-
-#: pisi/operations/build.py:855
-msgid "Safety switch: following extra packages in system.devel will be installed: "
-msgstr "Säkerhetslås: följande paket i system.devel kommer att installeras: "
-
-#: pisi/operations/build.py:863
-msgid "Safety switch: the component system.devel cannot be found"
-msgstr "Säkerhetslås: kan inte hitta komponenten system.devel"
-
-#: pisi/operations/build.py:876
-msgid "Unsatisfied Build Dependencies:"
-msgstr ""
-
-#: pisi/operations/build.py:883
-msgid "Cannot build package due to unsatisfied build dependencies"
-msgstr ""
-
-#: pisi/operations/build.py:890
-#, python-format
-msgid "Build dependency %s cannot be satisfied"
-msgstr ""
-
-#: pisi/operations/build.py:893
-msgid "Do you want to install the unsatisfied build dependencies"
-msgstr ""
-
-#: pisi/operations/build.py:895
-msgid "Installing build dependencies."
-msgstr ""
-
-#: pisi/operations/build.py:913
-msgid "Ignoring build dependencies."
-msgstr ""
-
-#: pisi/operations/build.py:922
-#, python-format
-msgid "Patch file is missing: %s\n"
-msgstr ""
-
-#: pisi/operations/build.py:924
-#, python-format
-msgid "Patch file is empty: %s"
-msgstr ""
-
-#: pisi/operations/build.py:941
-#, python-format
-msgid "Applying patch: %s"
-msgstr ""
-
-#: pisi/operations/build.py:1095
-msgid "pkg-config not found but package provides .pc files - skipping export of pkgconfig information"
-msgstr ""
-
-#: pisi/operations/build.py:1131
-#, python-format
-msgid "Unable to obtain pkgconfig module version for %s"
-msgstr ""
-
-#: pisi/operations/build.py:1139
-#, python-format
-msgid "Adding %s to provided pkgconfig32 list"
-msgstr ""
-
-#: pisi/operations/build.py:1144
-#, python-format
-msgid "Adding %s to provided pkgconfig list"
-msgstr ""
-
-#: pisi/operations/build.py:1368
-#, python-format
-msgid "/%s has suid bit set"
-msgstr ""
-
-#: pisi/operations/build.py:1559
-#, python-format
-msgid "No user named '%s' found on the system"
-msgstr ""
-
-#: pisi/operations/build.py:1566
-#, python-format
-msgid "No group named '%s' found on the system"
-msgstr ""
-
-#: pisi/operations/build.py:1574
-#, python-format
-msgid "There are abandoned files under the install dir (%s):"
-msgstr ""
-
-#: pisi/operations/build.py:1619
-#, python-format
-msgid "Ignoring empty package %s"
-msgstr "Hoppar över tomt paket %s"
-
-#: pisi/operations/build.py:1622
-#, python-format
-msgid "Building package: %s"
-msgstr "Bygger paketet: %s"
-
-#: pisi/operations/build.py:1641 pisi/operations/delta.py:73
-#, python-format
-msgid "Creating %s..."
-msgstr "Skapar %s... "
-
-#: pisi/operations/build.py:1688
-msgid "Cleaning build directory..."
-msgstr "Rensar byggkatalog..."
-
-#: pisi/operations/build.py:1691
-msgid "Keeping build directory"
-msgstr "Behåller byggkatalog"
-
-#: pisi/operations/build.py:1774
-msgid "Action script error caught."
-msgstr ""
-
-#: pisi/operations/build.py:1779
-#, python-format
-msgid "*** %d error(s), %d warning(s)"
-msgstr "*** %d fel, %d varning(ar)"
-
-#: pisi/operations/build.py:1866
-#, python-format
-msgid "Last state was '%s'"
-msgstr ""
-
-#: pisi/operations/delta.py:43
-#, python-format
-msgid "The file '%s' belongs to a different package other than '%s'. Skipping it..."
-msgstr ""
-
-#: pisi/operations/delta.py:53
-#, python-format
-msgid "Package '%s' has the same release number with the new package. Skipping it..."
-msgstr ""
-
-#: pisi/operations/delta.py:85
-#, python-format
-msgid "All files in the package '%s' are different from the files in the new package. Skipping it..."
-msgstr ""
-
-#: pisi/operations/delta.py:134
-#, python-format
-msgid "New package '%s' exists in the list of old packages. Skipping it..."
-msgstr ""
-
-#: pisi/operations/helper.py:36
-msgid "Reordering install order so system.base packages come first."
-msgstr ""
-
-#: pisi/operations/helper.py:38
-#, python-format
-msgid "install_order: %s"
-msgstr ""
-
-#: pisi/operations/helper.py:52
-#, python-format
-msgid "order: %s"
-msgstr ""
-
-#: pisi/operations/helper.py:65
-#, python-format
-msgid "Selected packages [%s] are in conflict with each other."
-msgstr ""
-
-#: pisi/operations/helper.py:72
-#, python-format
-msgid "[%s conflicts with: %s]\n"
-msgstr "[%s står i konflikt med: %s]\n"
-
-#: pisi/operations/helper.py:77
-#, python-format
-msgid ""
-"The following packages have conflicts:\n"
-"%s"
-msgstr ""
-"Följande paket har konflikter:\n"
-"%s"
-
-#: pisi/operations/helper.py:79
-msgid "Remove the following conflicting packages?"
-msgstr ""
-
-#: pisi/operations/helper.py:80
-msgid "Conflicting packages should be removed to continue"
-msgstr ""
-
-#: pisi/operations/history.py:78
-#, python-format
-msgid "Package %s found in repository %s"
-msgstr "Paket %s hittades i förrådet %s"
-
-#: pisi/operations/history.py:146
-msgid "Following packages will be installed:\n"
-msgstr "Följande paket kommer att installeras:\n"
-
-#: pisi/operations/history.py:152
-msgid "Following packages will be removed:\n"
-msgstr "Följande paket kommer att tas bort:\n"
-
-#: pisi/operations/history.py:155 pisi/operations/history.py:203
-#: pisi/operations/install.py:399 pisi/operations/install.py:587
-#: pisi/operations/remove.py:123 pisi/operations/upgrade.py:194
-msgid "Do you want to continue?"
-msgstr "Vill du fortsätta?"
-
-#: pisi/operations/history.py:170
-#, python-format
-msgid "%s could not be found"
-msgstr "%s kunde inte hittas"
-
-#: pisi/operations/history.py:178 pisi/sourcearchive.py:96
-#, python-format
-msgid "%s [cached]"
-msgstr "%s [cachad]"
-
-#: pisi/operations/history.py:182
-msgid "Downloading historical packages..."
-msgstr ""
-
-#: pisi/operations/history.py:186
-#, python-format
-msgid "Error while fetching historical packages: %s"
-msgstr ""
-
-#: pisi/operations/history.py:199
-msgid ""
-"\n"
-"Following packages could not be found in repositories and are not cached:\n"
-msgstr ""
-
-#: pisi/operations/install.py:166
-msgid "Updating databases..."
-msgstr ""
-
-#: pisi/operations/install.py:263
-#, fuzzy, python-format
-msgid "Installing %s first..."
-msgstr "Installerar..."
-
-#: pisi/operations/install.py:346 pisi/operations/install.py:474
-msgid "The following package(s) are already installed and are not going to be installed again:"
-msgstr ""
-
-#: pisi/operations/install.py:354 pisi/operations/install.py:600
-msgid "No packages to install."
-msgstr "Inga paket att installera."
-
-#: pisi/operations/install.py:375 pisi/operations/upgrade.py:168
-msgid "The following packages will be downloaded:"
-msgstr ""
-
-#: pisi/operations/install.py:377
-msgid "The following packages will be installed:"
-msgstr ""
-
-#: pisi/operations/install.py:386
-#, python-format
-msgid "Total size of package(s): %.2f %s"
-msgstr "Sammanlagd paketstorlek: %.2f %s"
-
-#: pisi/operations/install.py:396 pisi/operations/upgrade.py:191
-msgid "There are extra packages due to dependencies."
-msgstr "Det finns extra paket på grund av beroenden."
-
-#: pisi/operations/install.py:413 pisi/operations/upgrade.py:208
-#, python-format
-msgid "Download Error: Package %s does not match the repository package."
-msgstr ""
-
-#: pisi/operations/install.py:418
-msgid "Finished downloading packages."
-msgstr ""
-
-#: pisi/operations/install.py:455
-msgid "Mixing file names and package names not supported yet."
-msgstr ""
-
-#: pisi/operations/install.py:539
-#, python-format
-msgid "Package %s is not compatible with your distribution release %s %s."
-msgstr ""
-
-#: pisi/operations/install.py:549
-#, python-format
-msgid "Package %s (%s) is not compatible with your %s architecture."
-msgstr ""
-
-#: pisi/operations/install.py:575
-#, python-format
-msgid "External dependencies not satisfied: %s"
-msgstr ""
-
-#: pisi/operations/install.py:582
-msgid "The following packages will be installed in order to satisfy dependencies:"
-msgstr "Följande paket kommer att installeras för att uppfylla beroenden:"
-
-#: pisi/operations/install.py:588
-msgid "External dependencies not satisfied"
-msgstr ""
-
-#: pisi/operations/install.py:632
-msgid "Installation order: "
-msgstr "Installationsordning: "
-
-#: pisi/operations/install.py:685 pisi/specfile.py:305
-#, python-format
-msgid "%s dependency of package %s is not satisfied"
-msgstr ""
-
-#: pisi/operations/install.py:707
-#, python-format
-msgid "topological_sort() order: %s"
-msgstr ""
-
-#: pisi/operations/install.py:710
-#, python-format
-msgid "deterministic order: %s"
-msgstr ""
-
-#: pisi/operations/install.py:713
-#, python-format
-msgid "final order.reverse(): %s"
-msgstr ""
-
-#: pisi/operations/remove.py:55 pisi/operations/remove.py:89
-msgid "Safety switch prevents the removal of following packages:\n"
-msgstr "Säkerhetsspärren förhindrar borttagning av följande paket:\n"
-
-#: pisi/operations/remove.py:60 pisi/operations/remove.py:96
-#: pisi/operations/upgrade.py:467
-msgid "Safety switch: The component system.base cannot be found."
-msgstr "Säkerhetsspärr: Kan inte hitta komponenten system.base"
-
-#: pisi/operations/remove.py:68
-#, python-format
-msgid "Package %s does not exist. Cannot remove."
-msgstr "Paketet %s finns inte och kan därmed inte tas bort."
-
-#: pisi/operations/remove.py:72
-msgid "No packages to remove."
-msgstr "Inga paket att ta bort."
-
-#: pisi/operations/remove.py:107
-msgid ""
-"The following list of packages will be removed\n"
-"in the respective order to satisfy dependencies:\n"
-msgstr "Följande paket kommer att installeras i respektive ordning för att uppfylla beroenden:\n"
-
-#: pisi/operations/remove.py:124
-msgid "Package removal declined"
-msgstr "Paketborttagning nekades"
-
-#: pisi/operations/remove.py:133
-#, python-format
-msgid "Package %s is not installed. Cannot remove."
-msgstr "Paketet %s är inte installerat och kan därmed inte tas bort."
-
-#: pisi/operations/remove.py:319
-msgid "Conflicts remain"
-msgstr "Konflikten kvarstår"
-
-#: pisi/operations/remove.py:328
-msgid "Obsoleted packages remaining"
-msgstr ""
-
-#: pisi/operations/remove.py:333
-msgid "Replaced package remains"
-msgstr ""
-
-#: pisi/operations/upgrade.py:41
-msgid "You must restart your system for the updates in the following package(s) to take effect:"
-msgstr "Du måste starta om ditt system för att uppdateringen av följande paket skall träda i kraft:"
-
-#: pisi/operations/upgrade.py:65
-msgid "Warning: package *name* ends with '.pisi'"
-msgstr ""
-
-#: pisi/operations/upgrade.py:68
-#, python-format
-msgid "Package %s is not installed."
-msgstr "Paketet %s är inte installerat."
-
-#: pisi/operations/upgrade.py:72
-#, python-format
-msgid "Package %s is not available in repositories."
-msgstr ""
-
-#: pisi/operations/upgrade.py:97
-#, python-format
-msgid "Package %s is already at the latest release %s."
-msgstr ""
-
-#: pisi/operations/upgrade.py:170
-msgid "The following packages will be upgraded:"
-msgstr "Följande paket kommer att uppdateras:"
-
-#: pisi/operations/upgrade.py:179
-#, fuzzy, python-format
-msgid "Total size of package(s): %.2f %s (cached: %.2f %s)"
-msgstr "Sammanlagd paketstorlek: %.2f %s"
-
-#: pisi/operations/upgrade.py:215
-msgid "Finished downloading package upgrades."
-msgstr ""
-
-#: pisi/operations/upgrade.py:301
-#, python-format
-msgid "Dependency %s of %s cannot be satisfied"
-msgstr ""
-
-#: pisi/operations/upgrade.py:303
-msgid "Upgrade is not possible."
-msgstr "Uppdatering ej möjlig."
-
-#: pisi/operations/upgrade.py:409
-msgid "Safety switch forces the installation of following packages:"
-msgstr "Säkerhetsspärren påtvingar installation av följande paket:"
-
-#: pisi/operations/upgrade.py:438
-msgid "Safety switch forces the upgrade of following packages:"
-msgstr "Säkerhetsspärren påtvingar uppdatering av följande paket:"
-
-#: pisi/operations/upgrade.py:448
-#, python-format
-msgid "installs and upgrades (unordered): %s"
-msgstr ""
-
-#: pisi/operations/upgrade.py:460
-#, python-format
-msgid "installs and upgrades (deterministic order): %s"
-msgstr ""
-
-#: pisi/package.py:73
-#, python-format
-msgid "Cannot open package file: %s"
-msgstr "Kan inte öppna paketfil: %s"
-
-#: pisi/package.py:94
-#, python-format
-msgid "Unsupported package format: %s"
+#: pisi/pxml/xmlext.py:74
+msgid "getNodeText: Expected text node, got something else!"
 msgstr ""
 
 #: pisi/pxml/autoxml.py:74
@@ -3019,7 +2108,9 @@ msgid "LocalText: unable to get either current or default locale."
 msgstr ""
 
 #: pisi/pxml/autoxml.py:132 pisi/pxml/autoxml.py:151
-msgid "Tag should have at least the current locale, or failing that an English or Turkish version."
+msgid ""
+"Tag should have at least the current locale, or failing that an English or "
+"Turkish version."
 msgstr ""
 
 #: pisi/pxml/autoxml.py:386
@@ -3097,10 +2188,6 @@ msgstr ""
 msgid "Mandatory list \"{0}\" under \"{1}\" node is empty."
 msgstr ""
 
-#: pisi/pxml/xmlext.py:74
-msgid "getNodeText: Expected text node, got something else!"
-msgstr ""
-
 #: pisi/pxml/xmlfile.py:51
 #, python-format
 msgid "String '%s' has invalid XML"
@@ -3111,69 +2198,123 @@ msgstr ""
 msgid "Unable to read file (%s): %s"
 msgstr ""
 
-#: pisi/pxml/xmlfile.py:89 pisi/specfile.py:498
+#: pisi/context.py:63
+msgid "usysconf not installed. Please upgrade!"
+msgstr ""
+
+#: pisi/context.py:73
+msgid "Failed to configure system"
+msgstr ""
+
+#: pisi/configfile.py:136
 #, python-format
-msgid "File '%s' has invalid XML"
+msgid "No section by name '%s'"
 msgstr ""
 
-#: pisi/scenarioapi/package.py:71
+#: pisi/graph.py:17
 #, python-format
-msgid "No pisi package: %s* found."
+msgid "Encountered cycle %s"
 msgstr ""
 
-#: pisi/scenarioapi/repoops.py:17
+#: pisi/util.py:199 pisi/util.py:213
+msgid "Running "
+msgstr "Kör "
+
+#: pisi/util.py:204 pisi/util.py:231
 #, python-format
-msgid "Repo already has package named %s."
-msgstr ""
+msgid "return value for \"%s\" is %s"
+msgstr "returvärde för \"%s\" är %s"
 
-#: pisi/scenarioapi/repoops.py:44 pisi/scenarioapi/repoops.py:52
+#: pisi/util.py:447
 #, python-format
-msgid "Repo does not have package named %s."
+msgid "Including external link '%s'"
 msgstr ""
 
-#: pisi/scripts/eopkg.py:34
-msgid "Keyboard Interrupt: Exiting..."
-msgstr "Tangentbordsavbrott: Avslutar..."
-
-#: pisi/scripts/eopkg.py:37
-msgid "Program terminated."
-msgstr "Programmet avbröts."
-
-#: pisi/scripts/eopkg.py:43
-msgid "Cyclic dependency detected. The following packages cannot be installed:"
+#: pisi/util.py:449
+#, python-format
+msgid "Including directory '%s'"
 msgstr ""
 
-#: pisi/scripts/eopkg.py:46
-msgid "This is a packaging error."
+#: pisi/util.py:536
+msgid "You don't have necessary read permissions"
 msgstr ""
 
-#: pisi/scripts/eopkg.py:52
-msgid ""
-"Unhandled internal exception.\n"
-"Please file a bug report to <https://github.com/getsolus/package-management/>."
+#. File not found, skip
+#: pisi/util.py:540
+#, python-format
+msgid "File %s was not found"
 msgstr ""
-"Ohanterat internt undantag.\n"
-"Vänligen fyll i en felrapport på <https://github.com/getsolus/package-management/>."
 
-#: pisi/scripts/eopkg.py:63
-msgid "System error. Program terminated."
-msgstr "Systemfel. Programmet avbröts."
-
-#: pisi/scripts/eopkg.py:68
-msgid "Please use 'eopkg help' for general help."
-msgstr "Vänligen använd 'eopkg help' för allmän hjälp."
-
-#: pisi/scripts/eopkg.py:71
-msgid ""
-"\n"
-"Traceback:"
+#: pisi/util.py:542
+#, python-format
+msgid "Cannot calculate SHA1 hash of %s"
 msgstr ""
-"\n"
-"Bakåtspårning:"
 
-#: pisi/scripts/eopkg.py:74
-msgid "Use --debug to see a traceback."
-msgstr "Använd --debug för att se en bakåtspårning."
+#: pisi/util.py:556
+#, python-format
+msgid "Compression type is not valid: '%s'"
+msgstr ""
+
+#: pisi/util.py:562
+#, python-format
+msgid "Error while decompressing %s: %s"
+msgstr ""
+
+#: pisi/util.py:579 pisi/operations/build.py:749
+#, python-format
+msgid "ERROR: WorkDir (%s) does not exist\n"
+msgstr ""
+
+#. Which means stderr and stdout directed so they are None
+#: pisi/util.py:611
+#, python-format
+msgid "ERROR: patch (%s) failed"
+msgstr "FEL: patch (%s) misslyckades"
+
+#: pisi/util.py:613
+#, python-format
+msgid "ERROR: patch (%s) failed: %s"
+msgstr "FEL: patch (%s) misslyckades: %s"
+
+#: pisi/util.py:625
+#, python-format
+msgid "strip command failed for file '%s'!"
+msgstr ""
+
+#: pisi/util.py:632
+#, python-format
+msgid "chrpath command failed for file '%s'!"
+msgstr ""
+
+#: pisi/util.py:641
+#, python-format
+msgid "objcopy (keep-debug) command failed for file '%s'!"
+msgstr ""
+
+#: pisi/util.py:650
+#, python-format
+msgid "objcopy (add-debuglink) command failed for file '%s'!"
+msgstr ""
+
+#: pisi/util.py:753
+#, python-format
+msgid "Invalid package name: %s"
+msgstr "Ogiltigt paketnamn: %s"
+
+#: pisi/util.py:795
+#, python-format
+msgid "Invalid delta package name: %s"
+msgstr ""
+
+#: pisi/util.py:1004
+#, python-format
+msgid "Failed to acquire inhibit lock: %s"
+msgstr ""
+
+#: pisi/util.py:1013
+#, python-format
+msgid "D-Bus call failed: %s"
+msgstr ""
 
 #: pisi/sourcearchive.py:50
 #, python-format
@@ -3195,6 +2336,11 @@ msgstr ""
 msgid "Fetching source from mirror: %s"
 msgstr ""
 
+#: pisi/sourcearchive.py:96 pisi/operations/history.py:178
+#, python-format
+msgid "%s [cached]"
+msgstr "%s [cachad]"
+
 #: pisi/sourcearchive.py:104
 msgid "unpack: check_file_hash failed"
 msgstr ""
@@ -3209,144 +2355,31 @@ msgstr ""
 msgid "Pisi needs %s to unpack this archive but it is not installed."
 msgstr ""
 
-#: pisi/specfile.py:173
-#, python-format
-msgid "URI: %s, type: %s, sha1sum: %s"
+#: pisi/index.py:149
+msgid "Adding packages to index:"
 msgstr ""
 
-#: pisi/specfile.py:205 pisi/specfile.py:208
-msgid " or "
-msgstr " eller "
-
-#: pisi/specfile.py:407 pisi/specfile.py:516
+#: pisi/index.py:171
 #, python-format
-msgid "Summary: %s\n"
-msgstr "Sammandrag: %s\n"
-
-#: pisi/specfile.py:408 pisi/specfile.py:517
-#, python-format
-msgid "Description: %s\n"
-msgstr "Beskrivning: %s\n"
-
-#: pisi/specfile.py:409 pisi/specfile.py:518
-#, python-format
-msgid "Licenses: %s\n"
+msgid "Adding package to index: %s"
 msgstr ""
 
-#: pisi/specfile.py:410 pisi/specfile.py:519
+#: pisi/index.py:189
 #, python-format
-msgid "Component: %s\n"
-msgstr "Komponent: %s\n"
-
-#: pisi/specfile.py:416
-msgid "Provides: "
-msgstr "Tillhandahåller: "
-
-#: pisi/specfile.py:429
-msgid "Dependencies: "
-msgstr "Beroenden: "
-
-#: pisi/specfile.py:490
-msgid "translations.xml file is badly formed."
+msgid "Package %s: metadata corrupt, skipping..."
 msgstr ""
 
-#: pisi/specfile.py:520
-msgid "Build Dependencies: "
+#: pisi/index.py:243
+msgid "Adding groups.xml to index"
 msgstr ""
 
-#: pisi/util.py:199 pisi/util.py:213
-msgid "Running "
-msgstr "Kör "
-
-#: pisi/util.py:204 pisi/util.py:231
-#, python-format
-msgid "return value for \"%s\" is %s"
-msgstr "returvärde för \"%s\" är %s"
-
-#: pisi/util.py:439
-#, python-format
-msgid "Including external link '%s'"
+#: pisi/index.py:250
+msgid "Adding components.xml to index"
 msgstr ""
 
-#: pisi/util.py:441
+#: pisi/index.py:286
 #, python-format
-msgid "Including directory '%s'"
-msgstr ""
-
-#: pisi/util.py:528
-msgid "You don't have necessary read permissions"
-msgstr ""
-
-#. File not found, skip
-#: pisi/util.py:532
-#, python-format
-msgid "File %s was not found"
-msgstr ""
-
-#: pisi/util.py:534
-#, python-format
-msgid "Cannot calculate SHA1 hash of %s"
-msgstr ""
-
-#: pisi/util.py:548
-#, python-format
-msgid "Compression type is not valid: '%s'"
-msgstr ""
-
-#: pisi/util.py:554
-#, python-format
-msgid "Error while decompressing %s: %s"
-msgstr ""
-
-#. Which means stderr and stdout directed so they are None
-#: pisi/util.py:603
-#, python-format
-msgid "ERROR: patch (%s) failed"
-msgstr "FEL: patch (%s) misslyckades"
-
-#: pisi/util.py:605
-#, python-format
-msgid "ERROR: patch (%s) failed: %s"
-msgstr "FEL: patch (%s) misslyckades: %s"
-
-#: pisi/util.py:617
-#, python-format
-msgid "strip command failed for file '%s'!"
-msgstr ""
-
-#: pisi/util.py:624
-#, python-format
-msgid "chrpath command failed for file '%s'!"
-msgstr ""
-
-#: pisi/util.py:633
-#, python-format
-msgid "objcopy (keep-debug) command failed for file '%s'!"
-msgstr ""
-
-#: pisi/util.py:642
-#, python-format
-msgid "objcopy (add-debuglink) command failed for file '%s'!"
-msgstr ""
-
-#: pisi/util.py:745
-#, python-format
-msgid "Invalid package name: %s"
-msgstr "Ogiltigt paketnamn: %s"
-
-#: pisi/util.py:787
-#, python-format
-msgid "Invalid delta package name: %s"
-msgstr ""
-
-#: pisi/util.py:996
-#, python-format
-msgid "Failed to acquire inhibit lock: %s"
-msgstr ""
-
-#: pisi/util.py:1005
-#, python-format
-msgid "D-Bus call failed: %s"
+msgid "Adding %s to source index"
 msgstr ""
 
 #: pisi/version.py:71
@@ -3354,24 +2387,1001 @@ msgstr ""
 msgid "Invalid version string: '%s'"
 msgstr "Ogiltig versionssträng: '%s'"
 
-#~ msgid " [complete]\n"
-#~ msgstr " [slutförd]\n"
+#: pisi/comariface.py:22
+msgid "comar-api package is not fully installed"
+msgstr ""
 
+#: pisi/comariface.py:85
 #, python-format
-#~ msgid "Installed %s"
-#~ msgstr "Installerat %s"
+msgid ""
+"Cannot connect to COMAR: \n"
+"  %s\n"
+msgstr ""
+"Kan inte ansluta till COMAR: \n"
+"  %s\n"
 
+#: pisi/comariface.py:101
 #, python-format
-#~ msgid "Installing %d / %d"
-#~ msgstr "Installerar %d / %d"
+msgid "Configuring %s package"
+msgstr "Anpassar paketet %s..."
 
+#: pisi/comariface.py:108
+msgid "COMAR package updated. From now on, using new COMAR daemon."
+msgstr ""
+
+#: pisi/comariface.py:115
 #, python-format
-#~ msgid "Installing %s, version %s, release %s"
-#~ msgstr "Installerar %s, version %s, utgåva %s"
+msgid "Registering %s comar script"
+msgstr ""
 
+#: pisi/comariface.py:124 pisi/comariface.py:129 pisi/comariface.py:141
+#: pisi/comariface.py:157 pisi/comariface.py:175 pisi/comariface.py:187
+#: pisi/comariface.py:207 pisi/comariface.py:219 pisi/comariface.py:226
 #, python-format
-#~ msgid "Removing package %s"
-#~ msgstr "Tar bort paketet %s"
+msgid "Script error: %s"
+msgstr "Skriptfel: %s"
 
-#~ msgid "Upgrading to new distribution release"
-#~ msgstr "Uppdaterar till en ny distributionsutgåva"
+#: pisi/comariface.py:131
+msgid "Calling post install handlers"
+msgstr ""
+
+#: pisi/comariface.py:149
+msgid "Running package's post install script"
+msgstr ""
+
+#: pisi/comariface.py:163
+#, python-format
+msgid "Running pre removal operations for %s"
+msgstr "Kör förberedande åtgärder före borttagning av %s"
+
+#: pisi/comariface.py:169
+msgid "Running package's pre remove script"
+msgstr ""
+
+#: pisi/comariface.py:177
+msgid "Calling pre remove handlers"
+msgstr ""
+
+#: pisi/comariface.py:193
+#, python-format
+msgid "Running post removal operations for %s"
+msgstr "Kör avslutande åtgärder efter borttagning av %s"
+
+#: pisi/comariface.py:201
+msgid "Running package's postremove script"
+msgstr ""
+
+#: pisi/comariface.py:209
+msgid "Calling post remove handlers"
+msgstr ""
+
+#: pisi/comariface.py:221
+msgid "Unregistering comar scripts"
+msgstr ""
+
+#. Setup progress display via the active UI frontend
+#: pisi/operations/install.py:97 pisi/api.py:907 pisi/api.py:947
+msgid "Disabling keyboard interrupts for file operations."
+msgstr ""
+
+#: pisi/operations/install.py:166
+msgid "Updating databases..."
+msgstr ""
+
+#: pisi/operations/install.py:263
+#, python-format
+msgid "Installing %s first..."
+msgstr ""
+
+#: pisi/operations/install.py:346 pisi/operations/install.py:468
+msgid ""
+"The following package(s) are already installed and are not going to be "
+"installed again:"
+msgstr ""
+
+#: pisi/operations/install.py:354 pisi/operations/install.py:594
+msgid "No packages to install."
+msgstr "Inga paket att installera."
+
+#: pisi/operations/install.py:369 pisi/operations/upgrade.py:162
+msgid "The following packages will be downloaded:"
+msgstr ""
+
+#: pisi/operations/install.py:371
+msgid "The following packages will be installed:"
+msgstr ""
+
+#: pisi/operations/install.py:380
+#, python-format
+msgid "Total size of package(s): %.2f %s"
+msgstr "Sammanlagd paketstorlek: %.2f %s"
+
+#: pisi/operations/install.py:390 pisi/operations/upgrade.py:185
+msgid "There are extra packages due to dependencies."
+msgstr "Det finns extra paket på grund av beroenden."
+
+#: pisi/operations/install.py:393 pisi/operations/install.py:581
+#: pisi/operations/upgrade.py:188 pisi/operations/history.py:155
+#: pisi/operations/history.py:203 pisi/operations/remove.py:123
+msgid "Do you want to continue?"
+msgstr "Vill du fortsätta?"
+
+#: pisi/operations/install.py:407 pisi/operations/upgrade.py:202
+#, python-format
+msgid "Download Error: Package %s does not match the repository package."
+msgstr ""
+
+#: pisi/operations/install.py:412
+msgid "Finished downloading packages."
+msgstr ""
+
+#: pisi/operations/install.py:449
+msgid "Mixing file names and package names not supported yet."
+msgstr ""
+
+#: pisi/operations/install.py:533
+#, python-format
+msgid "Package %s is not compatible with your distribution release %s %s."
+msgstr ""
+
+#: pisi/operations/install.py:543
+#, python-format
+msgid "Package %s (%s) is not compatible with your %s architecture."
+msgstr ""
+
+#: pisi/operations/install.py:569
+#, python-format
+msgid "External dependencies not satisfied: %s"
+msgstr ""
+
+#: pisi/operations/install.py:576
+msgid ""
+"The following packages will be installed in order to satisfy dependencies:"
+msgstr "Följande paket kommer att installeras för att uppfylla beroenden:"
+
+#: pisi/operations/install.py:582
+msgid "External dependencies not satisfied"
+msgstr ""
+
+#: pisi/operations/install.py:626
+msgid "Installation order: "
+msgstr "Installationsordning: "
+
+#: pisi/operations/install.py:701
+#, python-format
+msgid "topological_sort() order: %s"
+msgstr ""
+
+#: pisi/operations/install.py:704
+#, python-format
+msgid "deterministic order: %s"
+msgstr ""
+
+#: pisi/operations/install.py:707
+#, python-format
+msgid "final order.reverse(): %s"
+msgstr ""
+
+#: pisi/operations/helper.py:30
+#, python-format
+msgid "Selected packages [%s] are in conflict with each other."
+msgstr ""
+
+#: pisi/operations/helper.py:37
+#, python-format
+msgid "[%s conflicts with: %s]\n"
+msgstr "[%s står i konflikt med: %s]\n"
+
+#: pisi/operations/helper.py:42
+#, python-format
+msgid ""
+"The following packages have conflicts:\n"
+"%s"
+msgstr ""
+"Följande paket har konflikter:\n"
+"%s"
+
+#: pisi/operations/helper.py:44
+msgid "Remove the following conflicting packages?"
+msgstr ""
+
+#: pisi/operations/helper.py:45
+msgid "Conflicting packages should be removed to continue"
+msgstr ""
+
+#: pisi/operations/helper.py:161 pisi/operations/helper.py:167
+#: pisi/db/itembyrepo.py:41
+#, python-format
+msgid "Repo item %s not found"
+msgstr "Paketet %s hittades ej"
+
+#: pisi/operations/build.py:112
+#, python-format
+msgid "Path %s belongs in multiple packages"
+msgstr ""
+
+#: pisi/operations/build.py:359
+#, python-format
+msgid "pspec.xml avoids this package from building for '%s'"
+msgstr ""
+
+#: pisi/operations/build.py:362
+#, python-format
+msgid "Building source package: %s"
+msgstr "Bygger källpaketet: %s"
+
+#: pisi/operations/build.py:379
+msgid "ccache detected..."
+msgstr ""
+
+#: pisi/operations/build.py:382
+msgid "IceCream detected. Make sure your daemon is up and running..."
+msgstr ""
+
+#: pisi/operations/build.py:415
+#, python-format
+msgid "Rebuilding for %s"
+msgstr ""
+
+#: pisi/operations/build.py:537
+msgid ""
+"Cannot find component.xml in remote directory, Source is now part of unknown"
+" component"
+msgstr ""
+
+#: pisi/operations/build.py:549
+msgid ""
+"Cannot find component.xml in upper directory, Source is now part of unknown "
+"component"
+msgstr ""
+
+#: pisi/operations/build.py:565
+msgid "Unpacking archive(s)..."
+msgstr "Packar upp arkiv..."
+
+#: pisi/operations/build.py:573
+#, python-format
+msgid " unpacked (%s)"
+msgstr " uppackad (%s)"
+
+#. Run configure, build and install phase
+#: pisi/operations/build.py:578
+msgid "Setting up source..."
+msgstr ""
+
+#: pisi/operations/build.py:583
+msgid "Building source..."
+msgstr ""
+
+#: pisi/operations/build.py:588
+msgid "Testing package..."
+msgstr "Testar paket..."
+
+#: pisi/operations/build.py:592
+msgid "Installing..."
+msgstr "Installerar..."
+
+#: pisi/operations/build.py:660
+#, python-format
+msgid "Unable to read Actions Script (%s): %s"
+msgstr ""
+
+#: pisi/operations/build.py:662
+#, python-format
+msgid "SyntaxError in Actions Script (%s): %s"
+msgstr ""
+
+#: pisi/operations/build.py:691
+#, python-format
+msgid "Unable to read COMAR script (%s): %s"
+msgstr ""
+
+#: pisi/operations/build.py:693
+#, python-format
+msgid "SyntaxError in COMAR file (%s): %s"
+msgstr ""
+
+#: pisi/operations/build.py:734
+#, python-format
+msgid "Sandbox violation: %s (%s -> %s)"
+msgstr ""
+
+#: pisi/operations/build.py:761
+msgid "Sandbox enabled build..."
+msgstr ""
+
+#: pisi/operations/build.py:786
+msgid "Sandbox violation result:"
+msgstr ""
+
+#: pisi/operations/build.py:791
+msgid "Sandbox violations!"
+msgstr ""
+
+#: pisi/operations/build.py:797
+#, python-format
+msgid "unable to call function from actions: %s"
+msgstr ""
+
+#: pisi/operations/build.py:811
+#, python-format
+msgid "Source package '%s' defines a relative 'Path' element: %s"
+msgstr ""
+
+#: pisi/operations/build.py:817
+#, python-format
+msgid "Source package '%s' defines multiple 'Path' tags for %s"
+msgstr ""
+
+#: pisi/operations/build.py:855
+msgid ""
+"Safety switch: following extra packages in system.devel will be installed: "
+msgstr "Säkerhetslås: följande paket i system.devel kommer att installeras: "
+
+#: pisi/operations/build.py:863
+msgid "Safety switch: the component system.devel cannot be found"
+msgstr "Säkerhetslås: kan inte hitta komponenten system.devel"
+
+#: pisi/operations/build.py:876
+msgid "Unsatisfied Build Dependencies:"
+msgstr ""
+
+#: pisi/operations/build.py:883
+msgid "Cannot build package due to unsatisfied build dependencies"
+msgstr ""
+
+#: pisi/operations/build.py:890
+#, python-format
+msgid "Build dependency %s cannot be satisfied"
+msgstr ""
+
+#: pisi/operations/build.py:893
+msgid "Do you want to install the unsatisfied build dependencies"
+msgstr ""
+
+#: pisi/operations/build.py:895
+msgid "Installing build dependencies."
+msgstr ""
+
+#: pisi/operations/build.py:913
+msgid "Ignoring build dependencies."
+msgstr ""
+
+#: pisi/operations/build.py:922
+#, python-format
+msgid "Patch file is missing: %s\n"
+msgstr ""
+
+#: pisi/operations/build.py:924
+#, python-format
+msgid "Patch file is empty: %s"
+msgstr ""
+
+#: pisi/operations/build.py:941
+#, python-format
+msgid "Applying patch: %s"
+msgstr ""
+
+#: pisi/operations/build.py:1095
+msgid ""
+"pkg-config not found but package provides .pc files - skipping export of "
+"pkgconfig information"
+msgstr ""
+
+#: pisi/operations/build.py:1131
+#, python-format
+msgid "Unable to obtain pkgconfig module version for %s"
+msgstr ""
+
+#: pisi/operations/build.py:1139
+#, python-format
+msgid "Adding %s to provided pkgconfig32 list"
+msgstr ""
+
+#: pisi/operations/build.py:1144
+#, python-format
+msgid "Adding %s to provided pkgconfig list"
+msgstr ""
+
+#: pisi/operations/build.py:1368
+#, python-format
+msgid "/%s has suid bit set"
+msgstr ""
+
+#: pisi/operations/build.py:1559
+#, python-format
+msgid "No user named '%s' found on the system"
+msgstr ""
+
+#: pisi/operations/build.py:1566
+#, python-format
+msgid "No group named '%s' found on the system"
+msgstr ""
+
+#: pisi/operations/build.py:1574
+#, python-format
+msgid "There are abandoned files under the install dir (%s):"
+msgstr ""
+
+#: pisi/operations/build.py:1619
+#, python-format
+msgid "Ignoring empty package %s"
+msgstr "Hoppar över tomt paket %s"
+
+#: pisi/operations/build.py:1622
+#, python-format
+msgid "Building package: %s"
+msgstr "Bygger paketet: %s"
+
+#: pisi/operations/build.py:1641 pisi/operations/delta.py:73
+#, python-format
+msgid "Creating %s..."
+msgstr "Skapar %s... "
+
+#: pisi/operations/build.py:1688
+msgid "Cleaning build directory..."
+msgstr "Rensar byggkatalog..."
+
+#: pisi/operations/build.py:1691
+msgid "Keeping build directory"
+msgstr "Behåller byggkatalog"
+
+#: pisi/operations/build.py:1774
+msgid "Action script error caught."
+msgstr ""
+
+#: pisi/operations/build.py:1779
+#, python-format
+msgid "*** %d error(s), %d warning(s)"
+msgstr "*** %d fel, %d varning(ar)"
+
+#: pisi/operations/build.py:1866
+#, python-format
+msgid "Last state was '%s'"
+msgstr ""
+
+#: pisi/operations/upgrade.py:41
+msgid ""
+"You must restart your system for the updates in the following package(s) to "
+"take effect:"
+msgstr ""
+"Du måste starta om ditt system för att uppdateringen av följande paket skall"
+" träda i kraft:"
+
+#: pisi/operations/upgrade.py:65
+msgid "Warning: package *name* ends with '.pisi'"
+msgstr ""
+
+#: pisi/operations/upgrade.py:68
+#, python-format
+msgid "Package %s is not installed."
+msgstr "Paketet %s är inte installerat."
+
+#: pisi/operations/upgrade.py:72
+#, python-format
+msgid "Package %s is not available in repositories."
+msgstr ""
+
+#: pisi/operations/upgrade.py:97
+#, python-format
+msgid "Package %s is already at the latest release %s."
+msgstr ""
+
+#: pisi/operations/upgrade.py:164
+msgid "The following packages will be upgraded:"
+msgstr "Följande paket kommer att uppdateras:"
+
+#: pisi/operations/upgrade.py:173
+#, python-format
+msgid "Total size of package(s): %.2f %s (cached: %.2f %s)"
+msgstr ""
+
+#: pisi/operations/upgrade.py:209
+msgid "Finished downloading package upgrades."
+msgstr ""
+
+#: pisi/operations/upgrade.py:295
+#, python-format
+msgid "Dependency %s of %s cannot be satisfied"
+msgstr ""
+
+#: pisi/operations/upgrade.py:297
+msgid "Upgrade is not possible."
+msgstr "Uppdatering ej möjlig."
+
+#: pisi/operations/upgrade.py:403
+msgid "Safety switch forces the installation of following packages:"
+msgstr "Säkerhetsspärren påtvingar installation av följande paket:"
+
+#: pisi/operations/upgrade.py:432
+msgid "Safety switch forces the upgrade of following packages:"
+msgstr "Säkerhetsspärren påtvingar uppdatering av följande paket:"
+
+#: pisi/operations/upgrade.py:442
+#, python-format
+msgid "installs and upgrades (unordered): %s"
+msgstr ""
+
+#: pisi/operations/upgrade.py:454
+#, python-format
+msgid "installs and upgrades (deterministic order): %s"
+msgstr ""
+
+#: pisi/operations/upgrade.py:461 pisi/operations/remove.py:60
+#: pisi/operations/remove.py:96
+msgid "Safety switch: The component system.base cannot be found."
+msgstr "Säkerhetsspärr: Kan inte hitta komponenten system.base"
+
+#: pisi/operations/history.py:78
+#, python-format
+msgid "Package %s found in repository %s"
+msgstr "Paket %s hittades i förrådet %s"
+
+#: pisi/operations/history.py:146
+msgid "Following packages will be installed:\n"
+msgstr "Följande paket kommer att installeras:\n"
+
+#: pisi/operations/history.py:152
+msgid "Following packages will be removed:\n"
+msgstr "Följande paket kommer att tas bort:\n"
+
+#: pisi/operations/history.py:170
+#, python-format
+msgid "%s could not be found"
+msgstr "%s kunde inte hittas"
+
+#: pisi/operations/history.py:182
+msgid "Downloading historical packages..."
+msgstr ""
+
+#: pisi/operations/history.py:186
+#, python-format
+msgid "Error while fetching historical packages: %s"
+msgstr ""
+
+#: pisi/operations/history.py:199
+msgid ""
+"\n"
+"Following packages could not be found in repositories and are not cached:\n"
+msgstr ""
+
+#: pisi/operations/remove.py:55 pisi/operations/remove.py:89
+msgid "Safety switch prevents the removal of following packages:\n"
+msgstr "Säkerhetsspärren förhindrar borttagning av följande paket:\n"
+
+#: pisi/operations/remove.py:68
+#, python-format
+msgid "Package %s does not exist. Cannot remove."
+msgstr "Paketet %s finns inte och kan därmed inte tas bort."
+
+#: pisi/operations/remove.py:72
+msgid "No packages to remove."
+msgstr "Inga paket att ta bort."
+
+#: pisi/operations/remove.py:107
+msgid ""
+"The following list of packages will be removed\n"
+"in the respective order to satisfy dependencies:\n"
+msgstr ""
+"Följande paket kommer att installeras i respektive ordning för att uppfylla "
+"beroenden:\n"
+
+#: pisi/operations/remove.py:124
+msgid "Package removal declined"
+msgstr "Paketborttagning nekades"
+
+#: pisi/operations/remove.py:133
+#, python-format
+msgid "Package %s is not installed. Cannot remove."
+msgstr "Paketet %s är inte installerat och kan därmed inte tas bort."
+
+#: pisi/operations/remove.py:319
+msgid "Conflicts remain"
+msgstr "Konflikten kvarstår"
+
+#: pisi/operations/remove.py:328
+msgid "Obsoleted packages remaining"
+msgstr ""
+
+#: pisi/operations/remove.py:333
+msgid "Replaced package remains"
+msgstr ""
+
+#: pisi/operations/delta.py:43
+#, python-format
+msgid ""
+"The file '%s' belongs to a different package other than '%s'. Skipping it..."
+msgstr ""
+
+#: pisi/operations/delta.py:53
+#, python-format
+msgid ""
+"Package '%s' has the same release number with the new package. Skipping "
+"it..."
+msgstr ""
+
+#: pisi/operations/delta.py:85
+#, python-format
+msgid ""
+"All files in the package '%s' are different from the files in the new "
+"package. Skipping it..."
+msgstr ""
+
+#: pisi/operations/delta.py:134
+#, python-format
+msgid "New package '%s' exists in the list of old packages. Skipping it..."
+msgstr ""
+
+#: pisi/history.py:64
+#, python-format
+msgid "%s repository is updated."
+msgstr "%s-förrådet uppdaterat."
+
+#: pisi/history.py:84
+#, python-format
+msgid "%s is upgraded from %s to %s with delta."
+msgstr ""
+
+#: pisi/history.py:90
+#, python-format
+msgid "%s is upgraded from %s to %s."
+msgstr ""
+
+#: pisi/history.py:96
+#, python-format
+msgid "%s %s is removed."
+msgstr ""
+
+#: pisi/history.py:98
+#, python-format
+msgid "%s %s is installed."
+msgstr ""
+
+#: pisi/history.py:100
+#, python-format
+msgid "%s %s is reinstalled."
+msgstr ""
+
+#: pisi/history.py:102
+#, python-format
+msgid "%s is downgraded from %s to %s."
+msgstr ""
+
+#: pisi/history.py:130 pisi/history.py:151
+msgid "Unknown package operation"
+msgstr ""
+
+#: pisi/archive.py:250
+#, python-format
+msgid "Ignoring unknown file in archive: %s"
+msgstr ""
+
+#: pisi/archive.py:255
+#, python-format
+msgid "Skipping merged file %s"
+msgstr ""
+
+#: pisi/archive.py:492
+#, python-format
+msgid "Problem occured while uncompressing %s.Z file"
+msgstr "Det uppstod ett problem vid dekomprimering av %s.Z-filen"
+
+#: pisi/api.py:60
+msgid "Another instance of eopkg is running. Only one instance is allowed."
+msgstr ""
+
+#: pisi/api.py:578
+#, python-format
+msgid "Cleaning package cache %s..."
+msgstr ""
+
+#: pisi/api.py:580
+#, python-format
+msgid "Cleaning source archive cache %s..."
+msgstr ""
+
+#: pisi/api.py:582
+#, python-format
+msgid "Cleaning temporary directory %s..."
+msgstr ""
+
+#: pisi/api.py:588
+#, python-format
+msgid "Removing cache file %s..."
+msgstr ""
+
+#: pisi/api.py:607 pisi/api.py:619 pisi/api.py:620
+msgid "Snapshot"
+msgstr ""
+
+#: pisi/api.py:791
+#, python-format
+msgid "File %s not found"
+msgstr "Filen %s hittades inte"
+
+#: pisi/api.py:835
+#, python-format
+msgid "Building index of eopkg files under %s"
+msgstr ""
+
+#: pisi/api.py:840
+msgid "Index file written"
+msgstr ""
+
+#: pisi/api.py:846
+msgid "Not a valid repo name."
+msgstr "Ogiltigt förrådsnamn."
+
+#: pisi/api.py:854
+#, python-format
+msgid "Repo already present with name %s and same URL. Removing first."
+msgstr ""
+
+#: pisi/api.py:867
+#, python-format
+msgid "Repo %s added to system."
+msgstr "Förrådet %s lades till:"
+
+#: pisi/api.py:876
+#, python-format
+msgid "Repo %s removed from system."
+msgstr ""
+
+#: pisi/api.py:878
+#, python-format
+msgid "Repository %s does not exist. Cannot remove."
+msgstr ""
+
+#: pisi/api.py:906
+#, python-format
+msgid "Updating repository: %s"
+msgstr "Uppdaterar förråd: %s"
+
+#: pisi/api.py:917
+#, python-format
+msgid "%s repository information is up-to-date."
+msgstr "%s-förrådets information är aktuell."
+
+#: pisi/api.py:919
+msgid "Updating database at any rate as requested"
+msgstr ""
+
+#: pisi/api.py:926
+msgid "Package database updated."
+msgstr ""
+
+#: pisi/api.py:928
+#, python-format
+msgid "No repository named %s found."
+msgstr "Inget förråd med namnet %s funnet."
+
+#: pisi/db/itembyrepo.py:31
+#, python-format
+msgid "%s not found in any repository."
+msgstr ""
+
+#: pisi/db/itembyrepo.py:51 pisi/db/itembyrepo.py:62 pisi/db/itembyrepo.py:72
+#, python-format
+msgid "Repository %s does not exist."
+msgstr ""
+
+#: pisi/db/installdb.py:28
+msgid "installed"
+msgstr "installerad"
+
+#: pisi/db/installdb.py:28
+msgid "installed-pending"
+msgstr ""
+
+#: pisi/db/installdb.py:51
+#, python-format
+msgid ""
+"State: %s\n"
+"Version: %s, Release: %s\n"
+msgstr ""
+"Tillstånd: %s\n"
+"Version: %s, Utgåva: %s:\n"
+
+#: pisi/db/installdb.py:59
+#, python-format
+msgid "Distribution: %s, Install Time: %s\n"
+msgstr "Distribution: %s, Installationstid: %s\n"
+
+#: pisi/db/installdb.py:84
+#, python-format
+msgid "Ignoring stale package directory without metadata: %s"
+msgstr ""
+
+#: pisi/db/installdb.py:125
+#, python-format
+msgid ""
+"Installation info for package '%s' is broken. Reinstall it to fix this "
+"problem."
+msgstr ""
+
+#: pisi/db/installdb.py:192
+#, python-format
+msgid "Missing installation metadata for package '%s'"
+msgstr ""
+
+#: pisi/db/installdb.py:198
+#, python-format
+msgid "Failed to read installation metadata for package '%s': %s"
+msgstr ""
+
+#: pisi/db/installdb.py:420
+#, python-format
+msgid "Package %s is not installed"
+msgstr "Paketet %s är inte installerat"
+
+#: pisi/db/componentdb.py:88
+#, python-format
+msgid "Component %s not found"
+msgstr ""
+
+#: pisi/db/repodb.py:188
+#, python-format
+msgid "%s repository needs to be updated"
+msgstr "%s-förrådet behöver uppdateras"
+
+#: pisi/db/repodb.py:196
+msgid ""
+"Error parsing repository index information. Index file does not exist or is "
+"malformed."
+msgstr ""
+
+#: pisi/db/repodb.py:309
+#, python-format
+msgid ""
+"Repository '%s' is not compatible with your distribution. Repository is "
+"disabled."
+msgstr ""
+
+#. . FilesDB is a proper name and should not be translated
+#: pisi/db/filesdb.py:154
+msgid "FilesDB version mismatch or missing version."
+msgstr ""
+
+#. . FilesDB is a proper name and should not be translated
+#: pisi/db/filesdb.py:177
+msgid "FilesDB is invalid and cannot be rebuilt (no write access)."
+msgstr ""
+
+#: pisi/db/filesdb.py:179
+msgid "Falling back to slow and inaccurate XML search..."
+msgstr ""
+
+#. . FilesDB is a proper name and should not be translated
+#: pisi/db/filesdb.py:186
+msgid "Rebuilding the FilesDB..."
+msgstr ""
+
+#. . FilesDB is a proper name and should not be translated
+#: pisi/db/filesdb.py:199
+#, python-format
+msgid "FilesDB rebuild failed: %s"
+msgstr ""
+
+#: pisi/db/filesdb.py:215
+#, python-format
+msgid "Adding '%s' ..."
+msgstr ""
+
+#: pisi/db/filesdb.py:218
+msgid "Okay."
+msgstr ""
+
+#: pisi/db/filesdb.py:224
+#, python-format
+msgid "Added so far: %s"
+msgstr ""
+
+#: pisi/db/filesdb.py:230
+#, python-format
+msgid ""
+"\n"
+"%(num)d package added in total."
+msgid_plural ""
+"\n"
+"%(num)d packages added in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pisi/db/packagedb.py:132
+#, python-format
+msgid "Repo %s not found."
+msgstr ""
+
+#: pisi/db/packagedb.py:221 pisi/db/packagedb.py:227
+#, python-format
+msgid "Package %s not found."
+msgstr ""
+
+#: pisi/db/groupdb.py:52 pisi/db/groupdb.py:61
+#, python-format
+msgid "Group %s not found"
+msgstr ""
+
+#: pisi/events.py:33
+msgid "Installing"
+msgstr ""
+
+#: pisi/events.py:33
+msgid "Installed"
+msgstr ""
+
+#: pisi/events.py:34
+msgid "Reinstalling"
+msgstr ""
+
+#: pisi/events.py:34
+msgid "Reinstalled"
+msgstr ""
+
+#: pisi/events.py:35
+msgid "Upgrading"
+msgstr ""
+
+#: pisi/events.py:35
+msgid "Upgraded"
+msgstr ""
+
+#: pisi/events.py:36
+msgid "Downgrading"
+msgstr ""
+
+#: pisi/events.py:36
+msgid "Downgraded"
+msgstr ""
+
+#: pisi/events.py:37
+msgid "Removing"
+msgstr ""
+
+#: pisi/events.py:37
+msgid "Removed"
+msgstr ""
+
+#: pisi/events.py:38
+msgid "Configuring"
+msgstr ""
+
+#: pisi/events.py:38
+msgid "Configured"
+msgstr ""
+
+#: pisi/events.py:39
+msgid "Downloading"
+msgstr ""
+
+#: pisi/events.py:39
+msgid "Downloaded"
+msgstr ""
+
+#: pisi/events.py:41
+msgid "Updated repositories"
+msgstr ""
+
+#: pisi/events.py:43
+msgid "System config"
+msgstr ""
+
+#: pisi/events.py:43
+msgid "System configured"
+msgstr ""
+
+#: pisi/events.py:44
+msgid "Snapshotting"
+msgstr ""
+
+#: pisi/events.py:44
+msgid "Snapshotted"
+msgstr ""
+
+#: pisi/events.py:45
+msgid "Taking back"
+msgstr ""
+
+#: pisi/events.py:45
+msgid "Taken back"
+msgstr ""
