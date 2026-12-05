@@ -265,7 +265,7 @@ def install_critical_first(ops, *, apply_automatic=None):
             )
             if apply_automatic is not None and op.pkginfo.name in apply_automatic:
                 op.automatic = True
-            op.extract()
+            op.extract_install()
             op.update_databases()
         else:
             rest.append(op)
