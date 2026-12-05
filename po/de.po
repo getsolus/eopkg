@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:53+0000\n"
+"POT-Creation-Date: 2026-12-04 23:30+0000\n"
 "PO-Revision-Date: 2026-05-10 00:31+0000\n"
 "Last-Translator: Rafael Millonigg, 2026\n"
 "Language-Team: German (https://app.transifex.com/solus/teams/188714/de/)\n"
@@ -714,16 +714,6 @@ msgstr "Fehler:"
 msgid " (yes/no)"
 msgstr " (ja/nein)"
 
-#: pisi/cli/__init__.py:357
-#, python-format
-msgid "[green]%s[reset] %s %s"
-msgstr ""
-
-#: pisi/cli/__init__.py:359
-#, python-format
-msgid "[green]%s[reset] %s"
-msgstr ""
-
 #: pisi/cli/disablerepo.py:12
 msgid ""
 "Disable repository\n"
@@ -1107,7 +1097,7 @@ msgstr ""
 "Beim Upgrade des Systems diejenigen Pakete und Komponenten ignorieren, deren"
 " Basisnamen mit einem der Muster aus der Datei übereinstimmt."
 
-#: pisi/cli/upgrade.py:123
+#: pisi/cli/upgrade.py:123 pisi/events.py:41
 msgid "Updating repositories"
 msgstr "Repositories werden aktualisiert"
 
@@ -1393,11 +1383,11 @@ msgstr ""
 msgid "%s repository could not be reached. Removing %s from system."
 msgstr ""
 
-#: pisi/cli/history.py:19 pisi/events.py:35
+#: pisi/cli/history.py:19
 msgid "upgrade"
 msgstr "aktualisieren"
 
-#: pisi/cli/history.py:20 pisi/events.py:37
+#: pisi/cli/history.py:20
 msgid "remove"
 msgstr "entfernen"
 
@@ -1405,11 +1395,11 @@ msgstr "entfernen"
 msgid "emerge"
 msgstr "zusammenführen"
 
-#: pisi/cli/history.py:22 pisi/events.py:33
+#: pisi/cli/history.py:22
 msgid "install"
 msgstr "installieren"
 
-#: pisi/cli/history.py:23 pisi/events.py:42
+#: pisi/cli/history.py:23
 msgid "snapshot"
 msgstr "Schnappschuss"
 
@@ -3353,42 +3343,42 @@ msgstr ""
 "Neues Paket '%s' existiert in der Liste der alten Pakete. Wird "
 "übersprungen..."
 
-#: pisi/history.py:36
+#: pisi/history.py:64
 #, python-format
 msgid "%s repository is updated."
 msgstr "%s-Repository wurde aktualisiert."
 
-#: pisi/history.py:56
+#: pisi/history.py:84
 #, python-format
 msgid "%s is upgraded from %s to %s with delta."
 msgstr "%s wurde via Delta von %s zu %s aktualisiert."
 
-#: pisi/history.py:62
+#: pisi/history.py:90
 #, python-format
 msgid "%s is upgraded from %s to %s."
 msgstr "%s wurde aktualisiert von %s auf %s."
 
-#: pisi/history.py:68
+#: pisi/history.py:96
 #, python-format
 msgid "%s %s is removed."
 msgstr "%s %s wurde entfernt."
 
-#: pisi/history.py:70
+#: pisi/history.py:98
 #, python-format
 msgid "%s %s is installed."
 msgstr "%s %s ist installiert."
 
-#: pisi/history.py:72
+#: pisi/history.py:100
 #, python-format
 msgid "%s %s is reinstalled."
 msgstr "%s %s wurde erneut installiert."
 
-#: pisi/history.py:74
+#: pisi/history.py:102
 #, python-format
 msgid "%s is downgraded from %s to %s."
 msgstr "%s wurde heruntergestuft von %s auf %s."
 
-#: pisi/history.py:109 pisi/history.py:137
+#: pisi/history.py:130 pisi/history.py:151
 msgid "Unknown package operation"
 msgstr "Unbekannte Paketoperation"
 
@@ -3668,10 +3658,6 @@ msgid "Installed"
 msgstr ""
 
 #: pisi/events.py:34
-msgid "reinstall"
-msgstr ""
-
-#: pisi/events.py:34
 msgid "Reinstalling"
 msgstr ""
 
@@ -3685,10 +3671,6 @@ msgstr ""
 
 #: pisi/events.py:35
 msgid "Upgraded"
-msgstr ""
-
-#: pisi/events.py:36
-msgid "downgrade"
 msgstr ""
 
 #: pisi/events.py:36
@@ -3708,19 +3690,11 @@ msgid "Removed"
 msgstr ""
 
 #: pisi/events.py:38
-msgid "configure"
-msgstr ""
-
-#: pisi/events.py:38
 msgid "Configuring"
 msgstr ""
 
 #: pisi/events.py:38
 msgid "Configured"
-msgstr ""
-
-#: pisi/events.py:39
-msgid "download"
 msgstr ""
 
 #: pisi/events.py:39
@@ -3731,34 +3705,30 @@ msgstr ""
 msgid "Downloaded"
 msgstr ""
 
-#: pisi/events.py:40
-msgid "update-repo"
-msgstr ""
-
-#: pisi/events.py:40
-msgid "Updating repo"
-msgstr ""
-
-#: pisi/events.py:40
-msgid "Updated repo"
-msgstr ""
-
 #: pisi/events.py:41
-msgid "system-conf"
+msgid "Updated repositories"
 msgstr ""
 
-#: pisi/events.py:41
+#: pisi/events.py:43
 msgid "System config"
 msgstr ""
 
-#: pisi/events.py:41
+#: pisi/events.py:43
 msgid "System configured"
 msgstr ""
 
-#: pisi/events.py:42
+#: pisi/events.py:44
 msgid "Snapshotting"
 msgstr ""
 
-#: pisi/events.py:42
+#: pisi/events.py:44
 msgid "Snapshotted"
+msgstr ""
+
+#: pisi/events.py:45
+msgid "Taking back"
+msgstr ""
+
+#: pisi/events.py:45
+msgid "Taken back"
 msgstr ""
