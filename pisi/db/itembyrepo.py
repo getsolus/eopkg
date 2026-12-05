@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import zlib
-from pisi import translate as _
-from pisi import Error
 
 import pisi.db
+from pisi import Error
+from pisi import translate as _
 
 
 class ItemByRepo:

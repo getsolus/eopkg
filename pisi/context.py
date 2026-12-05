@@ -3,20 +3,19 @@
 
 # global variables here
 
-import signal
 import os
 
-import pisi.context as ctx
 import pisi.constants
+import pisi.context as ctx
 import pisi.signalhandler
 import pisi.ui
-
 from pisi import translate as _
+from pisi.config import Config
 
 const = pisi.constants.Constants()
 sig = pisi.signalhandler.SignalHandler()
 
-config = None
+config: Config = Config()
 
 log = None
 

@@ -3,7 +3,6 @@
 
 import pisi
 import pisi.version
-import pisi.db
 import pisi.pxml.autoxml as autoxml
 
 
@@ -43,6 +42,9 @@ class Relation(metaclass=autoxml.autoxml):
 
 
 def installed_package_satisfies(relation):
+    # Local import to break the relation <-> db import cycle.
+    import pisi.db
+
     installdb = pisi.db.installdb.InstallDB()
     pkg_name = relation.package
     if hasattr(relation, "type") and relation.type == "pkgconfig":

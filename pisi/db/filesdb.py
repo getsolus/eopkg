@@ -9,6 +9,7 @@ import shelve
 import sys
 
 import pisi
+import pisi.db.installdb
 from pisi import context as ctx
 from pisi import ngettext
 from pisi import translate as _

@@ -3,6 +3,7 @@
 
 import pisi.api
 import pisi.context as ctx
+import pisi.db
 from pisi import translate as _
 from pisi.cli import command
 

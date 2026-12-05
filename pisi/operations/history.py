@@ -8,6 +8,9 @@ from ordered_set import OrderedSet as set
 import pisi
 import pisi.context as ctx
 import pisi.db
+import pisi.file
+import pisi.operations.install
+import pisi.operations.remove
 import pisi.package
 import pisi.util
 from pisi import translate as _

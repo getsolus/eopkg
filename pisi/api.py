@@ -10,7 +10,10 @@ import pisi
 import pisi.atomicoperations
 import pisi.blacklist
 import pisi.config
+import pisi.configfile
+import pisi.conflict
 import pisi.context as ctx
+import pisi.db
 import pisi.db.componentdb
 import pisi.db.filesdb
 import pisi.db.groupdb
@@ -27,9 +30,11 @@ import pisi.operations.history
 import pisi.operations.install
 import pisi.operations.remove
 import pisi.operations.upgrade
+import pisi.package
 import pisi.pgraph as pgraph
 import pisi.signalhandler as signalhandler
 import pisi.uri
+import pisi.urlcheck
 import pisi.util
 from pisi import translate as _
 from pisi.events import Operation, PkgInfo
@@ -43,7 +48,7 @@ def locked(func):
     def wrapper(*__args, **__kw):
         try:
             lock = open(
-                pisi.util.join_path(pisi.context.config.lock_dir(), "pisi"), "w"
+                pisi.util.join_path(ctx.config.lock_dir(), "pisi"), "w"
             )
         except IOError:
             raise pisi.errors.PrivilegeError(
@@ -253,21 +258,7 @@ def list_upgradable():
     """
     Return a list of packages that are upgraded in the repository -> list_of_strings
     """
-    installdb = pisi.db.installdb.InstallDB()
-    packagedb = pisi.db.packagedb.PackageDB()
-    is_upgradable = pisi.operations.upgrade.is_upgradable
-    installed = installdb.list_installed()
-
-    upgradable = [
-        name for name in installed if is_upgradable(name, installdb, packagedb)
-    ]
-    # replaced packages can not pass is_upgradable test, so we add them manually
-    upgradable.extend(list_replaces())
-
-    # consider also blacklist filtering
-    upgradable = pisi.blacklist.exclude_from(upgradable, ctx.const.blacklist)
-
-    return upgradable
+    return pisi.operations.upgrade.list_upgradable()
 
 
 def list_repos(only_active=True):

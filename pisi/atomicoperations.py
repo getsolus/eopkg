@@ -14,8 +14,12 @@ from collections.abc import Callable
 import pisi
 import pisi.context as ctx
 import pisi.db
+import pisi.db.filesdb
 import pisi.files
 import pisi.operations.delta
+import pisi.operations.remove
+import pisi.operations.upgrade
+import pisi.package
 import pisi.version
 from pisi import translate as _
 from pisi import util
@@ -144,7 +148,7 @@ class Install(AtomicOperation):
                 ):
                     file_conflicts.append((pkg, existing_file))
         if file_conflicts:
-            upgradable_pkgs = pisi.api.list_upgradable()
+            upgradable_pkgs = pisi.operations.upgrade.list_upgradable()
             file_conflicts_str = ""
             for pkg, existing_file in file_conflicts:
                 paths = [fileinfo.path for fileinfo in self.files.list]
@@ -469,7 +473,7 @@ class Install(AtomicOperation):
             actions = self.pkginfo.get_update_actions("1")
 
         for package_name in actions.get("systemRestart", []):
-            pisi.api.add_needs_reboot(package_name)
+            self.installdb.mark_needs_reboot(package_name)
 
         # filesdb
         self.filesdb.add_files(self.metadata.package.name, self.files)

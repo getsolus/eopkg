@@ -15,7 +15,6 @@ import iksemel
 import pisi.component as component
 import pisi.conflict
 import pisi.context as ctx
-import pisi.db
 import pisi.dependency
 import pisi.group as group
 import pisi.pxml.autoxml as autoxml
@@ -279,6 +278,9 @@ class Package(metaclass=autoxml.autoxml):
     debug_package = False
 
     def runtimeDependencies(self):
+        # Local import to break the specfile <-> db import cycle.
+        import pisi.db
+
         componentdb = pisi.db.componentdb.ComponentDB()
         deps = self.packageDependencies + self.packageAnyDependencies
 
@@ -377,6 +379,9 @@ class Package(metaclass=autoxml.autoxml):
         """
 
         if old_release is None:
+            # Local import to break the specfile <-> db import cycle.
+            import pisi.db
+
             installdb = pisi.db.installdb.InstallDB()
             if not installdb.has_package(self.name):
                 return {}

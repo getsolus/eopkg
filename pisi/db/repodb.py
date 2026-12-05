@@ -1,18 +1,17 @@
 # SPDX-FileCopyrightText: 2005-2011 TUBITAK/UEKAE, 2013-2017 Ikey Doherty, Solus Project
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-from pisi import translate as _
-
 import os
 
 import iksemel
 
 import pisi
-import pisi.uri
-import pisi.util
 import pisi.context as ctx
-import pisi.db.lazydb as lazydb
+import pisi.uri
 import pisi.urlcheck
+import pisi.util
+from pisi import translate as _
+from pisi.db.lazydb import LazyDB
 from pisi.file import File
 
 
@@ -154,12 +153,12 @@ class RepoOrder:
         return order
 
 
-class RepoDB(lazydb.LazyDB):
+class RepoDB(LazyDB):
     def init(self):
         self.repoorder = RepoOrder()
 
         if len(self.repoorder.repos) == 0:
-            repo = pisi.db.repodb.Repo(
+            repo = Repo(
                 pisi.uri.URI("https://cdn.getsol.us/repo/polaris/eopkg-index.xml.xz")
             )
             ctx.ui.warning("No repository found. Automatically adding Solus stable.")
@@ -213,7 +212,7 @@ class RepoDB(lazydb.LazyDB):
 
                 if old_url != url:
                     self.remove_repo(name)
-                    repo = pisi.db.repodb.Repo(pisi.uri.URI(url))
+                    repo = Repo(pisi.uri.URI(url))
                     self.add_repo(name, repo, ctx.get_option("at"))
 
         return url

@@ -53,12 +53,12 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
             tmpdir = os.path.join(ctx.config.index_dir(), repo)
         else:
             tmpdir = os.path.join(ctx.config.tmp_dir(), "index")
-            pisi.util.clean_dir(tmpdir)
+            util.clean_dir(tmpdir)
 
-        pisi.util.ensure_dirs(tmpdir)
+        util.ensure_dirs(tmpdir)
 
         # write uri
-        urlfile = open(pisi.util.join_path(tmpdir, "uri"), "w")
+        urlfile = open(util.join_path(tmpdir, "uri"), "w")
         urlfile.write(uri)  # uri
         urlfile.close()
 
@@ -68,7 +68,7 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
             repo = self.distribution.name()
             # and what do we do with it? move it to index dir properly
             newtmpdir = os.path.join(ctx.config.index_dir(), repo)
-            pisi.util.clean_dir(newtmpdir)  # replace newtmpdir
+            util.clean_dir(newtmpdir)  # replace newtmpdir
             shutil.move(tmpdir, newtmpdir)
 
     def check_signature(self, filename, repo):

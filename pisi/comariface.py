@@ -8,6 +8,7 @@ import string
 from pisi import translate as _
 
 import pisi
+import pisi.api
 import pisi.context as ctx
 
 

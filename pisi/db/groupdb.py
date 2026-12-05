@@ -2,18 +2,20 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import pisi
+import pisi.db.itembyrepo
+import pisi.db.repodb
 import pisi.group
 from pisi import translate as _
-from pisi.db import lazydb
+from pisi.db.lazydb import LazyDB
 
 
 class GroupNotFound(Exception):
     pass
 
 
-class GroupDB(lazydb.LazyDB):
+class GroupDB(LazyDB):
     def __init__(self):
-        lazydb.LazyDB.__init__(self, cacheable=True)
+        LazyDB.__init__(self, cacheable=True)
 
     def init(self):
         group_nodes = {}
