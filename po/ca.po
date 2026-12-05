@@ -3714,7 +3714,7 @@ msgstr "Baixat"
 
 #: pisi/events.py:41
 msgid "Updated repositories"
-msgstr ""
+msgstr "Repositoris actualitzats"
 
 #: pisi/events.py:43
 msgid "System config"
@@ -3734,8 +3734,8 @@ msgstr "Instanània feta"
 
 #: pisi/events.py:45
 msgid "Taking back"
-msgstr ""
+msgstr "Es retrocedeix"
 
 #: pisi/events.py:45
 msgid "Taken back"
-msgstr ""
+msgstr "Retrocedit"
