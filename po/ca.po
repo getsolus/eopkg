@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:53+0000\n"
+"POT-Creation-Date: 2026-12-04 23:30+0000\n"
 "PO-Revision-Date: 2026-05-10 00:31+0000\n"
 "Last-Translator: Davidmp <medipas@gmail.com>, 2026\n"
 "Language-Team: Catalan (https://app.transifex.com/solus/teams/188714/ca/)\n"
@@ -719,16 +719,6 @@ msgstr "Error: "
 msgid " (yes/no)"
 msgstr " (sí / no)"
 
-#: pisi/cli/__init__.py:357
-#, python-format
-msgid "[green]%s[reset] %s %s"
-msgstr "[verd] %s [restablir] %s %s"
-
-#: pisi/cli/__init__.py:359
-#, python-format
-msgid "[green]%s[reset] %s"
-msgstr "[verd] %s [restablir] %s"
-
 #: pisi/cli/disablerepo.py:12
 msgid ""
 "Disable repository\n"
@@ -1118,7 +1108,7 @@ msgstr ""
 "Quan s'actualitzi el sistema, ignora els paquets i components el nom base "
 "dels quals coincideixi amb qualsevol patró contingut al fitxer."
 
-#: pisi/cli/upgrade.py:123
+#: pisi/cli/upgrade.py:123 pisi/events.py:41
 msgid "Updating repositories"
 msgstr "S'actualitzen els repositoris"
 
@@ -1402,11 +1392,11 @@ msgstr ""
 msgid "%s repository could not be reached. Removing %s from system."
 msgstr "No s'ha pogut accedir al repositori %s. Se suprimeix %s del sistema."
 
-#: pisi/cli/history.py:19 pisi/events.py:35
+#: pisi/cli/history.py:19
 msgid "upgrade"
 msgstr "actualitza"
 
-#: pisi/cli/history.py:20 pisi/events.py:37
+#: pisi/cli/history.py:20
 msgid "remove"
 msgstr "suprimeix"
 
@@ -1414,11 +1404,11 @@ msgstr "suprimeix"
 msgid "emerge"
 msgstr "emergeix"
 
-#: pisi/cli/history.py:22 pisi/events.py:33
+#: pisi/cli/history.py:22
 msgid "install"
 msgstr "instal·la"
 
-#: pisi/cli/history.py:23 pisi/events.py:42
+#: pisi/cli/history.py:23
 msgid "snapshot"
 msgstr "instantània"
 
@@ -3361,42 +3351,42 @@ msgstr ""
 msgid "New package '%s' exists in the list of old packages. Skipping it..."
 msgstr "El paquet nou %s existeix a la llista de paquets antics. S'omet..."
 
-#: pisi/history.py:36
+#: pisi/history.py:64
 #, python-format
 msgid "%s repository is updated."
 msgstr "El repositori %s està actualitzat."
 
-#: pisi/history.py:56
+#: pisi/history.py:84
 #, python-format
 msgid "%s is upgraded from %s to %s with delta."
 msgstr "%s és actualitzat de %s a %s amb delta."
 
-#: pisi/history.py:62
+#: pisi/history.py:90
 #, python-format
 msgid "%s is upgraded from %s to %s."
 msgstr "%s és actualitzat des de %s a %s."
 
-#: pisi/history.py:68
+#: pisi/history.py:96
 #, python-format
 msgid "%s %s is removed."
 msgstr "%s %s se suprimeix."
 
-#: pisi/history.py:70
+#: pisi/history.py:98
 #, python-format
 msgid "%s %s is installed."
 msgstr "%s %s és instal·lat."
 
-#: pisi/history.py:72
+#: pisi/history.py:100
 #, python-format
 msgid "%s %s is reinstalled."
 msgstr "%s %s is reinstal·lat."
 
-#: pisi/history.py:74
+#: pisi/history.py:102
 #, python-format
 msgid "%s is downgraded from %s to %s."
 msgstr "%s es degrada de %s a %s."
 
-#: pisi/history.py:109 pisi/history.py:137
+#: pisi/history.py:130 pisi/history.py:151
 msgid "Unknown package operation"
 msgstr "Operació de paquet desconeguda"
 
@@ -3675,10 +3665,6 @@ msgid "Installed"
 msgstr "Instal·lat"
 
 #: pisi/events.py:34
-msgid "reinstall"
-msgstr "reinstal·la"
-
-#: pisi/events.py:34
 msgid "Reinstalling"
 msgstr "Es reinsta·la"
 
@@ -3693,10 +3679,6 @@ msgstr "S'actualitza"
 #: pisi/events.py:35
 msgid "Upgraded"
 msgstr "Actualitzat"
-
-#: pisi/events.py:36
-msgid "downgrade"
-msgstr "degrada"
 
 #: pisi/events.py:36
 msgid "Downgrading"
@@ -3715,20 +3697,12 @@ msgid "Removed"
 msgstr "Suprimit"
 
 #: pisi/events.py:38
-msgid "configure"
-msgstr "configura"
-
-#: pisi/events.py:38
 msgid "Configuring"
 msgstr "Es configura"
 
 #: pisi/events.py:38
 msgid "Configured"
 msgstr "Configurat"
-
-#: pisi/events.py:39
-msgid "download"
-msgstr "baixat"
 
 #: pisi/events.py:39
 msgid "Downloading"
@@ -3738,34 +3712,30 @@ msgstr "Es baixa"
 msgid "Downloaded"
 msgstr "Baixat"
 
-#: pisi/events.py:40
-msgid "update-repo"
-msgstr "actualització del repositori"
-
-#: pisi/events.py:40
-msgid "Updating repo"
-msgstr "S'actualitza el repositori"
-
-#: pisi/events.py:40
-msgid "Updated repo"
-msgstr "Repositori actualitzat"
-
 #: pisi/events.py:41
-msgid "system-conf"
-msgstr "Configuració del sistema"
+msgid "Updated repositories"
+msgstr ""
 
-#: pisi/events.py:41
+#: pisi/events.py:43
 msgid "System config"
 msgstr "Configuració del sistema"
 
-#: pisi/events.py:41
+#: pisi/events.py:43
 msgid "System configured"
 msgstr "Sistema configurat"
 
-#: pisi/events.py:42
+#: pisi/events.py:44
 msgid "Snapshotting"
 msgstr "Es fa una instantània"
 
-#: pisi/events.py:42
+#: pisi/events.py:44
 msgid "Snapshotted"
 msgstr "Instanània feta"
+
+#: pisi/events.py:45
+msgid "Taking back"
+msgstr ""
+
+#: pisi/events.py:45
+msgid "Taken back"
+msgstr ""
