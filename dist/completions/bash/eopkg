@@ -90,8 +90,8 @@ _eopkg()
           options="${options} --last --snapshot --takeback"
           ;;
         @(index|ix))
-          options="${options} --absolute-urls --output --skip-sources \
-                   --skip-signing"
+          options="${options} --absolute-urls --output --compression-types \
+                   --skip-signing --files-index"
           ;;
         @(info))
           options="${options} --files --component --files-path --short --xml"
