@@ -207,6 +207,7 @@ _eopkg() {
             '(-o --output)'{-o,--output}':dirname:_files -/' \
             '--compression-types:types:->compression_args' \
             '--skip-signing[Do not sign index]' \
+            '--files-index[Also build a separate index of package file paths]' \
             '1:dirname:_files -/'
         ;;
 

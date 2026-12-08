@@ -405,6 +405,16 @@ For more advanced repository management, please see \(gaferryd(1)\(ga
  Do not attempt to GPG sign the index.
 .EE
 .RE
+.IP \(bu 2
+\f[CR]\-\-files\-index\f[R]:
+.RS 2
+.IP
+.EX
+ Also produce a separate index containing the file paths of indexed
+ packages. It is written as \(gaeopkg\-files.xml\(ga in the same output
+ directory, along with the same compressed and checksum files.
+.EE
+.RE
 .PP
 \f[CR]info\f[R]
 .IP
@@ -956,8 +966,15 @@ be a regular expression when quoted.
 .IP
 .EX
 Locate the package which is considered to be the owner of
-the specified path on disk. Currently only locally installed
-packages are supported.
+the specified path on disk. Installed packages are searched
+first. Repository files indexes are also searched when
+available, so results may include packages which are not
+installed.
+
+If a repository files index is missing or out of date, eopkg
+asks before downloading or updating it. Repositories which do
+not provide a files index are skipped. Use
+\f[CR]\-\-yes\-all\f[R] to skip the confirmation prompts.
 .EE
 .IP \(bu 2
 \f[CR]\-l\f[R], \f[CR]\-\-long\f[R]:
