@@ -19,6 +19,10 @@ default. In particular, it indexes both source and binary packages.
 
 If you give multiple directories, the command still works, but puts
 everything in a single index file.
+
+Use --files-index to additionally write a separate index of package
+file paths as 'eopkg-files.xml' in the same output directory. It can
+be used for searching files in non-installed packages.
 """
 )
 
@@ -65,6 +69,13 @@ class Index(command.Command, metaclass=command.autocommand):
             help=_("Do not sign index."),
         )
 
+        group.add_option(
+            "--files-index",
+            action="store_true",
+            default=False,
+            help=_("Also build a separate index of package file paths."),
+        )
+
         self.parser.add_option_group(group)
 
     def run(self):
@@ -75,7 +86,7 @@ class Index(command.Command, metaclass=command.autocommand):
 
         ctypes = {"bz2": File.COMPRESSION_TYPE_BZ2, "xz": File.COMPRESSION_TYPE_XZ}
         compression = 0
-        for type_str in ctx.get_option("compression_types").split(","):
+        for type_str in str(ctx.get_option("compression_types") or "xz").split(","):
             compression |= ctypes.get(type_str, 0)
 
         output_dir = str(ctx.get_option("output") or ".")
@@ -83,6 +94,7 @@ class Index(command.Command, metaclass=command.autocommand):
         index(
             self.args or ["."],
             output_dir,
-            skip_signing=ctx.get_option("skip_signing"),
+            skip_signing=bool(ctx.get_option("skip_signing")),
             compression=compression,
+            files_index=bool(ctx.get_option("files_index")),
         )
