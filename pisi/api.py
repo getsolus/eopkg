@@ -415,6 +415,26 @@ def search_file(term):
     return filesdb.search_file(term)
 
 
+def search_remote_file(
+    terms, repo=None, allow_download=True, warn_unavailable=True
+):
+    """
+    Search the files indexes of the configured repositories.
+
+    Returns a tuple of the search results and the list of repositories whose
+    files indexes were actually searched. The results map the original search
+    term to a list of `pisi.db.filesindexdb.FileMatch` entries.
+    """
+    from pisi.operations.filesindex import search_files
+
+    return search_files(
+        terms,
+        repo=repo,
+        allow_download=allow_download,
+        warn_unavailable=warn_unavailable,
+    )
+
+
 def fetch(packages=[], path=os.path.curdir, repo=None):
     """
     Fetches the given packages from the repository without installing, just downloads the packages.
