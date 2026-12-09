@@ -9,6 +9,7 @@ import os
 import pisi
 import pisi.archive
 import pisi.context as ctx
+import pisi.fetcher
 import pisi.mirrors
 import pisi.uri
 import pisi.util as util

@@ -13,6 +13,7 @@ import pisi.context as ctx
 import pisi.cli.pisicli as pisicli
 
 from pisi import translate as _
+from pisi.cli import CLI
 from pisi.graph import CycleException
 
 
@@ -27,7 +28,7 @@ def exit():
 
 def handle_exception(exception, value, tb):
     signal.signal(signal.SIGINT, signal.SIG_IGN)  # disable further interrupts
-    ui = pisi.cli.CLI()  # make a temporary UI
+    ui = CLI()  # make a temporary UI
     show_traceback = False
 
     if exception == KeyboardInterrupt:
@@ -39,7 +40,7 @@ def handle_exception(exception, value, tb):
         if msg:
             ui.error(msg)
         show_traceback = ctx.get_option("debug")
-    elif isinstance(value, pisi.graph.CycleException):
+    elif isinstance(value, CycleException):
         ui.error(_(f"Cyclic dependency detected. The following packages cannot be installed:"))
         for package in value.cycle:
             ui.info(package)

@@ -4,6 +4,7 @@
 import optparse
 
 import pisi.api
+import pisi.blacklist
 import pisi.context as ctx
 import pisi.db
 from pisi import translate as _

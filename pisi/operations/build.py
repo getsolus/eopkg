@@ -20,6 +20,7 @@ import pisi.api
 import pisi.component as component
 import pisi.context as ctx
 import pisi.db
+import pisi.db.filesdb
 import pisi.dependency as dependency
 import pisi.file
 import pisi.files
@@ -29,6 +30,7 @@ import pisi.sourcearchive
 import pisi.specfile
 import pisi.uri
 import pisi.util as util
+import pisi.version
 from pisi import translate as _
 
 
@@ -157,7 +159,7 @@ def get_debug_path(filepath, fileinfo, install_dir):
     ):
         return (None, None)
 
-    code, out, err = pisi.util.run_batch('LC_ALL=C readelf -n "%s"' % filepath)
+    code, out, err = util.run_batch('LC_ALL=C readelf -n "%s"' % filepath)
     if code != 0 or not out:
         return (None, None)
     for line in out.split("\n"):
@@ -978,7 +980,7 @@ class Builder:
         # append all generated packages to dependencies
         for p in self.spec.packages:
             static_package_obj.packageDependencies.append(
-                pisi.dependency.Dependency(package=p.name)
+                dependency.Dependency(package=p.name)
             )
 
         return static_package_obj
@@ -994,7 +996,7 @@ class Builder:
         debug_package_obj.description["en"] = "Debug files for %s" % (package.name)
         debug_package_obj.partOf = ctx.const.debug_component
 
-        dependency = pisi.dependency.Dependency()
+        dependency = dependency.Dependency()
         dependency.package = package.name
         dependency.release = self.spec.history[0].release
         debug_package_obj.packageDependencies.append(dependency)
@@ -1075,7 +1077,7 @@ class Builder:
             size += fileinfo.size
 
         # Detect any installed pkg-config files
-        pkgconfigExec = pisi.util.search_executable("pkg-config")
+        pkgconfigExec = util.search_executable("pkg-config")
         import magic
 
         # Refresh db's here otherwise we might have out of date information
@@ -1123,7 +1125,7 @@ class Builder:
                         else ""
                     )
 
-                    code, out, err = pisi.util.run_batch(
+                    code, out, err = util.run_batch(
                         "%s%s --modversion %s" % (pkgextra, pkgconfigExec, pcPath)
                     )
                     if code != 0:
@@ -1175,7 +1177,7 @@ class Builder:
                             not found
                             and dep not in metadata.package.packageDependencies
                         ):
-                            newDep = pisi.dependency.Dependency()
+                            newDep = dependency.Dependency()
                             newDep.package = dep
                             pkg = self.installdb.get_package(dep)
                             newDep.releaseFrom = pkg.release
@@ -1198,7 +1200,7 @@ class Builder:
                     if emul32pc
                     else ""
                 )
-                code, out, err = pisi.util.run_batch(
+                code, out, err = util.run_batch(
                     "%s%s --print-requires %s" % (pkgextra, pkgconfigExec, pcFile)
                 )
                 for line in out.split("\n"):
@@ -1207,7 +1209,7 @@ class Builder:
                         continue
                     lines.append(line)
                 # Cmon, give us your details!
-                code, out, err = pisi.util.run_batch(
+                code, out, err = util.run_batch(
                     "%s%s --print-requires-private %s"
                     % (pkgextra, pkgconfigExec, pcFile)
                 )
@@ -1295,7 +1297,7 @@ class Builder:
                             found = True
                             break
                     if not found and pkg not in metadata.package.packageDependencies:
-                        newDep = pisi.dependency.Dependency()
+                        newDep = dependency.Dependency()
                         newDep.package = pkg.name
                         newDep.releaseFrom = pkg.release
                         metadata.package.packageDependencies.append(newDep)
@@ -1397,7 +1399,7 @@ class Builder:
 
     def get_soname(self, path):
         """Get the soname for a given path"""
-        code, out, err = pisi.util.run_batch(
+        code, out, err = util.run_batch(
             "LC_ALL=C /usr/bin/readelf -d {}".format(path)
         )
 
@@ -1447,7 +1449,7 @@ class Builder:
 
     def accumulate_dependencies(self, path, emul32=False):
         """Accumulate all shared dependencies of a given path"""
-        code, out, err = pisi.util.run_batch(
+        code, out, err = util.run_batch(
             "LC_ALL=C /usr/bin/readelf -d {}".format(path)
         )
 

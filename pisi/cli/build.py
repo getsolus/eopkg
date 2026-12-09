@@ -6,6 +6,7 @@ import optparse
 import pisi
 import pisi.api
 import pisi.context as ctx
+import pisi.package
 from pisi import translate as _
 from pisi.cli import command
 
