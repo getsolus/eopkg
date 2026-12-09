@@ -125,18 +125,16 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
 
                 latest_packages.append((pkg, deltas, repo_uri))
 
-        # Before calling pool.map check if list is empty or not: python#12157
-        if latest_packages:
-            try:
-                # Add binary packages to index using a process pool
-                if ctx.ui.show_verbose:
-                    ctx.ui.info(_("Adding packages to index:"))
-                self.packages = pool.map(add_package, latest_packages)
-            except:
-                pool.terminate()
-                pool.join()
-                ctx.ui.info("")
-                raise
+        try:
+            # Add binary packages to index using a process pool
+            if ctx.ui.show_verbose:
+                ctx.ui.info(_("Adding packages to index:"))
+            self.packages = pool.map(add_package, latest_packages)
+        except:
+            pool.terminate()
+            pool.join()
+            ctx.ui.info("")
+            raise
 
         ctx.ui.info("")
         pool.close()
