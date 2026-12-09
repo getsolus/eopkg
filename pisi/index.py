@@ -8,17 +8,12 @@ import os
 import shutil
 
 import pisi
-import pisi.component as component
 import pisi.context as ctx
 import pisi.file
-import pisi.group as group
-import pisi.metadata as metadata
 import pisi.package
-import pisi.pxml.autoxml as autoxml
-import pisi.pxml.xmlfile as xmlfile
-import pisi.specfile as specfile
-import pisi.util as util
+from pisi import component, group, metadata, specfile, util
 from pisi import translate as _
+from pisi.pxml import autoxml, xmlfile
 
 
 class Error(pisi.Error):
@@ -53,22 +48,21 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
             tmpdir = os.path.join(ctx.config.index_dir(), repo)
         else:
             tmpdir = os.path.join(ctx.config.tmp_dir(), "index")
-            pisi.util.clean_dir(tmpdir)
+            util.clean_dir(tmpdir)
 
-        pisi.util.ensure_dirs(tmpdir)
+        util.ensure_dirs(tmpdir)
 
         # write uri
-        urlfile = open(pisi.util.join_path(tmpdir, "uri"), "w")
-        urlfile.write(uri)  # uri
-        urlfile.close()
+        with open(util.join_path(tmpdir, "uri"), "w") as urlfile:
+            urlfile.write(uri)
 
-        doc = self.read_uri(uri, tmpdir, force)
+        self.read_uri(uri, tmpdir, force)
 
         if not repo:
             repo = self.distribution.name()
             # and what do we do with it? move it to index dir properly
             newtmpdir = os.path.join(ctx.config.index_dir(), repo)
-            pisi.util.clean_dir(newtmpdir)  # replace newtmpdir
+            util.clean_dir(newtmpdir)  # replace newtmpdir
             shutil.move(tmpdir, newtmpdir)
 
     def check_signature(self, filename, repo):
@@ -89,7 +83,7 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
 
             for fn in files:
                 if fn.endswith(ctx.const.delta_package_suffix):
-                    name, version = util.parse_package_name(fn)
+                    name, _version = util.parse_package_name(fn)
                     deltas.setdefault(name, []).append(os.path.join(root, fn))
                 elif fn.endswith(ctx.const.package_suffix):
                     packages.append(os.path.join(root, fn))
@@ -148,7 +142,7 @@ def add_package(params):
         path, deltas, repo_uri = params
 
         if ctx.ui.show_verbose:
-            ctx.ui.info("  %s" % os.path.basename(path))
+            ctx.ui.info(f"  {os.path.basename(path)}")
         else:
             ctx.ui.info(
                 "%-80.80s\r"
@@ -179,7 +173,7 @@ def add_package(params):
             md.package.additionalFiles = None
 
             if md.package.name in deltas:
-                name, version, release, distro_id, arch = util.split_package_filename(
+                _name, _version, _release, distro_id, arch = util.split_package_filename(
                     path
                 )
 
