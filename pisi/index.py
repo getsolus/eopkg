@@ -79,7 +79,6 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
         self.repo_dir = repo_uri
 
         packages = []
-        specs = []
         deltas = {}
 
         for root, dirs, files in os.walk(repo_uri):
@@ -107,21 +106,6 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
         # Create a process pool, as many processes as the number of CPUs we
         # have
         pool = multiprocessing.Pool()
-
-        # Before calling pool.map check if list is empty or not: python#12157
-        if specs:
-            try:
-                # Add source packages to index using a process pool
-                self.specs = pool.map(add_spec, specs)
-            except:
-                # If an exception occurs (like a keyboard interrupt),
-                # immediately terminate worker processes and propagate
-                # exception. (CLI honors KeyboardInterrupt exception, if you're
-                # not using CLI, you must handle KeyboardException yourself)
-                pool.terminate()
-                pool.join()
-                ctx.ui.info("")
-                raise
 
         try:
             obsoletes_list = list(map(str, self.distribution.obsoletes))
@@ -266,28 +250,3 @@ def add_distro(path):
     # except:
     #    raise Error(_('Distribution in %s is corrupt') % path)
     # ctx.ui.error(str(Error(*errs)))
-
-
-def add_spec(params):
-    try:
-        path, repo_uri = params
-        # TODO: may use try/except to handle this
-        from pisi.operations.build import Builder
-
-        builder = Builder(path)
-        builder.fetch_component()
-        sf = builder.spec
-        if ctx.config.options and ctx.config.options.absolute_urls:
-            sf.source.sourceURI = os.path.realpath(path)
-        else:
-            sf.source.sourceURI = util.removepathprefix(repo_uri, path)
-
-        ctx.ui.info(
-            "%-80.80s\r" % (_("Adding %s to source index") % path),
-            noln=False if ctx.config.get_option("verbose") else True,
-        )
-        return sf
-
-    except KeyboardInterrupt:
-        # Multiprocessing hack, see add_package method for explanation
-        raise Exception
