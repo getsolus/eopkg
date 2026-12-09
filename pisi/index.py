@@ -103,10 +103,6 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
 
         ctx.ui.info("")
 
-        # Create a process pool, as many processes as the number of CPUs we
-        # have
-        pool = multiprocessing.Pool()
-
         try:
             obsoletes_list = list(map(str, self.distribution.obsoletes))
         except AttributeError:
@@ -124,6 +120,12 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
                 # parameters as a tuple to workaround that
 
                 latest_packages.append((pkg, deltas, repo_uri))
+
+        if not latest_packages:
+            ctx.ui.warning(_("No packages found in %s") % repo_uri)
+            return
+
+        pool = multiprocessing.Pool()
 
         try:
             # Add binary packages to index using a process pool
