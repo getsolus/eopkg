@@ -45,6 +45,8 @@ class Constants(metaclass=Singleton):
         self.__c.lzma_suffix = ".lzma"
         # suffix for xz
         self.__c.xz_suffix = ".xz"
+        # suffix for bz2
+        self.__c.bz2_suffix = ".bz2"
 
         self.__c.partial_suffix = ".part"
         self.__c.temporary_suffix = ".tmp"
