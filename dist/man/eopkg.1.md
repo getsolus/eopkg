@@ -279,6 +279,12 @@ alias, if available. Most commands in eopkg support a short form.
 
         Do not attempt to GPG sign the index.
 
+ * `--files-index`:
+
+        Also produce a separate index containing the file paths of indexed
+        packages. It is written as `eopkg-files.xml` in the same output
+        directory, along with the same compressed and checksum files.
+
 `info`
 
     Show information about the given package name or package file.
@@ -603,8 +609,15 @@ alias, if available. Most commands in eopkg support a short form.
 `search-file (sf) <path>`
 
     Locate the package which is considered to be the owner of
-    the specified path on disk. Currently only locally installed
-    packages are supported.
+    the specified path on disk. Installed packages are searched
+    first. Repository files indexes are also searched when
+    available, so results may include packages which are not
+    installed.
+
+    If a repository files index is missing or out of date, eopkg
+    asks before downloading or updating it. Repositories which do
+    not provide a files index are skipped. Use `--yes-all` to skip
+    the confirmation prompts.
 
  * `-l`, `--long`:
 
