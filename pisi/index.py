@@ -3,6 +3,9 @@
 
 """eopkg source/package index"""
 
+# autoxml generates __init__ and assigns these attributes at runtime.
+# pyright: reportUninitializedInstanceVariable=false
+
 import multiprocessing
 import os
 import shutil
@@ -29,11 +32,16 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
     tag = "PISI"
 
     t_Distribution = [component.Distribution, autoxml.OPTIONAL]
+    distribution: "component.Distribution | None"
     t_Specs = [[specfile.SpecFile], autoxml.OPTIONAL, "SpecFile"]
+    specs: "list[specfile.SpecFile]"
     t_Packages = [[metadata.Package], autoxml.OPTIONAL, "Package"]
+    packages: "list[metadata.Package]"
     # t_Metadatas = [ [metadata.MetaData], autoxml.optional, "MetaData"]
     t_Components = [[component.Component], autoxml.OPTIONAL, "Component"]
+    components: "list[component.Component]"
     t_Groups = [[group.Group], autoxml.OPTIONAL, "Group"]
+    groups: "list[group.Group]"
 
     def read_uri(self, uri, tmpdir, force=False):
         return self.read(

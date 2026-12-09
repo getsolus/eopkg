@@ -8,6 +8,9 @@ installation. Package repository also uses metadata.xml for building
 a package index.
 """
 
+# autoxml generates __init__ and assigns these attributes at runtime.
+# pyright: reportUninitializedInstanceVariable=false
+
 from pisi import translate as _
 
 import pisi.specfile as specfile
@@ -18,32 +21,52 @@ import pisi.util as util
 
 class Delta(metaclass=autoxml.autoxml):
     t_PackageURI = [autoxml.String, autoxml.OPTIONAL]
+    packageURI: "str | None"
     t_PackageSize = [autoxml.Long, autoxml.OPTIONAL]
+    packageSize: "int | None"
     t_PackageHash = [autoxml.String, autoxml.OPTIONAL, "SHA1Sum"]
+    packageHash: "str | None"
     a_buildFrom = [autoxml.String, autoxml.OPTIONAL]
+    buildFrom: "str | None"
     a_releaseFrom = [autoxml.String, autoxml.OPTIONAL]
+    releaseFrom: "str | None"
 
 
 class Source(metaclass=autoxml.autoxml):
     t_Name = [autoxml.String, autoxml.MANDATORY]
+    name: "str"
     t_Homepage = [autoxml.String, autoxml.OPTIONAL]
+    homepage: "str | None"
     t_Packager = [specfile.Packager, autoxml.MANDATORY]
+    packager: "specfile.Packager"
 
 
 class Package(specfile.Package, xmlfile.XmlFile, metaclass=autoxml.autoxml):
     t_Build = [autoxml.Integer, autoxml.OPTIONAL]
+    build: "int | None"
     t_BuildHost = [autoxml.String, autoxml.OPTIONAL]
+    buildHost: "str | None"
     t_Distribution = [autoxml.String, autoxml.MANDATORY]
+    distribution: "str"
     t_DistributionRelease = [autoxml.String, autoxml.MANDATORY]
+    distributionRelease: "str"
     t_Architecture = [autoxml.String, autoxml.MANDATORY]
+    architecture: "str"
     t_InstalledSize = [autoxml.Long, autoxml.MANDATORY]
+    installedSize: "int"
     t_PackageSize = [autoxml.Long, autoxml.OPTIONAL]
+    packageSize: "int | None"
     t_PackageHash = [autoxml.String, autoxml.OPTIONAL, "SHA1Sum"]
+    packageHash: "str | None"
     t_PackageURI = [autoxml.String, autoxml.OPTIONAL]
+    packageURI: "str | None"
     t_DeltaPackages = [[Delta], autoxml.OPTIONAL]
+    deltaPackages: "list[Delta]"
     t_PackageFormat = [autoxml.String, autoxml.OPTIONAL]
+    packageFormat: "str | None"
 
     t_Source = [Source, autoxml.OPTIONAL]
+    source: "Source | None"
 
     def get_delta(self, release):
         for delta in self.deltaPackages:
@@ -82,7 +105,9 @@ class MetaData(xmlfile.XmlFile, metaclass=autoxml.autoxml):
     tag = "PISI"
 
     t_Source = [Source, autoxml.MANDATORY]
+    source: "Source"
     t_Package = [Package, autoxml.MANDATORY]
+    package: "Package"
     # t_History = [ [Update], autoxml.mandatory]
 
     def from_spec(self, src, pkg, history):
