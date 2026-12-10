@@ -83,6 +83,11 @@ class Constants(metaclass=Singleton):
         self.__c.files_xml = "files.xml"
         self.__c.metadata_xml = "metadata.xml"
         self.__c.install_tar = "install.tar"
+
+        # Suffixes for the transient package directories used while storing
+        # files.xml/metadata.xml atomically. Neither is ever a valid install.
+        self.__c.package_staging_suffix = ".staging"
+        self.__c.package_backup_suffix = ".backup"
         # Legacy cruft on Solus, sol won't support this
         self.__c.mirrors_conf = "/usr/share/defaults/eopkg/mirrors.conf"
         self.__c.sandbox_conf = "/usr/share/defaults/eopkg/sandbox.conf"

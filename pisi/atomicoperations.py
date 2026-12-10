@@ -428,23 +428,66 @@ class Install(AtomicOperation):
 
     def store_pisi_files(self):
         """put files.xml, metadata.xml, actions.py and COMAR scripts
-        somewhere in the file system. We'll need these in future..."""
+        somewhere in the file system. We'll need these in future...
 
-        if self.reinstall():
+        Assemble the package directory in a staging dir and atomically swap into
+        place once fully-written.
+        """
+        pkg_dir = self.package.pkg_dir()
+        staging_dir = pkg_dir + ctx.const.package_staging_suffix
+        backup_dir = pkg_dir + ctx.const.package_backup_suffix
+
+        # Transient directories left over from an interrupted run are never
+        # a valid install. If the previous swap died after moving the old
+        # directory aside, restore it before trying again.
+        util.clean_dir(staging_dir)
+        if os.path.exists(backup_dir):
+            if os.path.exists(pkg_dir):
+                util.clean_dir(backup_dir)
+            else:
+                os.rename(backup_dir, pkg_dir)
+
+        try:
+            ctx.ui.info(_("Storing %s") % ctx.const.files_xml, verbose=True)
+            self.package.extract_file_synced(ctx.const.files_xml, staging_dir)
+
+            for pcomar in self.metadata.package.providesComar:
+                fpath = os.path.join(ctx.const.comar_dir, pcomar.script)
+                # comar prefix is added to the pkg_dir while extracting comar
+                # script file. so we'll use pkg_dir as destination.
+                ctx.ui.info(_("Storing %s") % fpath, verbose=True)
+                self.package.extract_file_synced(fpath, staging_dir)
+
+            ctx.ui.info(_("Storing %s") % ctx.const.metadata_xml, verbose=True)
+            self.package.extract_file_synced(ctx.const.metadata_xml, staging_dir)
+
+            # FUCKING ENSURE THAT SHIT IS SYNCED TO DISK
+            util.fsync_dir(staging_dir, recursive=True)
+        except BaseException:
+            util.clean_dir(staging_dir)
+            raise
+
+        # os.rename() cannot replace a non-empty directory, so move any
+        # existing directory aside first and only delete it once the new one
+        # is in place. On a reinstall old_path == pkg_dir and this is the
+        # directory being replaced.
+        if os.path.exists(pkg_dir):
+            os.rename(pkg_dir, backup_dir)
+        try:
+            os.rename(staging_dir, pkg_dir)
+        except BaseException:
+            if os.path.exists(backup_dir) and not os.path.exists(pkg_dir):
+                os.rename(backup_dir, pkg_dir)
+            util.clean_dir(staging_dir)
+            raise
+
+        # WHY THE FUCK DO WE NEED TO DO THIS?
+        util.fsync_dir(os.path.dirname(pkg_dir))
+
+        if self.reinstall() and self.old_path != pkg_dir:
             util.clean_dir(self.old_path)
-
-        ctx.ui.info(_("Storing %s") % ctx.const.files_xml, verbose=True)
-        self.package.extract_file_synced(ctx.const.files_xml, self.package.pkg_dir())
-
-        ctx.ui.info(_("Storing %s") % ctx.const.metadata_xml, verbose=True)
-        self.package.extract_file_synced(ctx.const.metadata_xml, self.package.pkg_dir())
-
-        for pcomar in self.metadata.package.providesComar:
-            fpath = os.path.join(ctx.const.comar_dir, pcomar.script)
-            # comar prefix is added to the pkg_dir while extracting comar
-            # script file. so we'll use pkg_dir as destination.
-            ctx.ui.info(_("Storing %s") % fpath, verbose=True)
-            self.package.extract_file_synced(fpath, self.package.pkg_dir())
+        util.clean_dir(backup_dir)
+        util.fsync_dir(os.path.dirname(pkg_dir))
 
     def update_databases(self):
         "update databases"
