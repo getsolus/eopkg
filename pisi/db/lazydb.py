@@ -60,18 +60,47 @@ class LazyDB(Singleton):
         return "%s.version" % self.__cache_file()
 
     def cache_save(self):
-        if os.access(ctx.config.cache_root_dir(), os.W_OK) and self.cacheable:
-            with open(self.__cache_version_file(), "w") as f:
+        if not (os.access(ctx.config.cache_root_dir(), os.W_OK) and self.cacheable):
+            return
+
+        cache_file = self.__cache_file()
+        version_file = self.__cache_version_file()
+        tmp_cache = cache_file + ctx.const.temporary_suffix
+        tmp_version = version_file + ctx.const.temporary_suffix
+
+        # Write both files through a sibling temp file, fsync it, then rename
+        # over the destination. A crash can then never leave a half-written
+        # pickle that a later run mistakes for a valid cache.
+        #
+        # The cache is committed before the version marker: if the save is
+        # interrupted, the worst case is a stale/absent marker (which forces
+        # a rebuild), never a fresh marker pointing at a stale pickle.
+        try:
+            with open(tmp_cache, "wb") as f:
+                pickle.dump(self._instance, f)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_cache, cache_file)
+            util.fsync_dir(os.path.dirname(cache_file))
+
+            with open(tmp_version, "w") as f:
                 f.write(LazyDB.cache_version)
                 f.flush()
                 os.fsync(f.fileno())
-            pickle.dump(self._instance, open(self.__cache_file(), "wb"))
+            os.replace(tmp_version, version_file)
+            util.fsync_dir(os.path.dirname(version_file))
+        finally:
+            for tmp in (tmp_cache, tmp_version):
+                try:
+                    os.remove(tmp)
+                except FileNotFoundError:
+                    pass
 
     def cache_valid(self):
         try:
-            f = self.__cache_version_file()
-            ver = open(f).read().strip()
-        except IOError:
+            with open(self.__cache_version_file()) as f:
+                ver = f.read().strip()
+        except OSError:
             return False
         return ver == LazyDB.cache_version
 
@@ -93,16 +122,20 @@ class LazyDB(Singleton):
                 # and trivially rebuild it.
                 ctx.ui.debug(_("Discarding unreadable cache %s: %s") % (cache_file, e))
                 if os.access(ctx.config.cache_root_dir(), os.W_OK):
-                    os.unlink(self.__cache_file())
+                    try:
+                        os.unlink(cache_file)
+                    except OSError:
+                        pass
                 return False
         return False
 
     def cache_flush(self):
         for path in [self.__cache_file(), self.__cache_version_file()]:
-            try:
-                os.remove(path)
-            except FileNotFoundError:
-                pass
+            for candidate in (path, path + ctx.const.temporary_suffix):
+                try:
+                    os.remove(candidate)
+                except FileNotFoundError:
+                    pass
 
     def invalidate(self):
         self._delete()
