@@ -353,6 +353,34 @@ def clean_dir(path):
         shutil.rmtree(path)
 
 
+def fsync_dir(path, recursive=False):
+    """Flush a directory entry to stable storage.
+
+    fsync() on a file does not guarantee that the directory entry naming it
+    is durable. Once files have been written, the containing directory needs
+    to be fsynced too, otherwise a crash can leave a committed directory
+    without the files that were supposed to be in it.
+
+    With *recursive* set, subdirectories are flushed before their parent.
+    Missing or unreadable paths are ignored; this is a best-effort durability
+    barrier, not a way to validate a path.
+    """
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    except OSError:
+        return
+
+    try:
+        if recursive:
+            with os.scandir(path) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        fsync_dir(entry.path, recursive=True)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def creation_time(_file):
     """Return the creation time of the given file."""
     if check_file(_file):
