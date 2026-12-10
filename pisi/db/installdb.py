@@ -74,7 +74,16 @@ class InstallDB(lazydb.LazyDB):
             return name, version + "-" + release
 
         installed = {}
+        transient_suffixes = (
+            ctx.const.package_staging_suffix,
+            ctx.const.package_backup_suffix,
+        )
         for dirname in os.listdir(ctx.config.packages_dir()):
+            # Staging/backup directories are part of an in-flight atomic
+            # store_pisi_files(); they are never a valid install.
+            if dirname.endswith(transient_suffixes):
+                continue
+
             # Check these directories are not malformed
             metadata_xml = os.path.join(
                 ctx.config.packages_dir(), dirname, ctx.const.metadata_xml
@@ -86,7 +95,13 @@ class InstallDB(lazydb.LazyDB):
                 )
                 continue
 
-            name, version_release = split_name(dirname)
+            try:
+                name, version_release = split_name(dirname)
+            except ValueError:
+                ctx.ui.debug(
+                    _("Ignoring malformed package directory: %s") % dirname
+                )
+                continue
             # Safety guard: stale pkg dirs left behind by an interrupted
             # or parallelized upgrade must not shadow the newest installed
             # version. The release component increments on every upgrade,
