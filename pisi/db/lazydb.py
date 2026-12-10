@@ -8,6 +8,7 @@ import time
 import pisi
 from pisi import context as ctx
 from pisi import util
+from pisi import translate as _
 
 # lower borks for international locales. What we want is ascii lower.
 ascii_lowercase = "abcdefghijklmnopqrstuvwxyz"
@@ -75,7 +76,8 @@ class LazyDB(Singleton):
         return ver == LazyDB.cache_version
 
     def cache_load(self):
-        if os.path.exists(self.__cache_file()) and self.cache_valid():
+        cache_file = self.__cache_file()
+        if os.path.exists(cache_file) and self.cache_valid():
             try:
                 # Note that cache_version is checked prior to load,
                 # which means that using utf-8 encoding here is not an issue
@@ -83,11 +85,13 @@ class LazyDB(Singleton):
                 # been written with the current version of the codebase;
                 # this is particularly relevant if the pickle cache was
                 # written in py2 w/latin1 encoding.
-                self._instance = pickle.load(
-                    open(self.__cache_file(), "rb"), encoding="utf-8"
-                )
+                with open(cache_file, "rb") as f:
+                    self._instance = pickle.load(f, encoding="utf-8")
                 return True
-            except (pickle.UnpicklingError, EOFError):
+            except Exception as e:  # noqa: BLE001
+                # If loading the pickle cache fails in any way it's safer to discard it
+                # and trivially rebuild it.
+                ctx.ui.debug(_("Discarding unreadable cache %s: %s") % (cache_file, e))
                 if os.access(ctx.config.cache_root_dir(), os.W_OK):
                     os.unlink(self.__cache_file())
                 return False
