@@ -870,6 +870,26 @@ def index(
             )
     pisi.util.ensure_dirs(output_dir)
 
+    if not files_index:
+        try:
+            stale_files_index = any(
+                name.startswith(ctx.const.files_index)
+                for name in os.listdir(output_dir)
+            )
+        except OSError:
+            stale_files_index = False
+
+        if stale_files_index:
+            ctx.ui.warning(
+                _(
+                    "Existing files index data in %s was not regenerated and "
+                    "may be stale. Remote file searches can return outdated "
+                    "results. Regenerate the files index or remove the stale "
+                    "artifacts."
+                )
+                % output_dir
+            )
+
     output = os.path.join(output_dir, ctx.const.index_file)
     files_output = (
         os.path.join(output_dir, ctx.const.files_index)
