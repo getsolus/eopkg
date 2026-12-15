@@ -25,7 +25,7 @@ msgstr ""
 #: pisi/fetcher.py:118
 #, python-format
 msgid "Source file '%s' does not exist"
-msgstr ""
+msgstr "Quelldatei '%s' existiert nicht"
 
 #: pisi/fetcher.py:250
 msgid "URL does not end in a file name"
@@ -34,22 +34,22 @@ msgstr "URL endet nicht mit einem Dateinamen"
 #: pisi/fetcher.py:253
 #, python-format
 msgid "Unable to access destination directory '%s'"
-msgstr ""
+msgstr "Kein Zugriff auf das Zielverzeichnis '%s'"
 
 #: pisi/fetcher.py:258
 #, python-format
 msgid "Unable to access destination file '%s'"
-msgstr ""
+msgstr "Kein Zugriff auf die Zieldatei '%s'"
 
 #: pisi/fetcher.py:275
 #, python-format
 msgid "Error downloading '%s': %s"
-msgstr ""
+msgstr "Fehler beim Download '%s': %s"
 
 #: pisi/fetcher.py:294
 #, python-format
 msgid "Setting %s concurrent download workers"
-msgstr ""
+msgstr "Setze %s gleichzeitig ausgeführte Downloads"
 
 #: pisi/fetcher.py:342
 msgid "One or more errors occurred during fetching"
@@ -58,7 +58,7 @@ msgstr "Beim Abrufen sind ein oder mehrere Fehler aufgetreten"
 #: pisi/fetcher.py:361
 #, python-format
 msgid "Bandwidth usage is limited to %s"
-msgstr ""
+msgstr "Bandbreite ist limitiert auf %s"
 
 #: pisi/dependency.py:19 pisi/replace.py:15 pisi/conflict.py:17
 msgid " version >= "
@@ -399,7 +399,7 @@ msgstr ""
 #: pisi/cli/enablerepo.py:37
 #, python-format
 msgid "Repository '%s' does not exist. Cannot enable."
-msgstr ""
+msgstr "Repository '%s' existiert nicht. Kann nicht aktiviert werden."
 
 #: pisi/cli/listavailable.py:16
 msgid ""
@@ -735,7 +735,7 @@ msgstr ""
 #: pisi/cli/disablerepo.py:38
 #, python-format
 msgid "Repository '%s' does not exist. Cannot disable."
-msgstr ""
+msgstr "Repository '%s' existiert nicht. Kann nicht deaktiviert werden."
 
 #: pisi/cli/build.py:13
 msgid ""
@@ -848,12 +848,15 @@ msgstr ""
 #: pisi/cli/build.py:195 pisi/cli/build.py:209
 msgid "This command is deprecated and will be removed in a future update."
 msgstr ""
+"Dieser Befehl ist veraltet und wird in einem zukünftigen Update entfernt."
 
 #: pisi/cli/build.py:196 pisi/cli/build.py:210
 msgid ""
 "If you are using this command for a Third-Party application, please look for"
 " an alternative method of installation."
 msgstr ""
+"Falls Sie diesen Befehl für eine Drittanbieter-Anwendung verwenden, bitte "
+"nach einer alternativen Installationsmethode suchen."
 
 #: pisi/cli/build.py:198 pisi/cli/delta.py:72
 msgid "Supported package formats:"
@@ -966,7 +969,7 @@ msgstr ""
 "\n"
 "Verwendung: index <directory> ...\n"
 "\n"
-"Dieses Kommando sucht nach eopkg Dateien in einem Verzeichnis, sammelt eopkg\n"
+"Dieser Befehl sucht nach eopkg Dateien in einem Verzeichnis, sammelt eopkg\n"
 "Tags und bündelt die Informationen in einer XML-Datei, welche standardmäßig den\n"
 "Namen 'eopkg-index.xml' erhält. Der Befehl indexiert sowohl Quelldateien, als auch\n"
 "binäre Pakete.\n"
@@ -1159,7 +1162,7 @@ msgstr "Repository %s kann nicht ermittelt werden"
 #: pisi/cli/info.py:154
 #, python-format
 msgid "Unknown sort-by option: %s"
-msgstr ""
+msgstr "Unbekannte Sortieroption: %s"
 
 #: pisi/cli/info.py:176
 msgid "Reverse Dependencies:"
@@ -1381,7 +1384,7 @@ msgstr ""
 #: pisi/cli/addrepo.py:79
 #, python-format
 msgid "%s repository could not be reached. Removing %s from system."
-msgstr ""
+msgstr "%s Repository konnte nicht erreicht werden. Entferne %s vom System."
 
 #: pisi/cli/history.py:19
 msgid "upgrade"
@@ -2771,12 +2774,12 @@ msgstr "Tastaturunterbrechungen werden für Dateioperationen deaktiviert."
 
 #: pisi/operations/install.py:166
 msgid "Updating databases..."
-msgstr ""
+msgstr "Aktualisiere Datenbanken..."
 
 #: pisi/operations/install.py:263
 #, python-format
 msgid "Installing %s first..."
-msgstr ""
+msgstr "Installiere %s zuerst..."
 
 #: pisi/operations/install.py:346 pisi/operations/install.py:468
 msgid ""
@@ -3193,7 +3196,7 @@ msgstr "Die folgenden Pakete werden aktualisiert:"
 #: pisi/operations/upgrade.py:173
 #, python-format
 msgid "Total size of package(s): %.2f %s (cached: %.2f %s)"
-msgstr ""
+msgstr "Insgesamte Größe der Paket(e): %.2f %s (gecached: %.2f %s)"
 
 #: pisi/operations/upgrade.py:209
 msgid "Finished downloading package upgrades."
@@ -3425,7 +3428,7 @@ msgstr "Entferne Cache-Datei %s..."
 
 #: pisi/api.py:607 pisi/api.py:619 pisi/api.py:620
 msgid "Snapshot"
-msgstr ""
+msgstr "Snapshot"
 
 #: pisi/api.py:791
 #, python-format
@@ -3525,7 +3528,7 @@ msgstr "Distribution: %s, Installationszeit: %s\n"
 #: pisi/db/installdb.py:84
 #, python-format
 msgid "Ignoring stale package directory without metadata: %s"
-msgstr ""
+msgstr "Veraltetes Paketverzeichnis ohne Metadaten wird ignoriert: %s"
 
 #: pisi/db/installdb.py:125
 #, python-format
@@ -3539,12 +3542,13 @@ msgstr ""
 #: pisi/db/installdb.py:192
 #, python-format
 msgid "Missing installation metadata for package '%s'"
-msgstr ""
+msgstr "Fehlende Installations-Metadaten für Paket '%s'"
 
 #: pisi/db/installdb.py:198
 #, python-format
 msgid "Failed to read installation metadata for package '%s': %s"
 msgstr ""
+"Installations-Metadaten für Paket '%s': %s konnten nicht gelesen werden"
 
 #: pisi/db/installdb.py:420
 #, python-format
@@ -3651,84 +3655,84 @@ msgstr "Gruppe %s nicht gefunden"
 
 #: pisi/events.py:33
 msgid "Installing"
-msgstr ""
+msgstr "Installiere"
 
 #: pisi/events.py:33
 msgid "Installed"
-msgstr ""
+msgstr "Installiert"
 
 #: pisi/events.py:34
 msgid "Reinstalling"
-msgstr ""
+msgstr "Installiere erneut"
 
 #: pisi/events.py:34
 msgid "Reinstalled"
-msgstr ""
+msgstr "Erneut installiert"
 
 #: pisi/events.py:35
 msgid "Upgrading"
-msgstr ""
+msgstr "Upgraden"
 
 #: pisi/events.py:35
 msgid "Upgraded"
-msgstr ""
+msgstr "Upgegradet"
 
 #: pisi/events.py:36
 msgid "Downgrading"
-msgstr ""
+msgstr "Downgraden"
 
 #: pisi/events.py:36
 msgid "Downgraded"
-msgstr ""
+msgstr "Downgegraded"
 
 #: pisi/events.py:37
 msgid "Removing"
-msgstr ""
+msgstr "Entferne"
 
 #: pisi/events.py:37
 msgid "Removed"
-msgstr ""
+msgstr "Entfernt"
 
 #: pisi/events.py:38
 msgid "Configuring"
-msgstr ""
+msgstr "Konfiguriere"
 
 #: pisi/events.py:38
 msgid "Configured"
-msgstr ""
+msgstr "Konfiguriert"
 
 #: pisi/events.py:39
 msgid "Downloading"
-msgstr ""
+msgstr "Herunterladen"
 
 #: pisi/events.py:39
 msgid "Downloaded"
-msgstr ""
+msgstr "Heruntergeladen"
 
 #: pisi/events.py:41
 msgid "Updated repositories"
-msgstr ""
+msgstr "Aktualisierte Repositories"
 
 #: pisi/events.py:43
 msgid "System config"
-msgstr ""
+msgstr "System Konfiguration"
 
 #: pisi/events.py:43
 msgid "System configured"
-msgstr ""
+msgstr "System konfiguriert"
 
 #: pisi/events.py:44
 msgid "Snapshotting"
-msgstr ""
+msgstr "Mache Snapshot"
 
 #: pisi/events.py:44
 msgid "Snapshotted"
-msgstr ""
+msgstr "Snapshot gemacht"
 
 #: pisi/events.py:45
 msgid "Taking back"
-msgstr ""
+msgstr "Nehme zurück"
 
 #: pisi/events.py:45
 msgid "Taken back"
-msgstr ""
+msgstr "Zurückgenommen"
