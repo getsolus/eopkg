@@ -2411,17 +2411,17 @@ msgstr ""
 #: pisi/pxml/autoxml.py:386
 #, python-brace-format
 msgid "autoxml.check: '{}' errors."
-msgstr "autoxml.check: '{}'-fel."
+msgstr "autoxml.check: '{}' innehåller fel."
 
 #: pisi/pxml/autoxml.py:454 pisi/pxml/autoxml.py:464
 #, python-brace-format
 msgid "autoxml.parse: String '{}' has errors."
-msgstr "autoxml.parse: Strängen '{}' har fel."
+msgstr "autoxml.parse: Strängen '{}' innehåller fel."
 
 #: pisi/pxml/autoxml.py:493 pisi/pxml/autoxml.py:503
 #, python-brace-format
 msgid "autoxml.read: File '{}' has errors."
-msgstr "autoxml.read: Filen '{}' har fel."
+msgstr "autoxml.read: Filen '{}' innehåller fel."
 
 #: pisi/pxml/autoxml.py:518
 msgid "autoxml.write: object validation has failed."
@@ -2430,7 +2430,7 @@ msgstr "autoxml.write: objektvalideringen misslyckades."
 #: pisi/pxml/autoxml.py:527
 #, python-brace-format
 msgid "autoxml.write: File encoding '{}' has errors."
-msgstr "autoxml.write: Filkodningen '{}' har fel."
+msgstr "autoxml.write: Filkodningen '{}' innehåller fel."
 
 #: pisi/pxml/autoxml.py:586
 #, python-brace-format
@@ -2444,7 +2444,7 @@ msgstr "Den obligatoriska variabeln {} saknas."
 
 #: pisi/pxml/autoxml.py:731
 msgid "Type mismatch: read text cannot be decoded."
-msgstr "Typen matchar inte: läst text kan inte avkodas."
+msgstr "Typfel: den lästa texten kan inte avkodas."
 
 #: pisi/pxml/autoxml.py:739 pisi/pxml/autoxml.py:749
 #, python-brace-format
@@ -2454,7 +2454,7 @@ msgstr "Den obligatoriska tokenen {} saknas."
 #: pisi/pxml/autoxml.py:757
 #, python-brace-format
 msgid "Type mismatch. Expected {0}, got {1}"
-msgstr "Typen matchar inte. Förväntade {0}, fick {1}"
+msgstr "Typfel: förväntade {0}, fick {1}."
 
 #: pisi/pxml/autoxml.py:791 pisi/pxml/autoxml.py:923
 msgid "Type mismatch: DOM cannot be decoded."
@@ -2468,7 +2468,7 @@ msgstr "Ett obligatoriskt argument saknas."
 #. note: we can receive an error if obj has no content
 #: pisi/pxml/autoxml.py:808 pisi/pxml/autoxml.py:938
 msgid "Object cannot be encoded."
-msgstr "Objekt kan inte kodas."
+msgstr "Objektet kan inte kodas."
 
 #: pisi/pxml/autoxml.py:822 pisi/pxml/autoxml.py:952
 msgid "Object cannot be formatted."
@@ -2476,7 +2476,7 @@ msgstr "Objektet kan inte formateras."
 
 #: pisi/pxml/autoxml.py:838
 msgid "List type must contain only one element."
-msgstr "Listtyp får endast innehålla ett element."
+msgstr "Listtypen måste innehålla exakt ett element."
 
 #: pisi/pxml/autoxml.py:854 pisi/pxml/autoxml.py:878
 #, python-brace-format
@@ -2499,7 +2499,7 @@ msgstr "usysconf är inte installerat. Uppgradera först!"
 
 #: pisi/context.py:73
 msgid "Failed to configure system"
-msgstr "Det gick inte att konfigurera systemet"
+msgstr "Det gick inte att konfigurera systemet."
 
 #: pisi/configfile.py:136
 #, python-format
@@ -2532,7 +2532,7 @@ msgstr "Inkluderar katalogen '%s'"
 
 #: pisi/util.py:536
 msgid "You don't have necessary read permissions"
-msgstr "Du saknar nödvändig läsbehörighet"
+msgstr "Du saknar nödvändig läsbehörighet."
 
 #. File not found, skip
 #: pisi/util.py:540
@@ -2584,12 +2584,12 @@ msgstr "chrpath-kommandot misslyckades för filen '%s'!"
 #: pisi/util.py:641
 #, python-format
 msgid "objcopy (keep-debug) command failed for file '%s'!"
-msgstr "objcopy (keep-debug) kommandot misslyckades för filen '%s'!"
+msgstr "Kommandot objcopy (keep-debug) misslyckades för filen '%s'!"
 
 #: pisi/util.py:650
 #, python-format
 msgid "objcopy (add-debuglink) command failed for file '%s'!"
-msgstr "objcopy (add-debuglink) kommandot misslyckades för filen '%s'!"
+msgstr "Kommandot objcopy (add-debuglink) misslyckades för filen '%s'!"
 
 #: pisi/util.py:753
 #, python-format
@@ -2664,7 +2664,7 @@ msgstr "Lägger till paket i indexet: %s"
 #: pisi/index.py:189
 #, python-format
 msgid "Package %s: metadata corrupt, skipping..."
-msgstr "Paket %s: metadata korrupt, hoppar över..."
+msgstr "Paket %s: metadata är skadade. Hoppar över paketet …"
 
 #: pisi/index.py:243
 msgid "Adding groups.xml to index"
@@ -2705,12 +2705,13 @@ msgstr "Konfigurerar paketet %s."
 #: pisi/comariface.py:108
 msgid "COMAR package updated. From now on, using new COMAR daemon."
 msgstr ""
-"COMAR-paketet uppdaterat. Från och med nu, använder den nya COMAR-demonen."
+"COMAR-paketet har uppdaterats. Från och med nu används den nya COMAR-"
+"demonen."
 
 #: pisi/comariface.py:115
 #, python-format
 msgid "Registering %s comar script"
-msgstr "Registrerar comar-skriptet %s"
+msgstr "Registrerar COMAR-skriptet %s."
 
 #: pisi/comariface.py:124 pisi/comariface.py:129 pisi/comariface.py:141
 #: pisi/comariface.py:157 pisi/comariface.py:175 pisi/comariface.py:187
@@ -2730,11 +2731,11 @@ msgstr "Kör paketets efterinstallationsskript"
 #: pisi/comariface.py:163
 #, python-format
 msgid "Running pre removal operations for %s"
-msgstr "Kör förberedande åtgärder före borttagning av %s"
+msgstr "Kör förberedande åtgärder inför borttagning av %s."
 
 #: pisi/comariface.py:169
 msgid "Running package's pre remove script"
-msgstr "Kör paketets preremove-skript"
+msgstr "Kör paketets skript före borttagning."
 
 #: pisi/comariface.py:177
 msgid "Calling pre remove handlers"
@@ -2743,7 +2744,7 @@ msgstr "Anropar hanterarna före borttagning"
 #: pisi/comariface.py:193
 #, python-format
 msgid "Running post removal operations for %s"
-msgstr "Kör avslutande åtgärder efter borttagning av %s"
+msgstr "Kör åtgärder efter borttagning av %s."
 
 #: pisi/comariface.py:201
 msgid "Running package's postremove script"
@@ -2784,7 +2785,7 @@ msgstr "Inga paket att installera."
 
 #: pisi/operations/install.py:369 pisi/operations/upgrade.py:162
 msgid "The following packages will be downloaded:"
-msgstr "Följande paket kommer att laddas ner:"
+msgstr "Följande paket kommer att hämtas:"
 
 #: pisi/operations/install.py:371
 msgid "The following packages will be installed:"
@@ -2812,7 +2813,7 @@ msgstr "Hämtningsfel: Paketet %s stämmer inte överens med paketet i förråde
 
 #: pisi/operations/install.py:412
 msgid "Finished downloading packages."
-msgstr "Har laddat ner paketen."
+msgstr "Pakethämtningen är klar."
 
 #: pisi/operations/install.py:449
 msgid "Mixing file names and package names not supported yet."
@@ -2821,7 +2822,7 @@ msgstr "Blandning av filnamn och paketnamn stöds inte ännu."
 #: pisi/operations/install.py:533
 #, python-format
 msgid "Package %s is not compatible with your distribution release %s %s."
-msgstr "Paketet %s är inte kompatibelt med din distributionsversion %s %s."
+msgstr "Paketet %s är inte kompatibelt med utgåvan %s %s av din distribution."
 
 #: pisi/operations/install.py:543
 #, python-format
@@ -2836,7 +2837,7 @@ msgstr "Externa beroenden är inte uppfyllda: %s"
 #: pisi/operations/install.py:576
 msgid ""
 "The following packages will be installed in order to satisfy dependencies:"
-msgstr "Följande paket kommer att installeras för att uppfylla beroenden:"
+msgstr "Följande paket installeras för att uppfylla beroendena:"
 
 #: pisi/operations/install.py:582
 msgid "External dependencies not satisfied"
@@ -2849,7 +2850,7 @@ msgstr "Installationsordning: "
 #: pisi/operations/install.py:701
 #, python-format
 msgid "topological_sort() order: %s"
-msgstr "topological_sort() ordning: %s"
+msgstr "Ordning från topological_sort(): %s"
 
 #: pisi/operations/install.py:704
 #, python-format
@@ -2882,11 +2883,11 @@ msgstr ""
 
 #: pisi/operations/helper.py:44
 msgid "Remove the following conflicting packages?"
-msgstr "Ta bort följande motstridiga paket?"
+msgstr "Ta bort följande paket i konflikt?"
 
 #: pisi/operations/helper.py:45
 msgid "Conflicting packages should be removed to continue"
-msgstr "Motstridiga paket bör tas bort för att fortsätta"
+msgstr "Paket i konflikt måste tas bort för att fortsätta."
 
 #: pisi/operations/helper.py:161 pisi/operations/helper.py:167
 #: pisi/db/itembyrepo.py:41
@@ -2915,7 +2916,7 @@ msgstr "ccache upptäcktes..."
 
 #: pisi/operations/build.py:382
 msgid "IceCream detected. Make sure your daemon is up and running..."
-msgstr "IceCream upptäckt. Se till att din demon är igång..."
+msgstr "IceCream upptäcktes. Se till att bakgrundsprocessen körs …"
 
 #: pisi/operations/build.py:415
 #, python-format
@@ -2927,16 +2928,16 @@ msgid ""
 "Cannot find component.xml in remote directory, Source is now part of unknown"
 " component"
 msgstr ""
-"Kan inte hitta component.xml i fjärrkatalogen, Source är nu en del av okänd "
-"komponent"
+"Filen component.xml hittades inte i fjärrkatalogen. Källpaketet ingår nu i "
+"en okänd komponent."
 
 #: pisi/operations/build.py:549
 msgid ""
 "Cannot find component.xml in upper directory, Source is now part of unknown "
 "component"
 msgstr ""
-"Kan inte hitta component.xml i övre katalogen, Source är nu en del av okänd "
-"komponent"
+"Filen component.xml hittades inte i den överordnade katalogen. Källpaketet "
+"ingår nu i en okänd komponent."
 
 #: pisi/operations/build.py:565
 msgid "Unpacking archive(s)..."
@@ -2967,12 +2968,12 @@ msgstr "Installerar..."
 #: pisi/operations/build.py:660
 #, python-format
 msgid "Unable to read Actions Script (%s): %s"
-msgstr "Det går inte att läsa Actions Script (%s): %s"
+msgstr "Det gick inte att läsa åtgärdsskriptet (%s): %s"
 
 #: pisi/operations/build.py:662
 #, python-format
 msgid "SyntaxError in Actions Script (%s): %s"
-msgstr "SyntaxError i Actions Script (%s): %s"
+msgstr "Syntaxfel i åtgärdsskriptet (%s): %s"
 
 #: pisi/operations/build.py:691
 #, python-format
@@ -2982,7 +2983,7 @@ msgstr "Kan inte läsa COMAR-skript (%s): %s"
 #: pisi/operations/build.py:693
 #, python-format
 msgid "SyntaxError in COMAR file (%s): %s"
-msgstr "SyntaxError i COMAR-filen (%s): %s"
+msgstr "Syntaxfel i COMAR-filen (%s): %s"
 
 #: pisi/operations/build.py:734
 #, python-format
@@ -3004,7 +3005,7 @@ msgstr "Överträdelser av sandlådans regler!"
 #: pisi/operations/build.py:797
 #, python-format
 msgid "unable to call function from actions: %s"
-msgstr "kan inte anropa funktionen från actions: %s"
+msgstr "Det går inte att anropa funktionen från åtgärdsskriptet: %s"
 
 #: pisi/operations/build.py:811
 #, python-format
@@ -3019,11 +3020,12 @@ msgstr "Källpaketet '%s' definierar flera 'Path'-taggar för %s"
 #: pisi/operations/build.py:855
 msgid ""
 "Safety switch: following extra packages in system.devel will be installed: "
-msgstr "Säkerhetslås: följande paket i system.devel kommer att installeras: "
+msgstr ""
+"Säkerhetsspärr: följande extra paket i system.devel kommer att installeras: "
 
 #: pisi/operations/build.py:863
 msgid "Safety switch: the component system.devel cannot be found"
-msgstr "Säkerhetslås: kan inte hitta komponenten system.devel"
+msgstr "Säkerhetsspärr: komponenten system.devel hittades inte."
 
 #: pisi/operations/build.py:876
 msgid "Unsatisfied Build Dependencies:"
@@ -3031,7 +3033,7 @@ msgstr "Byggberoenden som inte är uppfyllda:"
 
 #: pisi/operations/build.py:883
 msgid "Cannot build package due to unsatisfied build dependencies"
-msgstr "Paketet kan inte byggas eftersom byggberoenden saknas"
+msgstr "Paketet kan inte byggas eftersom byggberoendena inte är uppfyllda."
 
 #: pisi/operations/build.py:890
 #, python-format
@@ -3040,7 +3042,7 @@ msgstr "Byggberoende %s kan inte uppfyllas"
 
 #: pisi/operations/build.py:893
 msgid "Do you want to install the unsatisfied build dependencies"
-msgstr "Vill du installera de byggberoenden som inte är uppfyllda"
+msgstr "Vill du installera de byggberoenden som inte är uppfyllda?"
 
 #: pisi/operations/build.py:895
 msgid "Installing build dependencies."
@@ -3070,8 +3072,8 @@ msgid ""
 "pkg-config not found but package provides .pc files - skipping export of "
 "pkgconfig information"
 msgstr ""
-"pkg-config hittades inte men paketet tillhandahåller .pc-filer - hoppar över"
-" export av pkgconfig-information"
+"pkg-config hittades inte, men paketet tillhandahåller .pc-filer. Export av "
+"pkg-config-information hoppas över."
 
 #: pisi/operations/build.py:1131
 #, python-format
@@ -3081,7 +3083,9 @@ msgstr "Det gick inte att hämta versionen av pkgconfig-modulen för %s"
 #: pisi/operations/build.py:1139
 #, python-format
 msgid "Adding %s to provided pkgconfig32 list"
-msgstr "Lägger till %s till den tillhandahållna pkgconfig32-listan"
+msgstr ""
+"Lägger till %s i listan över pkgconfig32-moduler som paketet "
+"tillhandahåller."
 
 #: pisi/operations/build.py:1144
 #, python-format
@@ -3121,24 +3125,24 @@ msgstr "Bygger paketet: %s"
 #: pisi/operations/build.py:1641 pisi/operations/delta.py:73
 #, python-format
 msgid "Creating %s..."
-msgstr "Skapar %s... "
+msgstr "Skapar %s …"
 
 #: pisi/operations/build.py:1688
 msgid "Cleaning build directory..."
-msgstr "Rensar byggkatalog..."
+msgstr "Rensar byggkatalogen …"
 
 #: pisi/operations/build.py:1691
 msgid "Keeping build directory"
-msgstr "Behåller byggkatalog"
+msgstr "Behåller byggkatalogen."
 
 #: pisi/operations/build.py:1774
 msgid "Action script error caught."
-msgstr "Ett fel i åtgärdsskriptet fångades upp."
+msgstr "Fel i åtgärdsskriptet fångades upp."
 
 #: pisi/operations/build.py:1779
 #, python-format
 msgid "*** %d error(s), %d warning(s)"
-msgstr "*** %d fel, %d varning(ar)"
+msgstr "*** Fel: %d; varningar: %d"
 
 #: pisi/operations/build.py:1866
 #, python-format
@@ -3150,8 +3154,8 @@ msgid ""
 "You must restart your system for the updates in the following package(s) to "
 "take effect:"
 msgstr ""
-"Du måste starta om ditt system för att uppdateringen av följande paket skall"
-" träda i kraft:"
+"Du måste starta om systemet för att ändringarna i följande paket ska börja "
+"gälla:"
 
 #: pisi/operations/upgrade.py:65
 msgid "Warning: package *name* ends with '.pisi'"
@@ -3165,7 +3169,7 @@ msgstr "Paketet %s är inte installerat."
 #: pisi/operations/upgrade.py:72
 #, python-format
 msgid "Package %s is not available in repositories."
-msgstr "Paketet %s är inte tillgängligt i förråd."
+msgstr "Paketet %s är inte tillgängligt i förråden."
 
 #: pisi/operations/upgrade.py:97
 #, python-format
@@ -3179,11 +3183,11 @@ msgstr "Följande paket kommer att uppdateras:"
 #: pisi/operations/upgrade.py:173
 #, python-format
 msgid "Total size of package(s): %.2f %s (cached: %.2f %s)"
-msgstr "Paketens totala storlek: %.2f %s (cachat: %.2f %s)"
+msgstr "Paketens totala storlek: %.2f %s (i cache: %.2f %s)"
 
 #: pisi/operations/upgrade.py:209
 msgid "Finished downloading package upgrades."
-msgstr "Har laddat ner paketuppgraderingar."
+msgstr "Hämtningen av paketuppgraderingarna är klar."
 
 #: pisi/operations/upgrade.py:295
 #, python-format
@@ -3192,7 +3196,7 @@ msgstr "Beroendet %s för %s är inte uppfyllt"
 
 #: pisi/operations/upgrade.py:297
 msgid "Upgrade is not possible."
-msgstr "Uppdatering ej möjlig."
+msgstr "Det går inte att uppgradera."
 
 #: pisi/operations/upgrade.py:403
 msgid "Safety switch forces the installation of following packages:"
@@ -3215,7 +3219,7 @@ msgstr "installationer och uppgraderingar (deterministisk ordning): %s"
 #: pisi/operations/upgrade.py:461 pisi/operations/remove.py:60
 #: pisi/operations/remove.py:96
 msgid "Safety switch: The component system.base cannot be found."
-msgstr "Säkerhetsspärr: Kan inte hitta komponenten system.base"
+msgstr "Säkerhetsspärr: komponenten system.base hittades inte."
 
 #: pisi/operations/history.py:78
 #, python-format
@@ -3270,8 +3274,7 @@ msgid ""
 "The following list of packages will be removed\n"
 "in the respective order to satisfy dependencies:\n"
 msgstr ""
-"Följande paket kommer att installeras i respektive ordning för att uppfylla "
-"beroenden:\n"
+"Följande paket tas bort i angiven ordning för att uppfylla beroendena:\n"
 
 #: pisi/operations/remove.py:124
 msgid "Package removal declined"
@@ -3298,7 +3301,7 @@ msgstr "Det ersatta paketet finns kvar"
 #, python-format
 msgid ""
 "The file '%s' belongs to a different package other than '%s'. Skipping it..."
-msgstr "Filen '%s' tillhör ett annat paket än '%s'. Hoppa över det..."
+msgstr "Filen '%s' tillhör ett annat paket än '%s'. Hoppar över den …"
 
 #: pisi/operations/delta.py:53
 #, python-format
@@ -3306,7 +3309,7 @@ msgid ""
 "Package '%s' has the same release number with the new package. Skipping "
 "it..."
 msgstr ""
-"Paketet '%s' har samma releasenummer som det nya paketet. Hoppa över det..."
+"Paketet '%s' har samma utgåvenummer som det nya paketet. Hoppar över det …"
 
 #: pisi/operations/delta.py:85
 #, python-format
@@ -3345,7 +3348,7 @@ msgstr "%s %s tas bort."
 #: pisi/history.py:98
 #, python-format
 msgid "%s %s is installed."
-msgstr "%s %s är installerad."
+msgstr "%s %s har installerats."
 
 #: pisi/history.py:100
 #, python-format
@@ -3369,7 +3372,7 @@ msgstr "Ignorerar okänd fil i arkivet: %s"
 #: pisi/archive.py:255
 #, python-format
 msgid "Skipping merged file %s"
-msgstr "Hoppa över sammanslagen fil %s"
+msgstr "Hoppar över den sammanslagna filen %s."
 
 #: pisi/archive.py:492
 #, python-format
@@ -3383,7 +3386,7 @@ msgstr "En annan instans av eopkg körs. Endast en instans är tillåten."
 #: pisi/api.py:578
 #, python-format
 msgid "Cleaning package cache %s..."
-msgstr "Rensar paketcachen %s..."
+msgstr "Rensar paketcachen %s …"
 
 #: pisi/api.py:580
 #, python-format
@@ -3459,7 +3462,7 @@ msgstr "Uppdaterar databasen ändå enligt begäran"
 
 #: pisi/api.py:926
 msgid "Package database updated."
-msgstr "Paketdatabas uppdaterad."
+msgstr "Paketdatabasen har uppdaterats."
 
 #: pisi/api.py:928
 #, python-format
@@ -3530,7 +3533,7 @@ msgstr "Paketet %s är inte installerat"
 #: pisi/db/componentdb.py:88
 #, python-format
 msgid "Component %s not found"
-msgstr "Komponent %s hittades inte"
+msgstr "Komponenten %s hittades inte."
 
 #: pisi/db/repodb.py:188
 #, python-format
@@ -3551,8 +3554,8 @@ msgid ""
 "Repository '%s' is not compatible with your distribution. Repository is "
 "disabled."
 msgstr ""
-"Förvaret '%s' är inte kompatibelt med din distribution. Lagret är "
-"inaktiverat."
+"Förrådet '%s' är inte kompatibelt med din distribution. Förrådet "
+"inaktiveras."
 
 #. . FilesDB is a proper name and should not be translated
 #: pisi/db/filesdb.py:154
@@ -3562,22 +3565,22 @@ msgstr "Felaktig eller saknad FilesDB-version."
 #. . FilesDB is a proper name and should not be translated
 #: pisi/db/filesdb.py:177
 msgid "FilesDB is invalid and cannot be rebuilt (no write access)."
-msgstr "FilesDB är ogiltig och kan inte byggas om (saknar skrivrättigheter)."
+msgstr "FilesDB är ogiltig och kan inte byggas om (skrivbehörighet saknas)."
 
 #: pisi/db/filesdb.py:179
 msgid "Falling back to slow and inaccurate XML search..."
-msgstr "Övergår till långsam och oprecis XML-sökning..."
+msgstr "Övergår till långsam och oprecis XML-sökning …"
 
 #. . FilesDB is a proper name and should not be translated
 #: pisi/db/filesdb.py:186
 msgid "Rebuilding the FilesDB..."
-msgstr "Återskapar FilesDB..."
+msgstr "Bygger om FilesDB …"
 
 #. . FilesDB is a proper name and should not be translated
 #: pisi/db/filesdb.py:199
 #, python-format
 msgid "FilesDB rebuild failed: %s"
-msgstr "Det gick inte att bygga om FilesDB: %s"
+msgstr "Det gick inte att bygga om FilesDB: %s."
 
 #: pisi/db/filesdb.py:215
 #, python-format
@@ -3603,10 +3606,10 @@ msgid_plural ""
 "%(num)d packages added in total."
 msgstr[0] ""
 "\n"
-"%(num)d paket tillagt totalt."
+"Totalt har %(num)d paket lagts till."
 msgstr[1] ""
 "\n"
-"%(num)d paket tillagda totalt."
+"Totalt har %(num)d paket lagts till."
 
 #: pisi/db/packagedb.py:132
 #, python-format
@@ -3616,12 +3619,12 @@ msgstr "Förrådet %s hittades inte."
 #: pisi/db/packagedb.py:221 pisi/db/packagedb.py:227
 #, python-format
 msgid "Package %s not found."
-msgstr "Paket %s hittades inte."
+msgstr "Paketet %s hittades inte."
 
 #: pisi/db/groupdb.py:52 pisi/db/groupdb.py:61
 #, python-format
 msgid "Group %s not found"
-msgstr "Grupp %s hittades inte"
+msgstr "Gruppen %s hittades inte."
 
 #: pisi/events.py:33
 msgid "Installing"
