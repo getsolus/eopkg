@@ -87,11 +87,11 @@ msgstr " utgåva "
 
 #: pisi/scripts/eopkg.py:34
 msgid "Keyboard Interrupt: Exiting..."
-msgstr "Tangentbordsavbrott: Avslutar..."
+msgstr "Avbrott via tangentbord: Avslutar …"
 
 #: pisi/scripts/eopkg.py:37
 msgid "Program terminated."
-msgstr "Programmet avbröts."
+msgstr "Programmet avslutades."
 
 #: pisi/scripts/eopkg.py:43
 msgid ""
@@ -113,11 +113,11 @@ msgstr ""
 
 #: pisi/scripts/eopkg.py:63
 msgid "System error. Program terminated."
-msgstr "Systemfel. Programmet avbröts."
+msgstr "Systemfel. Programmet avslutades."
 
 #: pisi/scripts/eopkg.py:68
 msgid "Please use 'eopkg help' for general help."
-msgstr "Vänligen använd 'eopkg help' för allmän hjälp."
+msgstr "Använd eopkg help för allmän hjälp."
 
 #: pisi/scripts/eopkg.py:71
 msgid ""
@@ -134,7 +134,7 @@ msgstr "Använd --debug för att se en bakåtspårning."
 #: pisi/metadata.py:64
 #, python-format
 msgid "Distribution: %s, Dist. Release: %s\n"
-msgstr "Distribution: %s, Utgåva: %s\n"
+msgstr "Distribution: %s, utgåva: %s\n"
 
 #: pisi/metadata.py:68
 #, python-format
@@ -158,7 +158,7 @@ msgstr ""
 "\n"
 "Användning: remove-repo <repo1> <repo2> ... <repon>\n"
 "\n"
-"Ta bort all förvarsinformation från systemet.\n"
+"Ta bort all förrådsinformation från systemet.\n"
 
 #: pisi/cli/removeorphans.py:13
 msgid ""
@@ -605,7 +605,7 @@ msgstr "Ändra systemroten för eopkg-kommandon"
 
 #: pisi/cli/command.py:102
 msgid "Assume yes in all yes/no queries"
-msgstr "Anta ja på alla ja/nej -frågor"
+msgstr "Svara ja på alla ja/nej-frågor"
 
 #: pisi/cli/command.py:117
 msgid "Keep bandwidth usage under specified KB's"
@@ -622,11 +622,11 @@ msgstr "Ange maximalt antal samtidiga hämtningsarbetare"
 
 #: pisi/cli/command.py:141
 msgid "Detailed output"
-msgstr "Detaljerad utmatning"
+msgstr "Detaljerade utdata"
 
 #: pisi/cli/command.py:148
 msgid "Show debugging information"
-msgstr "Visa debug-information"
+msgstr "Visa felsökningsinformation"
 
 #: pisi/cli/command.py:155
 msgid "Suppresses all coloring of eopkg's output"
@@ -810,8 +810,8 @@ msgid ""
 "Break build after unpacking the source archive, checking sha1sum and "
 "applying patches"
 msgstr ""
-"Avbryt bygget efter uppackning av källarkivet, kontroll av sha1sum och "
-"tillämpning av korrigeringar"
+"Avbryt bygget efter att källarkivet har packats upp, SHA-1-kontrollsumman "
+"har kontrollerats och korrigeringarna har tillämpats."
 
 #: pisi/cli/build.py:147
 msgid "Break build after running configure step"
@@ -919,21 +919,21 @@ msgid ""
 "<repo>: Name of repository to adjust priority\n"
 "<priority>: Set the repository's priority at given position (0 is first)\n"
 msgstr ""
-"Ställ in ett förvars prioritet\n"
+"Ställ in prioriteten för ett förråd\n"
 "\n"
 "Användning: repo-priority <repo> <priority>\n"
 "\n"
-"<repo>: Namn på arkivet för att justera prioritet\n"
-"<priority>: Ställ in förvarets prioritet vid given position (0 är först)\n"
+"<repo>: Namn på förrådet vars prioritet ska ändras\n"
+"<priority>: Anger förrådets plats i prioritetsordningen (0 är först)\n"
 
 #: pisi/cli/repopriority.py:40
 msgid "Priority needs to be a number"
-msgstr "Prioritet behöver vara ett nummer"
+msgstr "Prioriteten måste vara ett tal."
 
 #: pisi/cli/repopriority.py:44
 #, python-format
 msgid "Unable to locate repository file, expected: %s"
-msgstr "Det gick inte att hitta förvarsfilen, förväntat: %s"
+msgstr "Det gick inte att hitta förrådsfilen. Förväntad sökväg: %s"
 
 #: pisi/cli/repopriority.py:58
 #, python-format
@@ -963,17 +963,16 @@ msgid ""
 "If you give multiple directories, the command still works, but puts\n"
 "everything in a single index file.\n"
 msgstr ""
-"Indexera eopkg-filer i en given katalog\n"
+"Indexera eopkg-filer i en katalog\n"
 "\n"
 "Användning: index <directory> ...\n"
 "\n"
-"Detta kommando söker efter alla eopkg-filer i en katalog, samlar in eopkg\n"
-"taggar från dem och samlar informationen i en utgående XML-fil,\n"
-"som standard heter \"eopkg-index.xml\". I synnerhet indexerar den båda\n"
-"källkod och binära paket.\n"
+"Kommandot söker igenom alla eopkg-filer i katalogen, samlar in deras taggar\n"
+"och lagrar informationen i en XML-fil som som standard heter\n"
+"'eopkg-index.xml'. Det indexerar både källpaket och binärpaket.\n"
 "\n"
-"Om du ger flera kataloger fungerar kommandot fortfarande, men sätter\n"
-"allt i en enda indexfil.\n"
+"Om du anger flera kataloger fungerar kommandot ändå, men all information\n"
+"samlas i en enda indexfil.\n"
 
 #: pisi/cli/index.py:35
 msgid "index options"
@@ -1075,7 +1074,7 @@ msgstr "Endast säkerhetsrelaterade paketuppgraderingar"
 
 #: pisi/cli/upgrade.py:54
 msgid "Do not update repositories"
-msgstr "Uppdatera inte förråd"
+msgstr "Uppdatera inte förråden."
 
 #: pisi/cli/upgrade.py:73
 msgid "Upgrade component's and recursive components' packages"
@@ -1103,7 +1102,7 @@ msgstr ""
 
 #: pisi/cli/upgrade.py:123 pisi/events.py:41
 msgid "Updating repositories"
-msgstr "Uppdaterar förråd"
+msgstr "Uppdaterar förråden."
 
 #: pisi/cli/upgrade.py:127
 msgid "Will not update repositories"
@@ -1329,7 +1328,7 @@ msgstr ""
 
 #: pisi/cli/listpending.py:31
 msgid "There are no packages waiting to be configured"
-msgstr "Det är inga paket som väntar på att konfigureras"
+msgstr "Inga paket väntar på att konfigureras."
 
 #: pisi/cli/addrepo.py:14
 msgid ""
@@ -1361,7 +1360,8 @@ msgstr "Ignorera kontrollen av förrådets distribution"
 
 #: pisi/cli/addrepo.py:44
 msgid "Does not fetch repository index and does not check distribution match"
-msgstr "Hämtar inte förvarsindex och kontrollerar inte distributionsmatchning"
+msgstr ""
+"Hämtar inte förrådsindexet och kontrollerar inte om distributionen stämmer"
 
 #: pisi/cli/addrepo.py:52
 msgid "Add repository at given position (0 is first)"
@@ -1552,7 +1552,7 @@ msgstr "Visa installerade paket i den angivna komponenten"
 
 #: pisi/cli/listinstalled.py:71 pisi/cli/listupgrades.py:52
 msgid "Show detailed install info"
-msgstr "Visa detaljerad install-information"
+msgstr "Visa detaljerad installationsinformation."
 
 #. TRANSLATORS: --explicit and --automatic are command line options and should
 #. not be translated.
@@ -1563,7 +1563,8 @@ msgstr "Du kan inte ange både --explicit och --automatic"
 #: pisi/cli/listinstalled.py:108 pisi/cli/listupgrades.py:87
 msgid ""
 "Package Name          |St|        Version|  Rel.|  Distro|             Date"
-msgstr "Paketnamn |St|Version|Utg.|Distro| Datum"
+msgstr ""
+"Paketnamn          |St|        Version|  Utg.|  Distr.|             Datum"
 
 #: pisi/cli/listinstalled.py:156
 msgid "Orphaned package"
@@ -1633,9 +1634,9 @@ msgstr ""
 "Användning: delta oldpackage1 oldpackage2 ...  newpackage\n"
 "        delta -t newpackage oldpackage1 oldpackage2 ...\n"
 "\n"
-"Delta-kommandot hittar de ändrade filerna mellan de givna\n"
-"paket genom att jämföra sha1summen av filer och skapar\n"
-"ett deltapaket med de ändrade filerna.\n"
+"Kommandot delta hittar ändrade filer mellan de angivna paketen genom att\n"
+"jämföra filernas SHA-1-kontrollsummor och skapa ett deltapaket med de\n"
+"ändrade filerna.\n"
 
 #: pisi/cli/delta.py:33
 msgid "delta options"
@@ -1736,12 +1737,12 @@ msgstr "%s-%s är inte ett giltigt eopkg versionsformat"
 #: pisi/atomicoperations.py:119
 #, python-format
 msgid "%s package cannot be installed unless the dependencies are satisfied"
-msgstr "%s paketet kan inte installeras om inte beroendena är uppfylda "
+msgstr "%s-paketet kan inte installeras förrän beroendena är uppfyllda."
 
 #: pisi/atomicoperations.py:158
 #, python-format
 msgid "/%s from %s gets replaced by %s package\n"
-msgstr "/%s från %s ersätts av %s paketet\n"
+msgstr "/%s från %s ersätts av paketet %s\n"
 
 #: pisi/atomicoperations.py:162 pisi/atomicoperations.py:167
 #, python-format
@@ -1754,7 +1755,7 @@ msgid ""
 "File conflicts:\n"
 "%s"
 msgstr ""
-"Filkonflikt:\n"
+"Filkonflikter:\n"
 "%s"
 
 #: pisi/atomicoperations.py:188
@@ -1763,11 +1764,11 @@ msgstr "Installera om samma distributionsversion av paketet?"
 
 #: pisi/atomicoperations.py:190
 msgid "Package re-install declined"
-msgstr "Paketets ominstallation nekades"
+msgstr "Ominstallationen av paketet avböjdes."
 
 #: pisi/atomicoperations.py:203
 msgid "Downgrade to old distribution release?"
-msgstr "Nedgradera till äldre distributionsutgåva?"
+msgstr "Nedgradera till en äldre distributionsutgåva?"
 
 #: pisi/atomicoperations.py:207
 msgid "Package downgrade declined"
@@ -1793,12 +1794,13 @@ msgstr "Lagrar %s"
 #, python-format
 msgid "File list could not be read for package %s, continuing removal."
 msgstr ""
-"Fillistan för paketet %s kunde inte läsas, fortsätter med borttagning."
+"Det gick inte att läsa fillistan för paketet %s. Fortsätter med "
+"borttagningen."
 
 #: pisi/atomicoperations.py:574
 #, python-format
 msgid "Not removing conflicted file : %s"
-msgstr "Tar inte bort fil i konflikt: %s"
+msgstr "Tar inte bort filen som orsakar konflikten: %s."
 
 #: pisi/atomicoperations.py:599
 #, python-format
@@ -1854,7 +1856,7 @@ msgstr "Kopierar %s till överföringskatalogen"
 #: pisi/file.py:156
 #, python-format
 msgid "File '%s' not found."
-msgstr "Filen '%s' finns inte."
+msgstr "Filen %s hittades inte."
 
 #: pisi/file.py:179
 #, python-format
@@ -1888,20 +1890,20 @@ msgstr "Konfigureringen misslyckades."
 #: pisi/actionsapi/scons.py:32 pisi/actionsapi/cmaketools.py:89
 #: pisi/actionsapi/waftools.py:74 pisi/actionsapi/autotools.py:135
 msgid "Make failed."
-msgstr "Make misslyckades."
+msgstr "Make-kommandot misslyckades."
 
 #: pisi/actionsapi/perlmodules.py:65
 msgid "perl build failed."
-msgstr "perl-bygge misslyckades."
+msgstr "Det gick inte att bygga Perl-paketet."
 
 #: pisi/actionsapi/perlmodules.py:75
 msgid "perl install failed."
-msgstr "perl-installation misslyckades."
+msgstr "Det gick inte att installera Perl-paketet."
 
 #: pisi/actionsapi/kerneltools.py:118
 #, python-format
 msgid "Can't find kernel version information file %s."
-msgstr "Kan inte hitta filen med information om kärnversionen %s."
+msgstr "Det gick inte att hitta filen %s med information om kärnversionen."
 
 #: pisi/actionsapi/pisitools.py:70 pisi/actionsapi/pisitools.py:146
 #, python-format
@@ -1911,7 +1913,7 @@ msgstr "Ingen fil matchade mönstret ”%s”."
 #: pisi/actionsapi/pisitools.py:158
 #, python-format
 msgid "ActionsAPI [doman]: Wrong man page file: %s"
-msgstr "ActionsAPI [doman]: Fel man-sidefil: %s"
+msgstr "ActionsAPI [doman]: Felaktig man-sida: %s"
 
 #: pisi/actionsapi/pisitools.py:192
 #, python-format
@@ -1926,7 +1928,7 @@ msgstr "ActionsAPI [rename]: %s: %s"
 #: pisi/actionsapi/pisitools.py:241
 #, python-format
 msgid "No such file matching pattern: \"%s\". 'dosed' operation failed."
-msgstr "Ingen fil matchar mönstret \"%s\". Åtgärden 'dosed' misslyckades."
+msgstr "Ingen fil matchade mönstret ”%s”. Åtgärden ”dosed” misslyckades."
 
 #: pisi/actionsapi/pisitools.py:257
 #, python-format
@@ -1951,13 +1953,16 @@ msgstr "Ingen fil matchade mönstret ”%s”."
 #: pisi/actionsapi/pisitools.py:341 pisi/actionsapi/shelltools.py:102
 #, python-format
 msgid "No file matched pattern \"%s\". Remove operation failed."
-msgstr "Ingen fil matchade mönstret \"%s\". Det gick inte att ta bort."
+msgstr ""
+"Det gick inte att ta bort någon fil eftersom ingen fil matchade mönstret "
+"”%s”."
 
 #: pisi/actionsapi/pisitools.py:353
 #, python-format
 msgid "No directory matched pattern \"%s\". Remove directory operation failed."
 msgstr ""
-"Ingen katalog matchade mönstret \"%s\". Det gick inte att ta bort katalogen."
+"Det gick inte att ta bort någon katalog eftersom ingen katalog matchade "
+"mönstret ”%s”."
 
 #: pisi/actionsapi/qt4.py:44
 #, python-format
@@ -1970,8 +1975,8 @@ msgid ""
 "It seems there are more than one .pro file, you must specify one. (Possible "
 ".pro files: %s)"
 msgstr ""
-"Det verkar finnas mer än en .pro-fil, du måste ange en. (Möjliga .pro-filer:"
-" %s)"
+"Det finns flera .pro-filer. Du måste ange vilken du vill använda. (Möjliga "
+".pro-filer: %s)"
 
 #: pisi/actionsapi/pisitoolsfunctions.py:38
 #: pisi/actionsapi/pisitoolsfunctions.py:59
@@ -1991,14 +1996,13 @@ msgid ""
 "!!! Please attach the config.log to your bug report:\n"
 "%s/config.log"
 msgstr ""
-"\n"
-"Vänligen bifoga config.log med din felrapport:\n"
+"Bifoga config.log till felrapporten:\n"
 "%s/config.log"
 
 #: pisi/actionsapi/kde.py:69 pisi/actionsapi/waftools.py:67
 #: pisi/actionsapi/autotools.py:104 pisi/actionsapi/autotools.py:120
 msgid "No configure script found."
-msgstr "Konfigurationsskript hittades ej."
+msgstr "Konfigurationsskript saknas."
 
 #: pisi/actionsapi/kde.py:87 pisi/actionsapi/pythonmodules.py:66
 #: pisi/actionsapi/scons.py:37 pisi/actionsapi/rubymodules.py:112
@@ -2010,24 +2014,24 @@ msgstr "Installation misslyckades."
 
 #: pisi/actionsapi/kde.py:89 pisi/actionsapi/cmaketools.py:131
 msgid "No Makefile found."
-msgstr "Ingen Make-fil funnen."
+msgstr "Ingen Makefile hittades."
 
 #: pisi/actionsapi/texlivemodules.py:50
 msgid "Moving source files failed"
-msgstr "Flyttning av källfilen misslyckades."
+msgstr "Det gick inte att flytta källfilerna."
 
 #: pisi/actionsapi/texlivemodules.py:53
 msgid "Generate config files failed"
-msgstr "Generering av konfigurationsfiler misslyckades."
+msgstr "Det gick inte att generera konfigurationsfiler."
 
 #: pisi/actionsapi/texlivemodules.py:56
 msgid "Building format files failed"
-msgstr "Byggande av formatfiler misslyckades."
+msgstr "Det gick inte att bygga formatfiler."
 
 #: pisi/actionsapi/texlivemodules.py:64
 msgid "Creating symlinks from format to engines failed"
 msgstr ""
-"Skapande av symboliska länkar från format till komponenter misslyckades."
+"Det gick inte att skapa symboliska länkar från formatfiler till motorer."
 
 #: pisi/actionsapi/texlivemodules.py:68
 msgid "Installing docs failed"
@@ -2039,11 +2043,11 @@ msgstr "Installation av texmf-filer misslyckades."
 
 #: pisi/actionsapi/texlivemodules.py:76
 msgid "Installing config files failed"
-msgstr "Installation av konfigurationsfiler misslyckades."
+msgstr "Det gick inte att installera konfigurationsfilerna."
 
 #: pisi/actionsapi/texlivemodules.py:80
 msgid "Handle config files failed"
-msgstr "Hantering av konfigurationsfiler misslyckades."
+msgstr "Det gick inte att hantera konfigurationsfilerna."
 
 #: pisi/actionsapi/texlivemodules.py:95
 #, python-format
@@ -2053,7 +2057,7 @@ msgstr "Symbolisk länk %s hoppades över (specialfall)."
 #: pisi/actionsapi/texlivemodules.py:98
 #, python-format
 msgid "Symlink %s -> %s skipped (texlive-core takes care of it."
-msgstr "Symbolisk länk %s -> %s hoppades över (texlive-core tar hand om det."
+msgstr "Symbolisk länk %s -> %s hoppades över (texlive-core hanterar den)."
 
 #: pisi/actionsapi/texlivemodules.py:104
 #, python-format
@@ -2079,8 +2083,8 @@ msgstr "Skapar /etc/texmf/%s.d."
 #, python-format
 msgid "Moving (and symlinking) /usr/share/texmf/%s to /etc/texmf/%s.d"
 msgstr ""
-"Flyttar (och skapar symbolisk länk) /usr/share/texmf/%s till "
-"/etc/texmf/%s.d."
+"Flyttar /usr/share/texmf/%s till /etc/texmf/%s.d och skapar en symbolisk "
+"länk dit."
 
 #: pisi/actionsapi/texlivemodules.py:262
 #, python-format
@@ -2142,17 +2146,17 @@ msgstr ""
 
 #: pisi/actionsapi/cmaketools.py:78
 msgid "No configure script found for cmake."
-msgstr "Inget konfigurationsskript hittad för cmake."
+msgstr "Inget konfigurationsskript hittades för CMake."
 
 #: pisi/actionsapi/get.py:238
 #, python-format
 msgid "Util %s cannot be found"
-msgstr "Verktyget %s kunde inte hittas"
+msgstr "Verktyget %s hittades inte."
 
 #: pisi/actionsapi/get.py:241
 #, python-format
 msgid "Warning: %s does not exist, using plain name %s"
-msgstr " Varning\\: %s existerar inte, använder vanligt namn %s "
+msgstr "Varning: %s finns inte. Använder namnet %s utan sökväg."
 
 #: pisi/actionsapi/libtools.py:30
 msgid "Running ldconfig failed."
@@ -2174,7 +2178,7 @@ msgstr "Kan inte skapa katalog %s"
 #: pisi/actionsapi/shelltools.py:51
 #, python-format
 msgid "ActionsAPI [echo]: Can't append to file %s."
-msgstr "ActionsAPI [echo]: Kan inte lägga till till filen %s."
+msgstr "ActionsAPI [echo]: Det går inte att lägga till innehåll i filen %s."
 
 #: pisi/actionsapi/shelltools.py:58
 #, python-format
@@ -2184,7 +2188,8 @@ msgstr "ActionsAPI [chmod]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:66
 #, python-format
 msgid "ActionsAPI [chmod]: Operation not permitted: %s (mode: 0%o)"
-msgstr "ActionsAPI [chmod]: Åtgärden ej tillåten: %s (mode: 0%o)"
+msgstr ""
+"ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (behörighetsläge: 0%o)"
 
 #: pisi/actionsapi/shelltools.py:70
 #, python-format
@@ -2194,7 +2199,7 @@ msgstr "ActionsAPI [chmod]: Filen %s finns inte."
 #: pisi/actionsapi/shelltools.py:80
 #, python-format
 msgid "ActionsAPI [chown]: Operation not permitted: %s (uid: %s, gid: %s)"
-msgstr "ActionsAPI [chown]: Åtgärden ej tillåten: %s (uid: %s, gid: %s)"
+msgstr "ActionsAPI [chown]: Åtgärden är inte tillåten: %s (uid: %s, gid: %s)"
 
 #: pisi/actionsapi/shelltools.py:84
 #, python-format
@@ -2204,12 +2209,12 @@ msgstr "ActionsAPI [chown]: Filen %s finns inte."
 #: pisi/actionsapi/shelltools.py:93
 #, python-format
 msgid "ActionsAPI [sym]: Permission denied: %s to %s"
-msgstr "ActionsAPI [sym]: Tillstånd nekas: %s till %s"
+msgstr "ActionsAPI [sym]: Åtkomst nekas från %s till %s."
 
 #: pisi/actionsapi/shelltools.py:112
 #, python-format
 msgid "ActionsAPI [unlink]: Permission denied: %s."
-msgstr "ActionsAPI [unlink]: Tillstånd nekas: %s."
+msgstr "ActionsAPI [unlink]: Åtkomst nekas: %s."
 
 #: pisi/actionsapi/shelltools.py:117
 #, python-format
@@ -2219,7 +2224,7 @@ msgstr "ActionsAPI [unlink]: Filen %s finns inte."
 #: pisi/actionsapi/shelltools.py:127
 #, python-format
 msgid "ActionsAPI [unlinkDir]: Operation not permitted: %s"
-msgstr "ActionsAPI [unlinkDir]: Åtgärd ej tillåten: %s"
+msgstr "ActionsAPI [unlinkDir]: Åtgärden är inte tillåten: %s"
 
 #: pisi/actionsapi/shelltools.py:134
 #, python-format
@@ -2234,7 +2239,7 @@ msgstr "ActionsAPI [move]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:151
 #, python-format
 msgid "ActionsAPI [move]: Permission denied: %s to %s"
-msgstr "ActionsAPI [move]: Tillstånd nekas: %s till %s"
+msgstr "ActionsAPI [move]: Åtkomst nekas från %s till %s."
 
 #: pisi/actionsapi/shelltools.py:155
 #, python-format
@@ -2249,7 +2254,7 @@ msgstr "ActionsAPI [copy]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:171
 #, python-format
 msgid "ActionsAPI [copy]: Permission denied: %s to %s"
-msgstr "ActionsAPI [copy]: Tillstånd nekas: %s till %s"
+msgstr "ActionsAPI [copy]: Åtkomst nekas från %s till %s."
 
 #: pisi/actionsapi/shelltools.py:192
 #, python-format
@@ -2274,7 +2279,7 @@ msgstr "ActionsAPI [touch]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:230
 #, python-format
 msgid "ActionsAPI [touch]: Permission denied: %s"
-msgstr "ActionsAPI [touch]: Tillstånd nekas: %s"
+msgstr "ActionsAPI [touch]: Åtkomst nekas: %s."
 
 #: pisi/actionsapi/shelltools.py:296
 #, python-format
@@ -2314,7 +2319,7 @@ msgstr "Spegelfilen %s finns inte. Det gick inte att slå upp mirrors://"
 #: pisi/specfile.py:173
 #, python-format
 msgid "URI: %s, type: %s, sha1sum: %s"
-msgstr "URI: %s, typ: %s, sha1sum: %s"
+msgstr "URI: %s, typ: %s, SHA-1-kontrollsumma: %s"
 
 #: pisi/specfile.py:205 pisi/specfile.py:208
 msgid " or "
@@ -2328,7 +2333,7 @@ msgstr "Beroendet %s för paketet %s är inte uppfyllt"
 #: pisi/specfile.py:407 pisi/specfile.py:516
 #, python-format
 msgid "Summary: %s\n"
-msgstr "Sammandrag: %s\n"
+msgstr "Sammanfattning: %s\n"
 
 #: pisi/specfile.py:408 pisi/specfile.py:517
 #, python-format
@@ -2374,16 +2379,16 @@ msgstr "Kan inte binda om konstanten: %s"
 #: pisi/constants.py:27
 #, python-format
 msgid "Can't unbind constant: %s"
-msgstr "Kan inte lösa bindningen för konstanten: %s"
+msgstr "Kan inte ta bort bindningen till konstanten: %s"
 
 #: pisi/pxml/xmlext.py:74
 msgid "getNodeText: Expected text node, got something else!"
-msgstr "getNodeText: Förväntad textnod, fick något annat!"
+msgstr "getNodeText: Förväntade en textnod, men fick något annat!"
 
 #: pisi/pxml/autoxml.py:74
 #, python-brace-format
 msgid "At least one '{}' tag should have local text."
-msgstr "Minst en '{}'-tagg bör ha lokal text."
+msgstr "Minst en tagg '{}' måste innehålla lokaliserad text."
 
 #: pisi/pxml/autoxml.py:86
 #, python-brace-format
@@ -2400,8 +2405,8 @@ msgid ""
 "Tag should have at least the current locale, or failing that an English or "
 "Turkish version."
 msgstr ""
-"Taggen bör ha åtminstone den aktuella språkversionen, eller om det inte "
-"finns en engelsk eller turkisk version."
+"Taggen bör finnas åtminstone på det aktuella språket. Om det inte går ska en"
+" engelsk eller turkisk version användas."
 
 #: pisi/pxml/autoxml.py:386
 #, python-brace-format
@@ -2538,7 +2543,7 @@ msgstr "Filen %s hittades inte"
 #: pisi/util.py:542
 #, python-format
 msgid "Cannot calculate SHA1 hash of %s"
-msgstr "Kan inte beräkna SHA1-hash för %s"
+msgstr "Det går inte att beräkna SHA-1-kontrollsumman för %s."
 
 #: pisi/util.py:556
 #, python-format
@@ -2695,7 +2700,7 @@ msgstr ""
 #: pisi/comariface.py:101
 #, python-format
 msgid "Configuring %s package"
-msgstr "Anpassar paketet %s..."
+msgstr "Konfigurerar paketet %s."
 
 #: pisi/comariface.py:108
 msgid "COMAR package updated. From now on, using new COMAR daemon."
@@ -2792,7 +2797,7 @@ msgstr "Sammanlagd paketstorlek: %.2f %s"
 
 #: pisi/operations/install.py:390 pisi/operations/upgrade.py:185
 msgid "There are extra packages due to dependencies."
-msgstr "Det finns extra paket på grund av beroenden."
+msgstr "Ytterligare paket behövs på grund av beroenden."
 
 #: pisi/operations/install.py:393 pisi/operations/install.py:581
 #: pisi/operations/upgrade.py:188 pisi/operations/history.py:155
@@ -2887,7 +2892,7 @@ msgstr "Motstridiga paket bör tas bort för att fortsätta"
 #: pisi/db/itembyrepo.py:41
 #, python-format
 msgid "Repo item %s not found"
-msgstr "Paketet %s hittades ej"
+msgstr "Objektet %s hittades inte i förrådet."
 
 #: pisi/operations/build.py:112
 #, python-format
@@ -3191,11 +3196,11 @@ msgstr "Uppdatering ej möjlig."
 
 #: pisi/operations/upgrade.py:403
 msgid "Safety switch forces the installation of following packages:"
-msgstr "Säkerhetsspärren påtvingar installation av följande paket:"
+msgstr "Säkerhetsspärren kräver att följande paket installeras:"
 
 #: pisi/operations/upgrade.py:432
 msgid "Safety switch forces the upgrade of following packages:"
-msgstr "Säkerhetsspärren påtvingar uppdatering av följande paket:"
+msgstr "Säkerhetsspärren kräver att följande paket uppdateras:"
 
 #: pisi/operations/upgrade.py:442
 #, python-format
@@ -3215,7 +3220,7 @@ msgstr "Säkerhetsspärr: Kan inte hitta komponenten system.base"
 #: pisi/operations/history.py:78
 #, python-format
 msgid "Package %s found in repository %s"
-msgstr "Paket %s hittades i förrådet %s"
+msgstr "Paketet %s finns i förrådet %s."
 
 #: pisi/operations/history.py:146
 msgid "Following packages will be installed:\n"
@@ -3249,12 +3254,12 @@ msgstr ""
 
 #: pisi/operations/remove.py:55 pisi/operations/remove.py:89
 msgid "Safety switch prevents the removal of following packages:\n"
-msgstr "Säkerhetsspärren förhindrar borttagning av följande paket:\n"
+msgstr "Säkerhetsspärren förhindrar att följande paket tas bort:\n"
 
 #: pisi/operations/remove.py:68
 #, python-format
 msgid "Package %s does not exist. Cannot remove."
-msgstr "Paketet %s finns inte och kan därmed inte tas bort."
+msgstr "Paketet %s finns inte och kan därför inte tas bort."
 
 #: pisi/operations/remove.py:72
 msgid "No packages to remove."
@@ -3270,20 +3275,20 @@ msgstr ""
 
 #: pisi/operations/remove.py:124
 msgid "Package removal declined"
-msgstr "Paketborttagning nekades"
+msgstr "Borttagningen av paketet avböjdes."
 
 #: pisi/operations/remove.py:133
 #, python-format
 msgid "Package %s is not installed. Cannot remove."
-msgstr "Paketet %s är inte installerat och kan därmed inte tas bort."
+msgstr "Paketet %s är inte installerat och kan därför inte tas bort."
 
 #: pisi/operations/remove.py:319
 msgid "Conflicts remain"
-msgstr "Konflikten kvarstår"
+msgstr "Konflikter kvarstår."
 
 #: pisi/operations/remove.py:328
 msgid "Obsoleted packages remaining"
-msgstr "Överflödigförklarade paket återstår"
+msgstr "Ersatta paket finns kvar"
 
 #: pisi/operations/remove.py:333
 msgid "Replaced package remains"
@@ -3320,7 +3325,7 @@ msgstr "Nytt paket '%s' finns i listan över gamla paket. Hoppa över det..."
 #: pisi/history.py:64
 #, python-format
 msgid "%s repository is updated."
-msgstr "%s-förrådet uppdaterat."
+msgstr "%s-förrådet har uppdaterats."
 
 #: pisi/history.py:84
 #, python-format
@@ -3402,7 +3407,7 @@ msgstr "Systemavbildning"
 #: pisi/api.py:791
 #, python-format
 msgid "File %s not found"
-msgstr "Filen %s hittades inte"
+msgstr "Filen %s hittades inte."
 
 #: pisi/api.py:835
 #, python-format
@@ -3426,7 +3431,7 @@ msgstr ""
 #: pisi/api.py:867
 #, python-format
 msgid "Repo %s added to system."
-msgstr "Förrådet %s lades till:"
+msgstr "Förrådet %s har lagts till i systemet."
 
 #: pisi/api.py:876
 #, python-format
@@ -3441,7 +3446,7 @@ msgstr "Förrådet %s finns inte. Kan inte ta bort det."
 #: pisi/api.py:906
 #, python-format
 msgid "Updating repository: %s"
-msgstr "Uppdaterar förråd: %s"
+msgstr "Uppdaterar förrådet %s."
 
 #: pisi/api.py:917
 #, python-format
@@ -3459,7 +3464,7 @@ msgstr "Paketdatabas uppdaterad."
 #: pisi/api.py:928
 #, python-format
 msgid "No repository named %s found."
-msgstr "Inget förråd med namnet %s funnet."
+msgstr "Inget förråd med namnet %s hittades."
 
 #: pisi/db/itembyrepo.py:31
 #, python-format
@@ -3473,7 +3478,7 @@ msgstr "Förrådet %s finns inte."
 
 #: pisi/db/installdb.py:28
 msgid "installed"
-msgstr "installerad"
+msgstr "installerat"
 
 #: pisi/db/installdb.py:28
 msgid "installed-pending"
@@ -3486,12 +3491,12 @@ msgid ""
 "Version: %s, Release: %s\n"
 msgstr ""
 "Tillstånd: %s\n"
-"Version: %s, Utgåva: %s:\n"
+"Version: %s, utgåva: %s\n"
 
 #: pisi/db/installdb.py:59
 #, python-format
 msgid "Distribution: %s, Install Time: %s\n"
-msgstr "Distribution: %s, Installationstid: %s\n"
+msgstr "Distribution: %s, installationstid: %s\n"
 
 #: pisi/db/installdb.py:84
 #, python-format
@@ -3530,15 +3535,15 @@ msgstr "Komponent %s hittades inte"
 #: pisi/db/repodb.py:188
 #, python-format
 msgid "%s repository needs to be updated"
-msgstr "%s-förrådet behöver uppdateras"
+msgstr "%s-förrådet behöver uppdateras."
 
 #: pisi/db/repodb.py:196
 msgid ""
 "Error parsing repository index information. Index file does not exist or is "
 "malformed."
 msgstr ""
-"Fel vid analys av förvarsindexinformation. Indexfilen finns inte eller är "
-"felaktig."
+"Det gick inte att tolka informationen i förrådsindexet. Indexfilen saknas "
+"eller är felaktig."
 
 #: pisi/db/repodb.py:309
 #, python-format
