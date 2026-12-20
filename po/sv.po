@@ -412,7 +412,7 @@ msgstr ""
 "\n"
 "Användning: list-available [ <repo1> <repo2> ... repon ]\n"
 "\n"
-"Ger en kort lista över eopkg-paket som nyligen publicerats i de angivna förråden. Om inget förråd anges visas de nya paketen från alla förråd.\n"
+"Ger en kort lista över eopkg-paket som publicerats i de angivna förråden. Om inget förråd anges listas paket från alla förråd.\n"
 
 #: pisi/cli/listavailable.py:34
 msgid "list-available options"
@@ -603,7 +603,8 @@ msgstr "Håll bandbreddsanvändningen under den angivna gränsen i kB."
 
 #: pisi/cli/command.py:125
 msgid "Set the max number of retry attempts in case of connection timeouts"
-msgstr "Ange maximalt antal återförsök vid tidsgräns för anslutningen."
+msgstr ""
+"Ange maximalt antal återförsök när anslutningen överskrider tidsgränsen."
 
 #: pisi/cli/command.py:133
 msgid "Set the max number of concurrent download workers"
@@ -2444,7 +2445,7 @@ msgstr "Den obligatoriska tokenen {} saknas."
 #: pisi/pxml/autoxml.py:757
 #, python-brace-format
 msgid "Type mismatch. Expected {0}, got {1}"
-msgstr "Typfel: förväntade {0}, fick {1}."
+msgstr "Typfel: förväntade {0}, fick {1}"
 
 #: pisi/pxml/autoxml.py:791 pisi/pxml/autoxml.py:923
 msgid "Type mismatch: DOM cannot be decoded."
@@ -3128,7 +3129,7 @@ msgstr "Behåller byggkatalogen."
 
 #: pisi/operations/build.py:1774
 msgid "Action script error caught."
-msgstr "Fel i åtgärdsskriptet fångades upp."
+msgstr "Ett fel i åtgärdsskriptet upptäcktes."
 
 #: pisi/operations/build.py:1779
 #, python-format
@@ -3195,7 +3196,7 @@ msgstr "Säkerhetsspärren kräver att följande paket installeras:"
 
 #: pisi/operations/upgrade.py:432
 msgid "Safety switch forces the upgrade of following packages:"
-msgstr "Säkerhetsspärren kräver att följande paket uppdateras:"
+msgstr "Säkerhetsspärren kräver att följande paket uppgraderas:"
 
 #: pisi/operations/upgrade.py:442
 #, python-format
