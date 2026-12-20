@@ -172,11 +172,11 @@ msgid ""
 "Only packages that have no reverse dependencies outside of the automatically\n"
 "installed list will be removed.\n"
 msgstr ""
-"Ta bort föräldralösa paket\n"
+"Ta bort överflödiga paket\n"
 "\n"
 "Användning: remove-orphans\n"
 "\n"
-"Ta bort oanvända föräldralösa paket som installerades automatiskt som beroenden till andra paket.\n"
+"Ta bort oanvända överflödiga paket som installerades automatiskt som beroenden till andra paket.\n"
 "\n"
 "Endast paket utan omvända beroenden utanför listan över automatiskt installerade paket tas bort.\n"
 
@@ -331,8 +331,8 @@ msgid ""
 "Don't check for updates in reverse dependencies of runtime dependencies when"
 " updates are available"
 msgstr ""
-"Kontrollera inte uppdateringar av omvända beroenden till körningsberoenden "
-"när uppdateringar finns tillgängliga."
+"Kontrollera inte uppdateringar av omvända beroenden till beroenden vid "
+"körning när uppdateringar finns tillgängliga."
 
 #: pisi/cli/install.py:75
 msgid "Install component's and recursive components' packages"
@@ -352,7 +352,7 @@ msgid ""
 "match pattern."
 msgstr ""
 "Vid installation av paket: ignorera paket och komponenter vars basnamn "
-"matchar mönstret."
+"motsvarar mönstret."
 
 #: pisi/cli/install.py:106
 msgid ""
@@ -360,7 +360,7 @@ msgid ""
 "match any pattern contained in file."
 msgstr ""
 "Vid installation av paket: ignorera paket och komponenter vars basnamn "
-"matchar något av mönstren i filen."
+"motsvarar något av mönstren i filen."
 
 #: pisi/cli/install.py:144
 #, python-format
@@ -372,8 +372,8 @@ msgid ""
 "Updates available, checking reverse dependencies of runtime dependencies for"
 " safety."
 msgstr ""
-"Uppdateringar finns. Kontrollerar omvända beroenden till körningsberoenden "
-"av säkerhetsskäl."
+"Uppdateringar finns. Kontrollerar omvända beroenden till beroenden vid "
+"körning av säkerhetsskäl."
 
 #: pisi/cli/enablerepo.py:12
 msgid ""
@@ -412,7 +412,7 @@ msgstr ""
 "\n"
 "Användning: list-available [ <repo1> <repo2> ... repon ]\n"
 "\n"
-"Ger en kort lista över eopkg-paket som nyligen publicerats i de angivna förråden. Om inget förråd anges visas de nya paketen från alla förråd.\n"
+"Ger en kort lista över eopkg-paket som publicerats i de angivna förråden. Om inget förråd anges listas paket från alla förråd.\n"
 
 #: pisi/cli/listavailable.py:34
 msgid "list-available options"
@@ -603,7 +603,8 @@ msgstr "Håll bandbreddsanvändningen under den angivna gränsen i kB."
 
 #: pisi/cli/command.py:125
 msgid "Set the max number of retry attempts in case of connection timeouts"
-msgstr "Ange maximalt antal återförsök vid tidsgräns för anslutningen."
+msgstr ""
+"Ange maximalt antal återförsök när anslutningen överskrider tidsgränsen."
 
 #: pisi/cli/command.py:133
 msgid "Set the max number of concurrent download workers"
@@ -1558,7 +1559,7 @@ msgstr ""
 
 #: pisi/cli/listinstalled.py:156
 msgid "Orphaned package"
-msgstr "Föräldralöst paket"
+msgstr "Överflödigt paket"
 
 #: pisi/cli/remove.py:15
 msgid ""
@@ -2444,7 +2445,7 @@ msgstr "Den obligatoriska tokenen {} saknas."
 #: pisi/pxml/autoxml.py:757
 #, python-brace-format
 msgid "Type mismatch. Expected {0}, got {1}"
-msgstr "Typfel: förväntade {0}, fick {1}."
+msgstr "Typfel: förväntade {0}, fick {1}"
 
 #: pisi/pxml/autoxml.py:791 pisi/pxml/autoxml.py:923
 msgid "Type mismatch: DOM cannot be decoded."
@@ -3128,7 +3129,7 @@ msgstr "Behåller byggkatalogen."
 
 #: pisi/operations/build.py:1774
 msgid "Action script error caught."
-msgstr "Fel i åtgärdsskriptet fångades upp."
+msgstr "Ett fel i åtgärdsskriptet upptäcktes."
 
 #: pisi/operations/build.py:1779
 #, python-format
@@ -3195,7 +3196,7 @@ msgstr "Säkerhetsspärren kräver att följande paket installeras:"
 
 #: pisi/operations/upgrade.py:432
 msgid "Safety switch forces the upgrade of following packages:"
-msgstr "Säkerhetsspärren kräver att följande paket uppdateras:"
+msgstr "Säkerhetsspärren kräver att följande paket uppgraderas:"
 
 #: pisi/operations/upgrade.py:442
 #, python-format
