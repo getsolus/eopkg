@@ -529,8 +529,8 @@ msgid ""
 "List new packages added to repository after last nth previous repository "
 "update"
 msgstr ""
-"Lista nya paket som tillkommit i förrådet sedan de n senaste "
-"förrådsuppdateringarna."
+"Lista nya paket som lagts till i förrådet sedan det n:e senaste "
+"förrådsuppdateringen"
 
 #: pisi/cli/listnewest.py:84
 #, python-format
@@ -635,7 +635,7 @@ msgstr "Målkatalogen %s finns inte. Skapar katalogen.\n"
 
 #: pisi/cli/command.py:197 pisi/api.py:50
 msgid "You have to be root for this operation."
-msgstr "Du måste vara inloggad som root för att utföra den här åtgärden."
+msgstr "Du måste ha root-behörighet för att utföra den här åtgärden."
 
 #. FIXME: not called from anywhere?
 #: pisi/cli/command.py:226
@@ -1527,7 +1527,7 @@ msgstr "list-installed-alternativ"
 
 #: pisi/cli/listinstalled.py:36
 msgid "Show automatically installed packages and the parent dependency"
-msgstr "Visa automatiskt installerade paket och deras överordnade beroenden"
+msgstr "Visa automatiskt installerade paket och deras överordnade beroende"
 
 #: pisi/cli/listinstalled.py:43
 msgid "Show installed packages that were installed by a user"
@@ -2048,7 +2048,8 @@ msgstr "Symbolisk länk %s hoppades över (specialfall)."
 #: pisi/actionsapi/texlivemodules.py:98
 #, python-format
 msgid "Symlink %s -> %s skipped (texlive-core takes care of it."
-msgstr "Symbolisk länk %s -> %s hoppades över (texlive-core hanterar den)."
+msgstr ""
+"Den symboliska länken %s -> %s hoppas över (texlive-core hanterar den)."
 
 #: pisi/actionsapi/texlivemodules.py:104
 #, python-format
@@ -3284,7 +3285,7 @@ msgstr "Konflikter kvarstår."
 
 #: pisi/operations/remove.py:328
 msgid "Obsoleted packages remaining"
-msgstr "Ersatta paket finns kvar"
+msgstr "Inaktuella paket finns kvar"
 
 #: pisi/operations/remove.py:333
 msgid "Replaced package remains"
