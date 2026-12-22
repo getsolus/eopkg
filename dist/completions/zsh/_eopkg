@@ -204,7 +204,7 @@ _eopkg() {
         index|ix)
           _arguments \
             '(-a --absolute-urls)'{-a,--absolute-urls}'[Store absolute links for indexed files]' \
-            '(-o --output)'{-O,--output-dir}':dirname:_files -/' \
+            '(-o --output)'{-o,--output}':dirname:_files -/' \
             '--compression-types:types:->compression_args' \
             '--skip-signing[Do not sign index]' \
             '1:dirname:_files -/'

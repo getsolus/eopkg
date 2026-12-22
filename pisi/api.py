@@ -821,10 +821,28 @@ def info_name(package_name, useinstalldb=False, repo=None):
     return metadata, files, repo
 
 
-def index(dirs=None, output="eopkg-index.xml", skip_signing=False, compression=0):
-    """Accumulate eopkg XML files in a directory, and write an index."""
+def index(dirs=None, output_dir=".", skip_signing=False, compression=0):
+    """Accumulate eopkg XML files in a directory, and write an index.
+
+    The index is written as `eopkg-index.xml` in *output_dir*.
+    """
 
     from pisi.index import Index
+
+    if os.path.exists(output_dir) and not os.path.isdir(output_dir):
+        raise pisi.Error(
+            _("Index output path '%s' is not a directory") % output_dir
+        )
+    if not os.path.exists(output_dir):
+        basename = os.path.basename(os.path.normpath(output_dir))
+        if basename.endswith((".xml", ".xml.xz", ".xml.bz2", ".xml.zst")):
+            raise pisi.Error(
+                _("Index output path '%s' looks like a file; pass a directory")
+                % output_dir
+            )
+    pisi.util.ensure_dirs(output_dir)
+
+    output = os.path.join(output_dir, ctx.const.index_file)
 
     index = Index()
     index.distribution = None

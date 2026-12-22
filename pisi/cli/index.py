@@ -13,9 +13,9 @@ usage = _(
 Usage: index <directory> ...
 
 This command searches for all eopkg files in a directory, collects eopkg
-tags from them and accumulates the information in an output XML file,
-named by default 'eopkg-index.xml'. In particular, it indexes both
-source and binary packages.
+tags from them and accumulates the information in an XML index. The
+index is written to the current directory as 'eopkg-index.xml' by
+default. In particular, it indexes both source and binary packages.
 
 If you give multiple directories, the command still works, but puts
 everything in a single index file.
@@ -45,9 +45,10 @@ class Index(command.Command, metaclass=command.autocommand):
         group.add_option(
             "-o",
             "--output",
+            metavar="DIR",
             action="store",
-            default="eopkg-index.xml",
-            help=_("Index output file"),
+            default=".",
+            help=_("Index output directory."),
         )
 
         group.add_option(
@@ -77,9 +78,11 @@ class Index(command.Command, metaclass=command.autocommand):
         for type_str in ctx.get_option("compression_types").split(","):
             compression |= ctypes.get(type_str, 0)
 
+        output_dir = str(ctx.get_option("output") or ".")
+
         index(
             self.args or ["."],
-            ctx.get_option("output"),
+            output_dir,
             skip_signing=ctx.get_option("skip_signing"),
             compression=compression,
         )

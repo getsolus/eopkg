@@ -266,7 +266,8 @@ alias, if available. Most commands in eopkg support a short form.
 
  * `-o`, `--output`:
 
-        Override path to the output file
+        Override the directory in which the index files are written.
+        Defaults to the current directory.
 
  * `--compression-types`:
 
