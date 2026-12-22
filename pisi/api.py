@@ -415,6 +415,26 @@ def search_file(term):
     return filesdb.search_file(term)
 
 
+def search_remote_file(
+    terms, repo=None, allow_download=True, warn_unavailable=True
+):
+    """
+    Search the files indexes of the configured repositories.
+
+    Returns a tuple of the search results and the list of repositories whose
+    files indexes were actually searched. The results map the original search
+    term to a list of `pisi.db.filesindexdb.FileMatch` entries.
+    """
+    from pisi.operations.filesindex import search_files
+
+    return search_files(
+        terms,
+        repo=repo,
+        allow_download=allow_download,
+        warn_unavailable=warn_unavailable,
+    )
+
+
 def fetch(packages=[], path=os.path.curdir, repo=None):
     """
     Fetches the given packages from the repository without installing, just downloads the packages.
@@ -821,13 +841,21 @@ def info_name(package_name, useinstalldb=False, repo=None):
     return metadata, files, repo
 
 
-def index(dirs=None, output_dir=".", skip_signing=False, compression=0):
+def index(
+    dirs=None,
+    output_dir=".",
+    skip_signing=False,
+    compression=0,
+    files_index=False,
+):
     """Accumulate eopkg XML files in a directory, and write an index.
 
-    The index is written as `eopkg-index.xml` in *output_dir*.
+    The main index is written as `eopkg-index.xml` in *output_dir*. If
+    *files_index* is true, `eopkg-files.xml` is written alongside it.
     """
 
     from pisi.index import Index
+    from pisi.packagefiles import FilesIndex
 
     if os.path.exists(output_dir) and not os.path.isdir(output_dir):
         raise pisi.Error(
@@ -842,18 +870,59 @@ def index(dirs=None, output_dir=".", skip_signing=False, compression=0):
             )
     pisi.util.ensure_dirs(output_dir)
 
+    if not files_index:
+        try:
+            stale_files_index = any(
+                name.startswith(ctx.const.files_index)
+                for name in os.listdir(output_dir)
+            )
+        except OSError:
+            stale_files_index = False
+
+        if stale_files_index:
+            ctx.ui.warning(
+                _(
+                    "Existing files index data in %s was not regenerated and "
+                    "may be stale. Remote file searches can return outdated "
+                    "results. Regenerate the files index or remove the stale "
+                    "artifacts."
+                )
+                % output_dir
+            )
+
     output = os.path.join(output_dir, ctx.const.index_file)
+    files_output = (
+        os.path.join(output_dir, ctx.const.files_index)
+        if files_index
+        else None
+    )
+
+    sign = None if skip_signing else pisi.file.File.detached
+    files_index_obj = None
+    if files_output:
+        files_index_obj = FilesIndex()
+        files_index_obj.begin(
+            files_output, sha1sum=True, compress=compression, sign=sign
+        )
 
     index = Index()
     index.distribution = None
     if not dirs:
         dirs = ["."]
-    for repo_dir in dirs:
-        repo_dir = str(repo_dir)
-        ctx.ui.info(_("Building index of eopkg files under %s") % repo_dir)
-        index.index(repo_dir)
+    try:
+        for repo_dir in dirs:
+            repo_dir = str(repo_dir)
+            ctx.ui.info(_("Building index of eopkg files under %s") % repo_dir)
+            index.index(repo_dir, files_index=files_index_obj)
+    except Exception:
+        if files_index_obj is not None:
+            files_index_obj.abort()
+        raise
 
-    sign = None if skip_signing else pisi.file.File.detached
+    if files_index_obj is not None:
+        files_index_obj.end()
+        ctx.ui.info(_("Files index file written"))
+
     index.write(output, sha1sum=True, compress=compression, sign=sign)
     ctx.ui.info(_("Index file written"))
 
