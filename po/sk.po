@@ -1391,15 +1391,15 @@ msgstr "inštalovať"
 
 #: pisi/cli/history.py:23
 msgid "snapshot"
-msgstr ""
+msgstr "snapshot"
 
 #: pisi/cli/history.py:24
 msgid "takeback"
-msgstr ""
+msgstr "obnoviť stav"
 
 #: pisi/cli/history.py:25
 msgid "repository update"
-msgstr ""
+msgstr "aktualizovať repozitár"
 
 #: pisi/cli/history.py:31
 msgid ""
@@ -1409,37 +1409,42 @@ msgid ""
 "\n"
 "Lists previous operations."
 msgstr ""
+"História operácií pisi\n"
+"\n"
+"Použitie: history\n"
+"\n"
+"Zobrazí predchádzajúce operácie."
 
 #: pisi/cli/history.py:46
 msgid "history options"
-msgstr ""
+msgstr "Možnosti histórie"
 
 #: pisi/cli/history.py:57
 msgid "Output only the last n operations"
-msgstr ""
+msgstr "Vypísať iba posledných n operácií"
 
 #: pisi/cli/history.py:64
 msgid "Take snapshot of the current system"
-msgstr ""
+msgstr "Vytvoriť snapshot aktuálneho systému"
 
 #: pisi/cli/history.py:72
 msgid "Takeback to the state after the given operation finished"
-msgstr ""
+msgstr "Vrátiť systém do stavu po ukončení danej operácie"
 
 #: pisi/cli/history.py:83
 #, python-format
 msgid "Operation #%d: %s"
-msgstr ""
+msgstr "Operácia č. %d : %s"
 
 #: pisi/cli/history.py:84
 #, python-format
 msgid "Date: %s %s"
-msgstr ""
+msgstr "Dátum:%s%s"
 
 #: pisi/cli/history.py:89
 #, python-format
 msgid "    * There are %d packages in this snapshot."
-msgstr ""
+msgstr "* Počet balíkov v tomto bode obnovenia: %d."
 
 #: pisi/cli/rebuilddb.py:14
 msgid ""
@@ -1452,18 +1457,26 @@ msgid ""
 "If package specs are given, they should be the names of package\n"
 "dirs under /var/lib/eopkg\n"
 msgstr ""
+"Obnoví databázy\n"
+"\n"
+"Použitie: rebuilddb [ <package1><package2> ...<packagen> ]\n"
+"\n"
+"Obnoví databázy eopkg\n"
+"\n"
+"Ak sú zadané špecifikácie balíkov, mali by to byť názvy priečinkov\n"
+"balíkov v /var/lib/eopkg\n"
 
 #: pisi/cli/rebuilddb.py:31
 msgid "rebuild-db options"
-msgstr ""
+msgstr "Možnosti príkazu rebuild-db"
 
 #: pisi/cli/rebuilddb.py:38
 msgid "Rebuild files database"
-msgstr ""
+msgstr "Obnoviť databázu súborov"
 
 #: pisi/cli/rebuilddb.py:45
 msgid "Rebuild eopkg databases?"
-msgstr ""
+msgstr "Obnoviť databázy eopkg?"
 
 #: pisi/cli/autoremove.py:14
 msgid ""
@@ -1480,10 +1493,21 @@ msgid ""
 "installing the packages being removed, will also be removed if it is\n"
 "safe to do so.\n"
 msgstr ""
+"Odstráni balíky eopkg\n"
+"\n"
+"Použitie: autoremove <package1> <package2> ... <packagen>\n"
+"\n"
+"Odstráni balík(y) zo systému. Stačí zadať názvy balíkov, ktoré sa majú odstrániť.\n"
+"\n"
+"Namiesto názvov balíkov môžete zadať aj komponenty, ktoré sa\n"
+"rozbalia na názvy príslušných balíkov.\n"
+"\n"
+"Všetky ďalšie balíky, ktoré boli automaticky nainštalované v dôsledku\n"
+"inštalácie odstraňovaných balíkov, budú takisto odstránené, ak je to bezpečné.\n"
 
 #: pisi/cli/autoremove.py:36
 msgid "autoremove options"
-msgstr ""
+msgstr "Možnosti automatického odstránenia"
 
 #: pisi/cli/listinstalled.py:16
 msgid ""
@@ -1491,30 +1515,33 @@ msgid ""
 "\n"
 "Usage: list-installed\n"
 msgstr ""
+"Vypíše zoznam všetkých nainštalovaných balíkov\n"
+"\n"
+"Použitie: list-installed\n"
 
 #: pisi/cli/listinstalled.py:30
 msgid "list-installed options"
-msgstr ""
+msgstr "Možnosti zoznamu nainštalovaných"
 
 #: pisi/cli/listinstalled.py:36
 msgid "Show automatically installed packages and the parent dependency"
-msgstr ""
+msgstr "Zobraziť automaticky nainštalované balíky a nadradenú závislosť"
 
 #: pisi/cli/listinstalled.py:43
 msgid "Show installed packages that were installed by a user"
-msgstr ""
+msgstr "Zobraziť balíky nainštalované používateľom"
 
 #: pisi/cli/listinstalled.py:50
 msgid "Only list the installed packages built by the given host"
-msgstr ""
+msgstr "Vypísať iba nainštalované balíky zostavené na zadanom hostiteľovi"
 
 #: pisi/cli/listinstalled.py:64
 msgid "List installed packages under given component"
-msgstr ""
+msgstr "Vypísať nainštalované balíky v zadanom komponente"
 
 #: pisi/cli/listinstalled.py:71 pisi/cli/listupgrades.py:52
 msgid "Show detailed install info"
-msgstr ""
+msgstr "Zobraziť podrobné informácie o inštalácii"
 
 #. TRANSLATORS: --explicit and --automatic are command line options and should
 #. not be translated.
