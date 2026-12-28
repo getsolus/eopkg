@@ -50,7 +50,7 @@ msgstr "Fel vid hämtning av ”%s”: %s"
 #: pisi/fetcher.py:294
 #, python-format
 msgid "Setting %s concurrent download workers"
-msgstr "Ställer in %s samtidiga hämtningsarbetare"
+msgstr "Ställer in %s samtidiga hämtningar"
 
 #: pisi/fetcher.py:342
 msgid "One or more errors occurred during fetching"
@@ -117,7 +117,7 @@ msgstr "Systemfel. Programmet avslutades."
 
 #: pisi/scripts/eopkg.py:68
 msgid "Please use 'eopkg help' for general help."
-msgstr "Använd eopkg help för allmän hjälp."
+msgstr "Använd ”eopkg help” för allmän hjälp."
 
 #: pisi/scripts/eopkg.py:71
 msgid ""
@@ -504,13 +504,11 @@ msgid ""
 "repositories. If no repository is specified, we list the new\n"
 "packages from all repositories.\n"
 msgstr ""
-"Lista de senaste paketen i arkiven\n"
+"Lista de senaste paketen i förråden\n"
 "\n"
 "Användning: list-newest [ <repo1> <repo2> ... repon ]\n"
 "\n"
-"Ger en lista över eopkg nyligen publicerade paket i det angivna\n"
-"förråd. Om inget förråd anges listar vi det nya\n"
-"paket från alla förråd.\n"
+"Visar en lista över eopkg-paket som nyligen publicerats i de angivna förråden. Om inget förråd anges visas de nya paketen från alla förråd.\n"
 
 #: pisi/cli/listnewest.py:33
 msgid "list-newest options"
