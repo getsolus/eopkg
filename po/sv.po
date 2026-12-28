@@ -96,8 +96,7 @@ msgstr "Programmet avslutades."
 #: pisi/scripts/eopkg.py:43
 msgid ""
 "Cyclic dependency detected. The following packages cannot be installed:"
-msgstr ""
-"En cyklisk beroendekedja upptäcktes. Följande paket kan inte installeras:"
+msgstr "Cykliskt beroende upptäcktes. Följande paket kan inte installeras:"
 
 #: pisi/scripts/eopkg.py:46
 msgid "This is a packaging error."
@@ -711,13 +710,13 @@ msgid ""
 "\n"
 "Disabled repositories are not taken into account in operations\n"
 msgstr ""
-"Inaktivera arkivet\n"
+"Inaktivera förråd\n"
 "\n"
 "Användning: disable-repo [<repo1> <repo2> ... <repon>]\n"
 "\n"
 "<repoi>: förrådets namn\n"
 "\n"
-"Inaktiverade förråd beaktas inte i verksamheten\n"
+"Inaktiverade förråd beaktas inte vid åtgärder."
 
 #: pisi/cli/disablerepo.py:38
 #, python-format
@@ -1217,7 +1216,7 @@ msgstr ""
 
 #: pisi/cli/check.py:41
 msgid "check options"
-msgstr "kontrollera alternativ"
+msgstr "check-alternativ"
 
 #: pisi/cli/check.py:48
 msgid "Check installed packages under given component"
@@ -1343,7 +1342,7 @@ msgstr "alternativ för add-repo"
 
 #: pisi/cli/addrepo.py:37
 msgid "Ignore repository distribution check"
-msgstr "Ignorera kontrollen av förrådets distribution"
+msgstr "Hoppa över kontrollen av förrådets distribution"
 
 #: pisi/cli/addrepo.py:44
 msgid "Does not fetch repository index and does not check distribution match"
@@ -1362,9 +1361,8 @@ msgid ""
 "By confirming this you are also adding the repository to your system without checking the distribution of the repository.\n"
 "Do you want to continue?"
 msgstr ""
-"Lägga till förrådet %s utan att uppdatera databasen?\n"
+"Vill du lägga till förrådet %s utan att uppdatera databasen?\n"
 "Om du bekräftar läggs förrådet till i systemet utan att dess distribution kontrolleras.\n"
-"Vill du fortsätta?"
 
 #: pisi/cli/addrepo.py:79
 #, python-format
@@ -1696,7 +1694,7 @@ msgstr "list-upgrades-alternativ"
 
 #: pisi/cli/listupgrades.py:45
 msgid "List upgradable packages under given component"
-msgstr "Visa uppgraderingsbara paket i den angivna komponenten"
+msgstr "Visa paket som kan uppgraderas i den angivna komponenten"
 
 #: pisi/cli/listupgrades.py:76 pisi/operations/upgrade.py:149
 msgid "No packages to upgrade."
@@ -1804,8 +1802,8 @@ msgstr ""
 msgid ""
 "Installed file %s does not exist on system [Probably you manually deleted]"
 msgstr ""
-"Den installerade filen %s finns inte i systemet [Du har troligen tagit bort "
-"den manuellt]"
+"Den installerade filen %s finns inte i systemet (du har förmodligen tagit "
+"bort den manuellt)."
 
 #: pisi/package.py:73
 #, python-format
@@ -2178,8 +2176,7 @@ msgstr "ActionsAPI [chmod]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:66
 #, python-format
 msgid "ActionsAPI [chmod]: Operation not permitted: %s (mode: 0%o)"
-msgstr ""
-"ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (behörighetsläge: 0%o)"
+msgstr "ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (läge: 0%o)"
 
 #: pisi/actionsapi/shelltools.py:70
 #, python-format
@@ -3033,7 +3030,7 @@ msgstr "Byggberoende %s kan inte uppfyllas"
 
 #: pisi/operations/build.py:893
 msgid "Do you want to install the unsatisfied build dependencies"
-msgstr "Vill du installera de byggberoenden som inte är uppfyllda?"
+msgstr "Vill du installera de byggberoenden som saknas?"
 
 #: pisi/operations/build.py:895
 msgid "Installing build dependencies."
@@ -3086,7 +3083,7 @@ msgstr "Lägger till %s i listan över tillhandahållna pkg-config-moduler"
 #: pisi/operations/build.py:1368
 #, python-format
 msgid "/%s has suid bit set"
-msgstr "/%s har suid-biten satt"
+msgstr "/%s har setuid-biten satt"
 
 #: pisi/operations/build.py:1559
 #, python-format
