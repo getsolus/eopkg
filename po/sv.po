@@ -50,7 +50,7 @@ msgstr "Fel vid hämtning av ”%s”: %s"
 #: pisi/fetcher.py:294
 #, python-format
 msgid "Setting %s concurrent download workers"
-msgstr "Ställer in %s samtidiga hämtningsarbetare"
+msgstr "Ställer in antalet samtidiga hämtningar till %s"
 
 #: pisi/fetcher.py:342
 msgid "One or more errors occurred during fetching"
@@ -96,8 +96,7 @@ msgstr "Programmet avslutades."
 #: pisi/scripts/eopkg.py:43
 msgid ""
 "Cyclic dependency detected. The following packages cannot be installed:"
-msgstr ""
-"En cyklisk beroendekedja upptäcktes. Följande paket kan inte installeras:"
+msgstr "Cykliskt beroende upptäcktes. Följande paket kan inte installeras:"
 
 #: pisi/scripts/eopkg.py:46
 msgid "This is a packaging error."
@@ -117,7 +116,7 @@ msgstr "Systemfel. Programmet avslutades."
 
 #: pisi/scripts/eopkg.py:68
 msgid "Please use 'eopkg help' for general help."
-msgstr "Använd eopkg help för allmän hjälp."
+msgstr "Använd ”eopkg help” för allmän hjälp."
 
 #: pisi/scripts/eopkg.py:71
 msgid ""
@@ -139,7 +138,7 @@ msgstr "Distribution: %s, utgåva: %s\n"
 #: pisi/metadata.py:68
 #, python-format
 msgid "Architecture: %s, Installed Size: %s"
-msgstr "Arkitektur: %s, Installerad storlek: %s"
+msgstr "Arkitektur: %s, installerad storlek: %s"
 
 #: pisi/metadata.py:73
 #, python-format
@@ -202,8 +201,8 @@ msgstr ""
 "\n"
 "Användning: list-components\n"
 "\n"
-"Ger en kort lista över eopkg-komponenter publicerade i\n"
-"förråd.\n"
+"Ger en kort lista över eopkg-komponenter som publicerats i\n"
+"förråden.\n"
 
 #: pisi/cli/listcomponents.py:30
 msgid "list-components options"
@@ -331,8 +330,8 @@ msgid ""
 "Don't check for updates in reverse dependencies of runtime dependencies when"
 " updates are available"
 msgstr ""
-"Kontrollera inte uppdateringar av omvända beroenden till beroenden vid "
-"körning när uppdateringar finns tillgängliga."
+"Kontrollera inte om omvända beroenden till körningsberoenden har "
+"uppdateringar när uppdateringar finns tillgängliga."
 
 #: pisi/cli/install.py:75
 msgid "Install component's and recursive components' packages"
@@ -372,8 +371,8 @@ msgid ""
 "Updates available, checking reverse dependencies of runtime dependencies for"
 " safety."
 msgstr ""
-"Uppdateringar finns. Kontrollerar omvända beroenden till beroenden vid "
-"körning av säkerhetsskäl."
+"Uppdateringar finns. Kontrollerar av säkerhetsskäl om körningsberoenden har "
+"omvända beroenden."
 
 #: pisi/cli/enablerepo.py:12
 msgid ""
@@ -504,13 +503,11 @@ msgid ""
 "repositories. If no repository is specified, we list the new\n"
 "packages from all repositories.\n"
 msgstr ""
-"Lista de senaste paketen i arkiven\n"
+"Lista de senaste paketen i förråden\n"
 "\n"
 "Användning: list-newest [ <repo1> <repo2> ... repon ]\n"
 "\n"
-"Ger en lista över eopkg nyligen publicerade paket i det angivna\n"
-"förråd. Om inget förråd anges listar vi det nya\n"
-"paket från alla förråd.\n"
+"Visar en lista över eopkg-paket som nyligen publicerats i de angivna förråden. Om inget förråd anges visas de nya paketen från alla förråd.\n"
 
 #: pisi/cli/listnewest.py:33
 msgid "list-newest options"
@@ -540,7 +537,7 @@ msgstr "Paket som lagts till i %s sedan %s:\n"
 #: pisi/cli/listnewest.py:86
 #, python-format
 msgid "Packages added to %s:"
-msgstr "Paket tillagda i %s:"
+msgstr "Paket som lagts till i %s:"
 
 #: pisi/cli/help.py:12
 msgid ""
@@ -599,7 +596,7 @@ msgstr "Svara ja på alla ja/nej-frågor"
 
 #: pisi/cli/command.py:117
 msgid "Keep bandwidth usage under specified KB's"
-msgstr "Håll bandbreddsanvändningen under den angivna gränsen i kB."
+msgstr "Håll bandbreddsanvändningen under den angivna gränsen i kB"
 
 #: pisi/cli/command.py:125
 msgid "Set the max number of retry attempts in case of connection timeouts"
@@ -608,7 +605,7 @@ msgstr ""
 
 #: pisi/cli/command.py:133
 msgid "Set the max number of concurrent download workers"
-msgstr "Ange maximalt antal samtidiga hämtningsarbetare"
+msgstr "Ange högsta antal samtidiga hämtningar"
 
 #: pisi/cli/command.py:141
 msgid "Detailed output"
@@ -713,13 +710,13 @@ msgid ""
 "\n"
 "Disabled repositories are not taken into account in operations\n"
 msgstr ""
-"Inaktivera arkivet\n"
+"Inaktivera förråd\n"
 "\n"
 "Användning: disable-repo [<repo1> <repo2> ... <repon>]\n"
 "\n"
 "<repoi>: förrådets namn\n"
 "\n"
-"Inaktiverade förråd beaktas inte i verksamheten\n"
+"Inaktiverade förråd beaktas inte vid åtgärder."
 
 #: pisi/cli/disablerepo.py:38
 #, python-format
@@ -1182,7 +1179,7 @@ msgstr "[binary] "
 #: pisi/cli/info.py:218
 #, python-format
 msgid "Package found in %s repository:"
-msgstr "Paketet finns i förrådet %s."
+msgstr "Paketet finns i förrådet %s:"
 
 #: pisi/cli/info.py:221
 #, python-format
@@ -1219,7 +1216,7 @@ msgstr ""
 
 #: pisi/cli/check.py:41
 msgid "check options"
-msgstr "kontrollera alternativ"
+msgstr "check-alternativ"
 
 #: pisi/cli/check.py:48
 msgid "Check installed packages under given component"
@@ -1345,7 +1342,7 @@ msgstr "alternativ för add-repo"
 
 #: pisi/cli/addrepo.py:37
 msgid "Ignore repository distribution check"
-msgstr "Ignorera kontrollen av förrådets distribution"
+msgstr "Hoppa över kontrollen av förrådets distribution"
 
 #: pisi/cli/addrepo.py:44
 msgid "Does not fetch repository index and does not check distribution match"
@@ -1364,9 +1361,8 @@ msgid ""
 "By confirming this you are also adding the repository to your system without checking the distribution of the repository.\n"
 "Do you want to continue?"
 msgstr ""
-"Lägga till förrådet %s utan att uppdatera databasen?\n"
+"Vill du lägga till förrådet %s utan att uppdatera databasen?\n"
 "Om du bekräftar läggs förrådet till i systemet utan att dess distribution kontrolleras.\n"
-"Vill du fortsätta?"
 
 #: pisi/cli/addrepo.py:79
 #, python-format
@@ -1698,7 +1694,7 @@ msgstr "list-upgrades-alternativ"
 
 #: pisi/cli/listupgrades.py:45
 msgid "List upgradable packages under given component"
-msgstr "Visa uppgraderingsbara paket i den angivna komponenten"
+msgstr "Visa paket som kan uppgraderas i den angivna komponenten"
 
 #: pisi/cli/listupgrades.py:76 pisi/operations/upgrade.py:149
 msgid "No packages to upgrade."
@@ -1806,8 +1802,8 @@ msgstr ""
 msgid ""
 "Installed file %s does not exist on system [Probably you manually deleted]"
 msgstr ""
-"Den installerade filen %s finns inte i systemet [Du har troligen tagit bort "
-"den manuellt]"
+"Den installerade filen %s finns inte i systemet (du har förmodligen tagit "
+"bort den manuellt)."
 
 #: pisi/package.py:73
 #, python-format
@@ -2180,8 +2176,7 @@ msgstr "ActionsAPI [chmod]: Ingen fil matchade mönstret \"%s\"."
 #: pisi/actionsapi/shelltools.py:66
 #, python-format
 msgid "ActionsAPI [chmod]: Operation not permitted: %s (mode: 0%o)"
-msgstr ""
-"ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (behörighetsläge: 0%o)"
+msgstr "ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (läge: 0%o)"
 
 #: pisi/actionsapi/shelltools.py:70
 #, python-format
@@ -3035,7 +3030,7 @@ msgstr "Byggberoende %s kan inte uppfyllas"
 
 #: pisi/operations/build.py:893
 msgid "Do you want to install the unsatisfied build dependencies"
-msgstr "Vill du installera de byggberoenden som inte är uppfyllda?"
+msgstr "Vill du installera de byggberoenden som saknas?"
 
 #: pisi/operations/build.py:895
 msgid "Installing build dependencies."
@@ -3088,7 +3083,7 @@ msgstr "Lägger till %s i listan över tillhandahållna pkg-config-moduler"
 #: pisi/operations/build.py:1368
 #, python-format
 msgid "/%s has suid bit set"
-msgstr "/%s har suid-biten satt"
+msgstr "/%s har setuid-biten satt"
 
 #: pisi/operations/build.py:1559
 #, python-format
