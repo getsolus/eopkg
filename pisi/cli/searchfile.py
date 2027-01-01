@@ -21,7 +21,8 @@ Usage: search-file <path1> <path2> ... <pathn>
 Finds the installed package which contains the specified file. Repository
 files indexes are also searched when available, so results may include
 packages which are not installed. The user is prompted to download missing or
-out-of-date file indexes for configured repositories.
+out-of-date file indexes for configured repositories. Use --local-only or
+--remote-only to restrict the search to one of the two sources.
 """
     )
 
@@ -45,6 +46,18 @@ out-of-date file indexes for configured repositories.
             action="store_true",
             default=False,
             help=_("Show only package name"),
+        )
+        group.add_option(
+            "--local-only",
+            action="store_true",
+            default=False,
+            help=_("Only search installed packages"),
+        )
+        group.add_option(
+            "--remote-only",
+            action="store_true",
+            default=False,
+            help=_("Only search repository files indexes"),
         )
         self.parser.add_option_group(group)
 
@@ -135,31 +148,46 @@ out-of-date file indexes for configured repositories.
             self.help()
             return
 
+        local_only = self.options.local_only
+        remote_only = self.options.remote_only
+        if local_only and remote_only:
+            # TRANSLATORS: --local-only and --remote-only are command line options and should not be translated.
+            ctx.ui.error(
+                _("You cannot specify both --local-only and --remote-only")
+            )
+            return
+
         # Search installed packages first. Remote files indexes are only
         # consulted for paths which no installed package owns.
-        local_results = {
-            path: pisi.api.search_file(path) for path in self.args
-        }
-        missing = [path for path in self.args if not local_results[path]]
+        local_results = {}
+        if not remote_only:
+            local_results = {
+                path: pisi.api.search_file(path) for path in self.args
+            }
+        missing = [path for path in self.args if not local_results.get(path)]
 
         remote_results = {}
         remote_searched = False
-        if pisi.api.has_active_repositories():
-            try:
-                remote_results, searched_repos = pisi.api.search_remote_file(
-                    self.args,
-                    allow_download=True,
-                    warn_unavailable=bool(missing),
+        if not local_only:
+            if pisi.api.has_active_repositories():
+                try:
+                    remote_results, searched_repos = pisi.api.search_remote_file(
+                        self.args,
+                        allow_download=True,
+                        warn_unavailable=bool(missing),
+                    )
+                    remote_searched = bool(searched_repos)
+                except pisi.operations.filesindex.NeedElevation as e:
+                    self._reexec_with_pkexec(e)
+                except pisi.Error as e:
+                    ctx.ui.warning(str(e))
+            elif remote_only:
+                ctx.ui.error(_("No active repositories found"))
+                return
+            else:
+                ctx.ui.debug(
+                    _("No active repositories; skipping remote file search.")
                 )
-                remote_searched = bool(searched_repos)
-            except pisi.operations.filesindex.NeedElevation as e:
-                self._reexec_with_pkexec(e)
-            except pisi.Error as e:
-                ctx.ui.warning(str(e))
-        else:
-            ctx.ui.debug(
-                _("No active repositories; skipping remote file search.")
-            )
 
         for path in self.args:
             if not ctx.get_option("quiet"):
@@ -185,7 +213,12 @@ out-of-date file indexes for configured repositories.
             self._print_remote(found_remote)
 
             if not found_local and not found_remote:
-                if remote_searched:
+                if remote_only:
+                    ctx.ui.error(
+                        _("Path '%s' does not belong to an available package")
+                        % path
+                    )
+                elif remote_searched:
                     ctx.ui.error(
                         _(
                             "Path '%s' does not belong to an installed or "

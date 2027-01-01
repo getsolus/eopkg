@@ -628,6 +628,16 @@ alias, if available. Most commands in eopkg support a short form.
         Terse output only showing the package name, most useful
         in scripts.
 
+ * `--local-only`:
+
+        Only search installed packages, skipping repository files
+        indexes.
+
+ * `--remote-only`:
+
+        Only search repository files indexes, skipping installed
+        packages.
+
 `update-repo (ur) <reponame?>`
 
     With no arguments this command will update all repository
