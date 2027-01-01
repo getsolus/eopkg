@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import optparse
-import os
-import sys
 
 import pisi
 import pisi.context as ctx
@@ -115,32 +113,6 @@ out-of-date file indexes for configured repositories. Use --local-only or
                     % (match.package, match.path, match.repo)
                 )
 
-    def _reexec_with_pkexec(self, error):
-        if os.geteuid() == 0:
-            raise pisi.Error(
-                _(
-                    "Unable to store the files index for repository %s in %s."
-                )
-                % (error.repo, error.path)
-            )
-
-        ctx.ui.info(str(error))
-        args = list(sys.argv)
-        # FIXME: Hmm this is quite ugly!
-        if "-y" not in args and "--yes-all" not in args:
-            if len(args) > 1:
-                args.insert(2, "-y")
-            else:
-                args.append("-y")
-
-        try:
-            os.execv("/usr/bin/pkexec", ["/usr/bin/pkexec", "--keep-cwd"] + args)
-        except OSError as e:
-            raise pisi.Error(
-                _("Unable to elevate privileges to download the files index: %s")
-                % e
-            )
-
     def run(self):
         self.init(database=True, write=False)
 
@@ -178,7 +150,13 @@ out-of-date file indexes for configured repositories. Use --local-only or
                     )
                     remote_searched = bool(searched_repos)
                 except pisi.operations.filesindex.NeedElevation as e:
-                    self._reexec_with_pkexec(e)
+                    ctx.ui.info(str(e))
+                    ctx.reexec_with_pkexec(
+                        assume_yes=True,
+                        error_message=_(
+                            "Unable to elevate privileges to download the files index: %s"
+                        ),
+                    )
                 except pisi.Error as e:
                     ctx.ui.warning(str(e))
             elif remote_only:

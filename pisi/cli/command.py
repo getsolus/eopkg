@@ -187,17 +187,13 @@ class Command:
         else:
             ui = pisi.cli.CLI()
 
-        if write and not os.access(pisi.context.config.packages_dir(), os.W_OK):
-            try:
-                # https://stackoverflow.com/a/73807992
-                # --keep-cwd fixes a bug where eopkg does not preserve
-                # the working directory when installing a .eopkg file
-                os.execv('/usr/bin/pkexec',  ['/usr/bin/pkexec', '--keep-cwd'] + sys.argv)
-            except:
-                raise pisi.cli.Error(_("You have to be root for this operation."))
-
         pisi.api.set_userinterface(ui)
         pisi.api.set_options(self.options)
+
+        # The elevation check needs the parsed options above (for example to
+        # see whether --yes-all was passed), so it runs after set_options.
+        if write and not os.access(pisi.context.config.packages_dir(), os.W_OK):
+            ctx.reexec_with_pkexec()
 
         # Disable configuration for destdir ops (ISO builds and such)
         if self.options.destdir and self.options.destdir != "/":
