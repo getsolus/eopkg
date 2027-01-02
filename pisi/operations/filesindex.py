@@ -306,8 +306,9 @@ def search_files(
 ):
     """Search remote files indexes for the given terms.
 
-    Returns a mapping of term -> list of FileMatch entries and the list of
-    repositories whose files indexes were actually searched.
+    Returns an iterator of ``(term, FileMatch)`` pairs yielded as matches are
+    found, and the list of repositories whose files indexes were actually
+    searched.
     """
     filesdb = pisi.db.filesindexdb.FilesIndexDB()
     if repo:
@@ -323,8 +324,5 @@ def search_files(
             warn_unavailable=warn_unavailable,
         ):
             available.append(candidate)
-
-    if not available:
-        return {term: [] for term in terms}, []
 
     return filesdb.search(terms, repos=available), available

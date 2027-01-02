@@ -421,9 +421,11 @@ def search_remote_file(
     """
     Search the files indexes of the configured repositories.
 
-    Returns a tuple of the search results and the list of repositories whose
-    files indexes were actually searched. The results map the original search
-    term to a list of `pisi.db.filesindexdb.FileMatch` entries.
+    Returns a tuple of a match iterator and the list of repositories whose
+    files indexes were actually searched. The iterator yields
+    ``(term, FileMatch)`` pairs as matches are found, where ``term`` is the
+    original search string and ``FileMatch`` is a
+    `pisi.db.filesindexdb.FileMatch` entry.
     """
     from pisi.operations.filesindex import search_files
 

@@ -3,13 +3,12 @@
 
 """Access to locally cached repository files indexes."""
 
-from __future__ import annotations
-
 import bz2
 import contextlib
 import os
 import urllib.parse
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
 from typing import NamedTuple
 
 import lzma_mt
@@ -110,17 +109,19 @@ class FilesIndexDB:
             (parts.scheme, parts.netloc, path, parts.query, parts.fragment)
         )
 
-    def search(self, terms, repos=None) -> dict[str, list[FileMatch]]:
+    def search(
+        self, terms, repos=None
+    ) -> Iterator[tuple[str, FileMatch]]:
         """Search the given terms in cached repository files indexes.
 
-        ``terms`` is a list of original search strings. The result maps each
-        original term to a list of ``FileMatch`` entries. Matching is a
-        case-insensitive substring search, mirroring the slow path used for
-        installed package files.
+        ``terms`` is a list of original search strings. Matches are yielded as
+        ``(term, FileMatch)`` pairs as soon as they are found, where ``term`` is
+        the original search string which matched. Matching is a case-insensitive
+        substring search, mirroring the slow path used for installed package
+        files.
         """
-        results: dict[str, list[FileMatch]] = {term: [] for term in terms}
         needles = [
-            (term, (term[1:] if term.startswith("/") else term).casefold())
+            (term, (term.removeprefix("/")).casefold())
             for term in terms
         ]
 
@@ -143,17 +144,15 @@ class FilesIndexDB:
                     stream = stack.enter_context(open(index_path, "rb"))
 
                 try:
-                    self._search_stream(stream, repo, needles, results)
+                    yield from self._search_stream(stream, repo, needles)
                 except (ET.ParseError, lzma_mt.LZMAError, OSError) as e:
                     ctx.ui.warning(
                         _("Unable to read files index for repository %s: %s")
                         % (repo, e)
                     )
 
-        return results
-
     @staticmethod
-    def _search_stream(stream, repo, needles, results):
+    def _search_stream(stream, repo, needles):
         name = version = release = None
 
         for _event, elem in ET.iterparse(stream, events=("end",)):
@@ -161,20 +160,18 @@ class FilesIndexDB:
 
             if tag == "File":
                 path = elem.text or ""
+                elem.clear()
                 if name and path:
                     folded = path.casefold()
                     for term, needle in needles:
                         if needle in folded:
-                            results[term].append(
-                                FileMatch(
-                                    repo=repo,
-                                    package=name,
-                                    version=version or None,
-                                    release=release or None,
-                                    path=path,
-                                )
+                            yield term, FileMatch(
+                                repo=repo,
+                                package=name,
+                                version=version or None,
+                                release=release or None,
+                                path=path,
                             )
-                elem.clear()
             elif tag == "Name":
                 name = elem.text or ""
             elif tag == "Version":
