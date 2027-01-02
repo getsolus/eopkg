@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [{ name = "Solus Project", email = "releng@getsol.us" }]
 keywords = ["package", "manager", "management", "solus"]
 classifiers = ["Programming Language :: Python :: 3 :: Only"]
-requires-python = ">=3.8.0"
+requires-python = ">=3.10.0"
 dependencies = ["iksemel>=1.6.1", "lzma-mt>=0.1.4", "ordered_set>=4.1.0,<=4.2.0", "python-magic>=0.4.27", "requests>=2.32.0", "rich>=13.0.0", "xattr>= 1.1.0"]
 dynamic = ["version"]
 

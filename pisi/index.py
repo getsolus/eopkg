@@ -11,7 +11,7 @@ import pisi
 import pisi.context as ctx
 import pisi.file
 import pisi.package
-from pisi import component, group, metadata, specfile, util
+from pisi import component, group, metadata, packagefiles, specfile, util
 from pisi import translate as _
 from pisi.pxml import autoxml, xmlfile
 
@@ -69,7 +69,26 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
         tmpdir = os.path.join(ctx.config.index_dir(), repo)
         pisi.file.File.check_signature(filename, tmpdir)
 
-    def index(self, repo_uri):
+    @staticmethod
+    def _imap_chunksize(num_tasks):
+        """Return the ``Pool.imap`` chunk size for the files index run.
+
+        Mirrors the batching heuristic used by ``Pool.map`` and clamps the
+        result to ``[1, 64]``. Packages can carry very large file lists, so
+        bigger batches would inflate the memory held while results are returned.
+        ``imap`` preserves input order for any chunk size, so determinism is
+        unaffected.
+        """
+        try:
+            workers = max(1, multiprocessing.cpu_count())
+        except NotImplementedError:
+            workers = 1
+
+        batches = workers * 4
+        # ceil(num_tasks / batches)
+        return max(1, min(64, (num_tasks + batches - 1) // batches))
+
+    def index(self, repo_uri, files_index: "packagefiles.FilesIndex | None" = None):
         self.repo_dir = repo_uri
 
         packages = []
@@ -103,6 +122,7 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
             obsoletes_list = []
 
         latest_packages = []
+        with_files = files_index is not None
 
         for pkg in util.filter_latest_packages(packages):
             pkg_name = util.parse_package_name(os.path.basename(pkg))[0]
@@ -113,7 +133,11 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
                 # with single parameters only. So we have to send our
                 # parameters as a tuple to workaround that
 
-                latest_packages.append((pkg, deltas, repo_uri))
+                latest_packages.append((pkg, deltas, repo_uri, with_files))
+
+        # Keep the generated index deterministic so its checksum does not
+        # change between builds purely due to filesystem iteration order.
+        latest_packages.sort(key=lambda params: params[0])
 
         if not latest_packages:
             ctx.ui.warning(_("No packages found in %s") % repo_uri)
@@ -125,7 +149,23 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
             # Add binary packages to index using a process pool
             if ctx.ui.show_verbose:
                 ctx.ui.info(_("Adding packages to index:"))
-            self.packages = pool.map(add_package, latest_packages)
+            if files_index is not None:
+                chunksize = self._imap_chunksize(len(latest_packages))
+
+                # Write file lists as results arrive instead of holding
+                # every path for every package in memory at once.
+                self.packages = []
+                for package, files in pool.imap(
+                    add_package, latest_packages, chunksize=chunksize
+                ):
+                    self.packages.append(package)
+                    if files is not None:
+                        files_index.add_package(package, files)
+            else:
+                self.packages = [
+                    package
+                    for package, _ in pool.map(add_package, latest_packages)
+                ]
         except:
             pool.terminate()
             pool.join()
@@ -139,7 +179,7 @@ class Index(xmlfile.XmlFile, metaclass=autoxml.autoxml):
 
 def add_package(params):
     try:
-        path, deltas, repo_uri = params
+        path, deltas, repo_uri, with_files = params
 
         if ctx.ui.show_verbose:
             ctx.ui.info(f"  {os.path.basename(path)}")
@@ -200,7 +240,19 @@ def add_package(params):
 
                     md.package.deltaPackages.append(delta)
 
-        return md.package
+        files = None
+        if with_files:
+            try:
+                files = [f.path for f in package.get_files().list]
+            except (KeyError, pisi.Error) as e:
+                ctx.ui.warning(
+                    _(
+                        "Package %s: unable to read files.xml, skipping files index entry (%s)"
+                    )
+                    % (os.path.basename(path), e)
+                )
+
+        return md.package, files
 
     except KeyboardInterrupt:
         # Handle KeyboardInterrupt exception to prevent ugly backtrace of all
